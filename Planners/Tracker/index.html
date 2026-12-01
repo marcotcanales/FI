@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracker Ecosistema de Aprendizaje</title>
+<style>
+@font-face{font-family:'Poppins';font-weight:300;src:url('fonts/Poppins-Light.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:400;src:url('fonts/Poppins-Regular.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:500;src:url('fonts/Poppins-Medium.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:700;src:url('fonts/Poppins-Bold.ttf') format('truetype');}
+:root{
+  /* UNITEC */
+  --federal:#06065C; --cobalt:#0F49B6; --pacific:#03AED2; --sky:#47C8F0;
+  /* CEUTEC */
+  --carmine:#93061E; --crimson:#DF1B3B; --vermilion:#E04332; --pink:#FF5F72;
+  --white:#FFFFFF; --gris:#F2F2F2;
+  --texto:#06065C; --texto2:rgba(6,6,92,.68); --linea:rgba(6,6,92,.14); --linea2:rgba(6,6,92,.07);
+  --c-unitec:var(--cobalt); --c-ceutec:var(--crimson);
+  --st-real:var(--federal); --st-conf:var(--sky); --st-pend:var(--vermilion); --st-sd:var(--gris);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Poppins',sans-serif;color:var(--texto);background:var(--gris);font-size:14px;line-height:1.5}
+a{color:var(--cobalt)}
+/* ---------- Encabezado ---------- */
+.marca{background:var(--white);border-bottom:1px solid var(--linea)}
+.marca .in{max-width:1280px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logos{display:flex;align-items:center;gap:22px}
+.logos img{height:34px;width:auto;display:block}
+.logos .sep{width:1px;height:34px;background:var(--linea)}
+.actualizado{margin-left:auto;font-size:12.5px;color:var(--texto2);text-align:right}
+.actualizado b{color:var(--texto);font-weight:500}
+.hero{background:var(--federal);color:var(--white);position:relative;overflow:hidden}
+.hero .in{max-width:1280px;margin:0 auto;padding:30px 24px 32px;position:relative;z-index:1}
+.hero h1{margin:0;font-weight:700;font-size:28px;letter-spacing:-.01em}
+.hero p{margin:6px 0 0;font-weight:300;font-size:15px;max-width:760px}
+.hero .facetas{position:absolute;right:0;top:0;bottom:0;width:38%;pointer-events:none}
+.hero .facetas span{position:absolute;top:0;bottom:0;background:var(--cobalt)}
+.hero .facetas span:nth-child(1){right:0;width:100%;clip-path:polygon(55% 0,100% 0,100% 100%,30% 100%)}
+.hero .facetas span:nth-child(2){right:0;width:100%;background:var(--federal);clip-path:polygon(78% 0,100% 0,100% 100%,62% 100%)}
+.hero .facetas span:nth-child(3){right:0;width:100%;background:var(--crimson);clip-path:polygon(92% 0,100% 0,100% 100%,86% 100%)}
+nav.secciones{background:var(--white);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:20}
+nav.secciones .in{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto}
+nav.secciones a{padding:12px 14px;text-decoration:none;color:var(--texto);font-weight:500;font-size:13.5px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.secciones a:hover{border-bottom-color:var(--sky)}
+nav.secciones a.activo{border-bottom-color:var(--cobalt)}
+/* ---------- Filtros ---------- */
+.filtros{background:var(--white);border-bottom:1px solid var(--linea)}
+.filtros .in{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end}
+.filtros label{display:flex;flex-direction:column;font-size:11.5px;font-weight:500;color:var(--texto2);gap:3px}
+select,input[type=search]{font-family:'Poppins',sans-serif;font-size:13px;color:var(--texto);border:1px solid var(--linea);border-radius:4px;padding:6px 8px;background:var(--white);min-width:130px;max-width:220px}
+select:focus,input:focus{outline:2px solid var(--sky);outline-offset:0}
+button{font-family:'Poppins',sans-serif;font-size:13px;font-weight:500;border:1px solid var(--cobalt);background:var(--white);color:var(--cobalt);border-radius:4px;padding:6px 12px;cursor:pointer}
+button:hover{background:var(--cobalt);color:var(--white)}
+.filtros .resumen-filtro{font-size:12px;color:var(--texto2);margin-left:auto;align-self:center}
+/* ---------- Secciones ---------- */
+main{max-width:1280px;margin:0 auto;padding:8px 24px 40px}
+section{scroll-margin-top:60px;padding-top:26px}
+h2{font-size:21px;font-weight:700;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:12px;height:12px;background:var(--cobalt);transform:rotate(45deg);display:inline-block}
+.sub{color:var(--texto2);font-size:13px;margin:0 0 16px}
+h3{font-size:15px;font-weight:700;margin:0}
+.grid{display:grid;gap:16px}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g32{grid-template-columns:3fr 2fr}
+@media(max-width:1000px){.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g32{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--linea);border-radius:4px;padding:16px 18px;min-width:0;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.card .cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.n{font-size:12px;color:var(--texto2);white-space:nowrap}
+.kpi{border-top:3px solid var(--cobalt)}
+.kpi .et{font-size:12.5px;color:var(--texto2);font-weight:500}
+.kpi .val{font-size:30px;font-weight:700;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .det{font-size:12px;color:var(--texto2);margin-top:2px}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--texto2);margin:2px 0 8px}
+.leyenda i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px;border-radius:2px}
+.leyenda i.sd{background:var(--gris);border:1px solid var(--linea)}
+.nota-graf{font-size:11.5px;color:var(--texto2);margin-top:6px}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:'Poppins',sans-serif;fill:var(--texto)}
+.ax text{font-size:11px;fill:var(--texto2)}
+.ax line,.ax path{stroke:var(--linea)}
+.grid-l line{stroke:var(--linea2)}
+.hov:hover{opacity:.82;cursor:default}
+/* tabla */
+.tabla-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{text-align:left;font-weight:500;color:var(--texto2);border-bottom:2px solid var(--federal);padding:8px 8px;white-space:nowrap;cursor:pointer;user-select:none;background:var(--white);position:sticky;top:0}
+th.sinorden{cursor:default}
+th .flecha{font-size:10px;color:var(--cobalt)}
+td{border-bottom:1px solid var(--linea2);padding:7px 8px;vertical-align:top}
+tbody tr.clic{cursor:pointer}
+tbody tr.clic:hover{background:rgba(71,200,240,.12)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:11px;font-weight:500;padding:1px 8px;border-radius:10px;border:1px solid var(--linea);white-space:nowrap}
+.chip.u{border-color:var(--cobalt);color:var(--cobalt)}
+.chip.c{border-color:var(--crimson);color:var(--carmine)}
+.ses{display:inline-flex;gap:3px}
+.ses span{width:22px;height:18px;font-size:10px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;border-radius:3px;border:1px solid var(--linea);color:var(--texto2)}
+.ses span.si{background:var(--cobalt);border-color:var(--cobalt);color:var(--white)}
+.ses span.no{background:var(--white);border-color:var(--vermilion);color:var(--vermilion)}
+.barra{height:8px;background:var(--gris);border-radius:4px;overflow:hidden;min-width:28px}
+.barra span{display:block;height:100%;background:var(--cobalt);border-radius:4px}
+.paginacion{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:12.5px;color:var(--texto2)}
+/* evaluaciones */
+.likert-fila{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:4px 12px;align-items:center;margin-bottom:12px}
+.likert-fila .q{font-size:12.5px;grid-column:1/3}
+.likert-fila .q b{font-weight:500}
+.likert-bar{display:flex;height:20px;gap:2px}
+.likert-bar span{display:block;height:100%}
+.likert-bar span:first-child{border-radius:4px 0 0 4px}
+.likert-bar span:last-child{border-radius:0 4px 4px 0}
+.likert-fila .prom{font-size:13px;font-weight:700;text-align:right}
+.temas-lista{list-style:none;padding:0;margin:0}
+.temas-lista li{padding:10px 0;border-bottom:1px solid var(--linea2)}
+.temas-lista li:last-child{border-bottom:0}
+.temas-lista .t{font-weight:500;font-size:13px}
+.temas-lista .c{font-size:11.5px;color:var(--texto2)}
+blockquote{margin:6px 0 0;padding:6px 10px;border-left:3px solid var(--sky);background:rgba(71,200,240,.08);font-size:12.5px;font-weight:300;font-style:italic}
+blockquote.neg{border-left-color:var(--vermilion);background:rgba(224,67,50,.06)}
+/* tooltip */
+#tip{position:fixed;pointer-events:none;background:var(--federal);color:var(--white);font-size:12px;padding:8px 10px;border-radius:4px;max-width:320px;z-index:100;display:none;line-height:1.45}
+#tip b{font-weight:700}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(6,6,92,.45);display:none;align-items:flex-start;justify-content:center;z-index:90;padding:40px 16px;overflow-y:auto}
+.modal.abierto{display:flex}
+.modal .caja{background:var(--white);max-width:780px;width:100%;border-radius:4px;border-top:6px solid var(--cobalt);padding:22px 24px;position:relative}
+.modal .cerrar{position:absolute;right:14px;top:12px}
+.modal h3{font-size:19px;margin-bottom:2px}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;margin:16px 0}
+@media(max-width:700px){.dl{grid-template-columns:1fr 1fr}}
+.dl div span{display:block;font-size:11px;color:var(--texto2);font-weight:500}
+.notas-lista{columns:2;column-gap:28px;font-size:12.5px}
+@media(max-width:900px){.notas-lista{columns:1}}
+.notas-lista p{break-inside:avoid;margin:0 0 10px}
+.notas-lista .cat{font-weight:500;color:var(--cobalt);font-size:11px;text-transform:uppercase;letter-spacing:.04em;display:block}
+details summary{cursor:pointer;font-weight:500;color:var(--cobalt);margin:4px 0 10px}
+footer{background:var(--federal);color:var(--white);font-size:12px}
+footer .in{max-width:1280px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-weight:300}
+.vacio{color:var(--texto2);font-size:13px;padding:20px 0;text-align:center}
+@media(max-width:640px){.hero h1{font-size:22px}.logos img{height:26px}.hero .facetas{width:30%}main,.filtros .in,.marca .in,.hero .in{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca"><div class="in">
+    <div class="logos">
+      <img src="img/unitec-horizontal-color.png" alt="Imagotipo de UNITEC">
+      <span class="sep" aria-hidden="true"></span>
+      <img src="img/ceutec-horizontal-color.png" alt="Imagotipo de CEUTEC">
+    </div>
+    <div class="actualizado">Última actualización de los datos<br><b id="fecha-act">—</b></div>
+  </div></div>
+  <div class="hero">
+    <div class="facetas" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="in">
+      <h1>Proyecto Ecosistema de Aprendizaje</h1>
+      <p>Seguimiento de la capacitación docente en UNITEC y CEUTEC: Piloto, Taller de los 100 y Las Olas. Decanatura de Innovación Educativa y Desarrollo Docente (IEDD).</p>
+    </div>
+  </div>
+</header>
+<nav class="secciones" aria-label="Secciones"><div class="in">
+  <a href="#asistencia">Asistencia</a><a href="#olas">Las Olas y Pioneros</a><a href="#evaluaciones">Evaluaciones</a><a href="#docentes">Listado de docentes</a><a href="#notas">Notas</a>
+</div></nav>
+<div class="filtros" id="filtros"><div class="in">
+  <label>Institución<select id="f-i"></select></label>
+  <label>Ciudad / campus<select id="f-ci"></select></label>
+  <label>Etapa<select id="f-e"></select></label>
+  <label>Ola<select id="f-ola"></select></label>
+  <label>Grupo<select id="f-g"></select></label>
+  <label>Modalidad<select id="f-mod"></select></label>
+  <label>Jefe académico<select id="f-ja"></select></label>
+  <label>Pionero<select id="f-pio"></select></label>
+  <button id="limpiar" type="button">Limpiar filtros</button>
+  <span class="resumen-filtro" id="resumen-filtro"></span>
+</div></div>
+
+<main>
+<!-- ================= ASISTENCIA ================= -->
+<section id="asistencia">
+  <h2>Asistencia</h2>
+  <p class="sub">Personas registradas en cualquier fuente (archivo maestro, listas de asistencia, encuestas con nombre y Canvas). Una asistencia cuenta una vez por persona y sesión aunque aparezca en varias fuentes. Los filtros de arriba aplican a esta sección, a Las Olas y al listado de docentes.</p>
+  <div class="grid g5" id="kpis"></div>
+  <div class="grid g32" style="margin-top:16px">
+    <div class="card"><div class="cab"><h3>Asistencia por sesión e institución</h3><span class="n" id="n-ses"></span></div>
+      <div class="leyenda"><span><i style="background:var(--c-unitec)"></i>UNITEC</span><span><i style="background:var(--c-ceutec)"></i>CEUTEC</span></div>
+      <div id="g-ses"></div>
+      <div class="nota-graf">S4 = Formación del Carácter · S5 = Secuencias de Aprendizaje (en Las Olas aparece como "Sesión 4").</div></div>
+    <div class="card"><div class="cab"><h3>Embudo de avance</h3><span class="n" id="n-emb"></span></div>
+      <div id="g-emb"></div>
+      <div class="nota-graf">Porcentajes respecto al total de personas del filtro. La entrega del Planner proviene del archivo maestro (Canvas aún no registra entregas calificadas).</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="cab"><h3>Estado general</h3><span class="n" id="n-est"></span></div>
+    <div id="g-est"></div>
+    <div class="nota-graf">Completo = asistió a S1–S5 y entregó el Planner · En progreso = al menos una asistencia o entrega · Sin iniciar = sin registros.</div></div>
+</section>
+
+<!-- ================= LAS OLAS ================= -->
+<section id="olas">
+  <h2>Las Olas y Pioneros</h2>
+  <p class="sub">Programación de las sesiones por ola y grupo (agosto a diciembre de 2026), estado según la columna de confirmación y avance de los docentes de cada Pionero.</p>
+  <div class="grid g5" id="kpis-olas"></div>
+  <div class="card" style="margin-top:16px">
+    <div class="cab"><h3>Calendario de sesiones por grupo</h3><span class="n" id="n-cal"></span></div>
+    <div class="leyenda" id="ley-estado"></div>
+    <div id="g-cal"></div>
+    <div class="nota-graf" id="nota-hitos"></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><div class="cab"><h3>Estado de las sesiones por institución</h3><span class="n" id="n-estinst"></span></div><div id="g-estinst"></div></div>
+    <div class="card"><div class="cab"><h3>Grupos y sesiones por modalidad</h3><span class="n" id="n-mod"></span></div><div class="tabla-wrap" id="t-mod"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="cab"><h3>Los Pioneros</h3><span class="n" id="n-pio"></span></div>
+    <div class="tabla-wrap" id="t-pio"></div>
+    <div class="nota-graf">Docentes acompañados = docentes del archivo maestro cuyo grupo tiene al Pionero como responsable de S1–S3. Marco Tulio Canales imparte además la sesión virtual de Secuencias (S5) de todos los grupos.</div>
+  </div>
+</section>
+
+<!-- ================= EVALUACIONES ================= -->
+<section id="evaluaciones">
+  <h2>Evaluaciones</h2>
+  <p class="sub">Encuestas de cierre por sesión y etapa. Los filtros generales no aplican aquí: las encuestas son anónimas, salvo la de S2 de Las Olas.</p>
+  <div class="card" style="margin-bottom:16px;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end">
+    <label style="display:flex;flex-direction:column;font-size:11.5px;font-weight:500;color:var(--texto2);gap:3px">Encuesta (sesión · etapa)<select id="ev-sel" style="max-width:none;min-width:260px"></select></label>
+    <label style="display:flex;flex-direction:column;font-size:11.5px;font-weight:500;color:var(--texto2);gap:3px">Institución<select id="ev-inst"></select></label>
+    <span class="n" id="ev-n" style="margin-left:auto"></span>
+  </div>
+  <div class="grid g32">
+    <div class="card"><div class="cab"><h3>Distribución de las valoraciones</h3><span class="n" id="n-lik"></span></div>
+      <div class="leyenda" id="ley-lik"></div>
+      <div id="g-lik"></div></div>
+    <div class="card"><div class="cab"><h3>Promedio Likert por encuesta</h3><span class="n">escala 1–5</span></div>
+      <div id="g-comp"></div>
+      <div class="nota-graf">Promedio de todas las preguntas Likert de cada encuesta (las preguntas no son idénticas entre etapas). La encuesta seleccionada aparece resaltada.</div></div>
+  </div>
+  <div class="card" style="margin-top:16px" id="card-10"><div class="cab"><h3>Preguntas en escala 1–10</h3><span class="n" id="n-10"></span></div><div id="g-10"></div></div>
+  <div class="grid g32" style="margin-top:16px">
+    <div class="card"><div class="cab"><h3>Temas en los comentarios abiertos</h3><span class="n" id="n-tem"></span></div>
+      <div class="leyenda"><span><i style="background:var(--cobalt)"></i>Positivo</span><span><i class="sd"></i>Neutro</span><span><i style="background:var(--vermilion)"></i>Negativo</span></div>
+      <div id="g-tem"></div>
+      <div class="nota-graf">Clasificación automática por palabras clave (un comentario puede tener varios temas). Se excluyen respuestas como "Ninguno" o "N/A". Citas sin nombre.</div></div>
+    <div class="card"><h3 style="margin-bottom:6px">Interpretación</h3>
+      <div id="interp"></div></div>
+  </div>
+</section>
+
+<!-- ================= DOCENTES ================= -->
+<section id="docentes">
+  <h2>Listado de docentes</h2>
+  <p class="sub">Haz clic en una fila para ver el detalle de la persona. Ordena con clic en los encabezados.</p>
+  <div class="card">
+    <div class="cab" style="align-items:flex-end">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="display:flex;flex-direction:column;font-size:11.5px;font-weight:500;color:var(--texto2);gap:3px">Buscar<input type="search" id="buscar" placeholder="Nombre, correo o programa" style="min-width:240px"></label>
+        <label style="display:flex;flex-direction:column;font-size:11.5px;font-weight:500;color:var(--texto2);gap:3px">Estado general<select id="f-est"></select></label>
+        <label style="display:flex;flex-direction:column;font-size:11.5px;font-weight:500;color:var(--texto2);gap:3px">Planner<select id="f-pl"></select></label>
+      </div>
+      <span class="n" id="n-doc"></span>
+    </div>
+    <div class="tabla-wrap" id="t-doc"></div>
+    <div class="paginacion" id="pag"></div>
+  </div>
+</section>
+
+<!-- ================= NOTAS ================= -->
+<section id="notas">
+  <h2>Notas y supuestos</h2>
+  <p class="sub">Decisiones de mapeo, equivalencias de sesiones e inconsistencias detectadas en las fuentes (viñeta Notas del consolidado).</p>
+  <div class="card"><details><summary>Ver todas las notas</summary><div class="notas-lista" id="notas-lista"></div></details></div>
+</section>
+</main>
+<footer><div class="in">
+  <span>Fuente: Consolidado_Ecosistema.xlsx (generado por consolidar_ecosistema.py). Datos personales de uso interno: no publicar ni compartir fuera de la carpeta.</span>
+  <span>UNITEC · CEUTEC — IEDD</span>
+</div></footer>
+
+<div id="tip" role="tooltip"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="caja"><button class="cerrar" id="cerrar" type="button">Cerrar</button><div id="modal-cont"></div></div></div>
+
+<script src="datos.js"></script>
+<script>
+(function(){
+"use strict";
+const D = window.DATOS;
+if(!D){document.querySelector('main').innerHTML='<p class="vacio">No se encontró datos.js. Ejecuta consolidar_ecosistema.py para generarlo.</p>';return;}
+const SES=['S1','S2','S3','S4','S5'];
+const SESN={S1:'S1 · Ecosistema',S2:'S2 · Planner',S3:'S3 · Evidencia',S4:'S4 · Carácter',S5:'S5 · Secuencias'};
+const ETAPAS=['Piloto','Taller de los 100','Las Olas'];
+const COL={UNITEC:'var(--c-unitec)',CEUTEC:'var(--c-ceutec)'};
+const ST={'Realizada':'var(--st-real)','Programada-confirmada':'var(--st-conf)','Pendiente':'var(--st-pend)','Sin dato':'var(--st-sd)'};
+const LIK={1:'var(--carmine)',2:'var(--pink)',3:'var(--gris)',4:'var(--sky)',5:'var(--cobalt)'};
+const LIKT={1:'1 · Totalmente en desacuerdo',2:'2 · En desacuerdo',3:'3 · Intermedio',4:'4 · De acuerdo',5:'5 · Totalmente de acuerdo'};
+const fmt=n=>Number(n).toLocaleString('es-HN');
+const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const fechaTxt=f=>{if(!f)return '—';const [y,m,d]=f.split('-');return `${d}/${m}/${y}`;};
+$('fecha-act').textContent=D.actualizado;
+
+/* ---------- índices ---------- */
+const asisPor={};D.asistencia.forEach(a=>{(asisPor[a.id]=asisPor[a.id]||[]).push(a);});
+const canvasPor={};D.canvas.forEach(c=>{(canvasPor[c.id]=canvasPor[c.id]||[]).push(c);});
+const grupoKey=(i,ci,g)=>`${i}|${ci}|${g}`;
+const GRUPOS={};D.grupos.forEach(g=>GRUPOS[grupoKey(g['Institución'],g['Ciudad'],g['Grupo'])]=g);
+
+/* ---------- tooltip ---------- */
+const tip=$('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.display='block';moveTip(e);}
+function moveTip(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+'px';tip.style.top=y+'px';}
+function hideTip(){tip.style.display='none';}
+function bindTips(root){root.querySelectorAll('[data-tip]').forEach(el=>{el.addEventListener('mouseenter',e=>showTip(e,el.getAttribute('data-tip')));el.addEventListener('mousemove',moveTip);el.addEventListener('mouseleave',hideTip);});}
+
+/* ---------- filtros ---------- */
+const F={i:'',ci:'',e:'',ola:'',g:'',mod:'',ja:'',pio:''};
+function opts(sel,vals,todos){sel.innerHTML=`<option value="">${todos}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join('');}
+const uniq=a=>[...new Set(a.filter(v=>v!=null&&v!==''))].sort((a,b)=>String(a).localeCompare(String(b),'es'));
+opts($('f-i'),['UNITEC','CEUTEC'],'Todas');
+opts($('f-ci'),uniq(D.docentes.map(d=>d.ci)).filter(v=>v!=='Sin dato').concat(['Sin dato']),'Todas');
+opts($('f-e'),ETAPAS,'Todas');
+opts($('f-ola'),uniq(D.docentes.map(d=>d.ola)).filter(v=>v!=='Sin dato'),'Todas');
+opts($('f-g'),uniq(D.docentes.map(d=>d.g)),'Todos');
+opts($('f-mod'),['Presencial','Teledocencia'],'Todas');
+const jaList=uniq(D.docentes.flatMap(d=>d.ja?d.ja.split('; '):[]));
+opts($('f-ja'),jaList,'Todos');
+opts($('f-pio'),uniq(D.pioneros.map(p=>p.Nombre)),'Todos');
+opts($('f-est'),['Completo','En progreso','Sin iniciar'],'Todos');
+opts($('f-pl'),['Sí','No','Sin dato'],'Todos');
+[['f-i','i'],['f-ci','ci'],['f-e','e'],['f-ola','ola'],['f-g','g'],['f-mod','mod'],['f-ja','ja'],['f-pio','pio']].forEach(([id,k])=>$(id).addEventListener('change',e=>{F[k]=e.target.value;pagina=0;render();}));
+$('limpiar').addEventListener('click',()=>{Object.keys(F).forEach(k=>F[k]='');document.querySelectorAll('#filtros select').forEach(s=>s.value='');pagina=0;render();});
+
+function filtrarDocentes(){
+  return D.docentes.filter(d=>{
+    if(F.i&&d.i!==F.i)return false;
+    if(F.ci&&d.ci!==F.ci)return false;
+    if(F.e&&!(d.et||'').includes(F.e))return false;
+    if(F.ola&&d.ola!==F.ola)return false;
+    if(F.g&&d.g!==F.g)return false;
+    if(F.mod&&d.mod!==F.mod)return false;
+    if(F.ja&&!(d.ja||'').split('; ').includes(F.ja))return false;
+    if(F.pio&&!(d.pio||'').split(' / ').includes(F.pio)&&!(d.pi==='Sí'&&d.n===F.pio))return false;
+    return true;});
+}
+/* sesiones asistidas de una persona, limitadas a la etapa del filtro */
+function sesionesDe(d){
+  if(!F.e)return SES.filter(s=>d[s]==='Sí');
+  return [...new Set((asisPor[d.id]||[]).filter(a=>a.e===F.e&&a.a==='Sí').map(a=>a.s))];
+}
+function filtrarProg(){
+  return D.programacion.filter(r=>{
+    if(F.i&&r.i!==F.i)return false; if(F.ci&&r.ci!==F.ci)return false; if(F.ola&&r.ola!==F.ola)return false;
+    if(F.g&&r.g!==F.g)return false; if(F.mod&&r.mod!==F.mod)return false;
+    if(F.pio){const k=grupoKey(r.i,r.ci,r.g);const gr=GRUPOS[k];if(!gr||!(gr['Pionero responsable']||'').split(' / ').includes(F.pio))return false;}
+    if(F.e&&F.e!=='Las Olas')return false;
+    return true;});
+}
+
+/* ---------- utilidades de gráficas SVG ---------- */
+function ancho(el){return Math.max(280,el.clientWidth||600);}
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));const m=v/p;return (m<=1?1:m<=2?2:m<=5?5:10)*p;}
+function ticks(max,n=4){const t=[];const step=niceMax(max/n);for(let v=0;v<=max+1e-9;v+=step)t.push(v);return t;}
+
+function barrasAgrupadas(el,cats,series,opt={}){
+  const W=ancho(el),H=opt.h||260,m={t:18,r:8,b:34,l:40};
+  const iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const max=niceMax(Math.max(1,...series.flatMap(s=>s.values)));
+  const tk=ticks(max);const bw=iw/cats.length;const gap=2;const inner=Math.min(34,(bw*0.7-gap*(series.length-1))/series.length);
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(opt.aria||'')}"><g class="grid-l">`;
+  tk.forEach(v=>{const y=m.t+ih-v/max*ih;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}"/>`;});
+  s+=`</g><g class="ax">`;tk.forEach(v=>{const y=m.t+ih-v/max*ih;s+=`<text x="${m.l-6}" y="${y+4}" text-anchor="end">${fmt(v)}</text>`;});
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${m.t+ih}" y2="${m.t+ih}"/>`;
+  cats.forEach((c,i)=>{s+=`<text x="${m.l+bw*i+bw/2}" y="${H-12}" text-anchor="middle">${esc(c)}</text>`;});s+=`</g>`;
+  cats.forEach((c,i)=>{const gw=inner*series.length+gap*(series.length-1);const x0=m.l+bw*i+(bw-gw)/2;
+    series.forEach((se,j)=>{const v=se.values[i];const h=v/max*ih;const x=x0+j*(inner+gap),y=m.t+ih-h;
+      const r=Math.min(4,h);
+      s+=`<path class="hov" fill="${se.color}" d="M${x},${m.t+ih} V${y+r} Q${x},${y} ${x+r},${y} H${x+inner-r} Q${x+inner},${y} ${x+inner},${y+r} V${m.t+ih} Z" data-tip="<b>${esc(c)} · ${esc(se.name)}</b><br>${fmt(v)} personas${se.den?` (${pct(v,se.den[i])}% de ${fmt(se.den[i])})`:''}"/>`;
+      if(opt.etiquetas&&v>0)s+=`<text x="${x+inner/2}" y="${y-4}" text-anchor="middle" font-size="10.5" style="fill:var(--texto2)">${fmt(v)}</text>`;});});
+  s+=`</svg>`;el.innerHTML=s;bindTips(el);
+}
+function barrasH(el,items,opt={}){
+  const W=ancho(el),lw=opt.lw||150,rh=opt.rh||30,H=items.length*rh+6;const iw=W-lw-70;
+  const max=opt.max||Math.max(1,...items.map(i=>i.v));
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}">`;
+  items.forEach((it,k)=>{const y=k*rh+4,w=Math.max(it.v>0?2:0,it.v/max*iw),bh=rh-12;
+    s+=`<text x="${lw-10}" y="${y+bh/2+4}" text-anchor="end" font-size="12">${esc(it.l)}</text>`;
+    s+=`<rect x="${lw}" y="${y}" width="${iw}" height="${bh}" fill="var(--gris)" rx="4"/>`;
+    s+=`<rect class="hov" x="${lw}" y="${y}" width="${w}" height="${bh}" fill="${it.c||'var(--cobalt)'}" rx="4" data-tip="${esc(it.tip||(it.l+': '+fmt(it.v)))}"/>`;
+    s+=`<text x="${lw+iw+8}" y="${y+bh/2+4}" font-size="12" font-weight="500">${esc(it.txt!=null?it.txt:fmt(it.v))}</text>`;});
+  s+=`</svg>`;el.innerHTML=s;bindTips(el);
+}
+function apilada(el,segs,opt={}){ /* barra 100% con etiquetas */
+  const tot=segs.reduce((a,b)=>a+b.v,0)||1;
+  let h=`<div class="likert-bar" style="height:${opt.h||26}px">`;
+  segs.forEach(sg=>{if(sg.v<=0)return;const p=sg.v/tot*100;h+=`<span class="hov" style="width:${p}%;background:${sg.c};${sg.c.includes('gris')?'outline:1px solid var(--linea);outline-offset:-1px':''}" data-tip="<b>${esc(sg.l)}</b><br>${fmt(sg.v)} (${Math.round(p*10)/10}%)"></span>`;});
+  h+=`</div>`;return h;
+}
+
+/* =================== ASISTENCIA =================== */
+function renderAsistencia(docs){
+  const n=docs.length;
+  const sesCount={};SES.forEach(s=>sesCount[s]={UNITEC:0,CEUTEC:0,total:0});
+  let cinco=0,plan=0,canv=0;
+  docs.forEach(d=>{const ss=sesionesDe(d);ss.forEach(s=>{sesCount[s].total++;if(sesCount[s][d.i]!=null)sesCount[s][d.i]++;});
+    if((F.e?ss.length:d.tot)===5)cinco++; if(d.pl==='Sí')plan++; if(d.cv&&d.cv!=='No')canv++;});
+  const k=[
+    ['Personas en el filtro',fmt(n),F.e?`con registro en ${F.e}`:'todas las etapas'],
+    ['Asistieron a S1',fmt(sesCount.S1.total),`${pct(sesCount.S1.total,n)}% del filtro`],
+    ['Completaron las 5 sesiones',fmt(cinco),`${pct(cinco,n)}% del filtro`],
+    ['Entregaron el Planner',fmt(plan),`${pct(plan,n)}% del filtro`],
+    ['Inscritos en Canvas',fmt(canv),`${pct(canv,n)}% del filtro`]];
+  $('kpis').innerHTML=k.map(([a,b,c])=>`<div class="card kpi"><div class="et">${a}</div><div class="val">${b}</div><div class="det">${c}</div></div>`).join('');
+  const nU=docs.filter(d=>d.i==='UNITEC').length,nC=docs.filter(d=>d.i==='CEUTEC').length;
+  $('n-ses').textContent=`n = ${fmt(n)} personas (UNITEC ${fmt(nU)} · CEUTEC ${fmt(nC)})`;
+  barrasAgrupadas($('g-ses'),SES.map(s=>SESN[s]),[
+    {name:'UNITEC',color:COL.UNITEC,values:SES.map(s=>sesCount[s].UNITEC),den:SES.map(()=>nU)},
+    {name:'CEUTEC',color:COL.CEUTEC,values:SES.map(s=>sesCount[s].CEUTEC),den:SES.map(()=>nC)}],{etiquetas:true,aria:'Asistencia por sesión'});
+  const emb=[{l:'Personas en el filtro',v:n},{l:'S1 · Ecosistema',v:sesCount.S1.total},{l:'S2 · Planner',v:sesCount.S2.total},{l:'S3 · Evidencia',v:sesCount.S3.total},{l:'S5 · Secuencias',v:sesCount.S5.total},{l:'Planner entregado',v:plan}];
+  emb.forEach((e,i)=>{e.txt=`${fmt(e.v)} · ${pct(e.v,n)}%`;e.c=i===0?'var(--federal)':(i===emb.length-1?'var(--pacific)':'var(--cobalt)');});
+  $('n-emb').textContent=`n = ${fmt(n)}`;
+  barrasH($('g-emb'),emb,{lw:140,max:Math.max(1,n),rh:34});
+  const est={Completo:0,'En progreso':0,'Sin iniciar':0};docs.forEach(d=>est[d.est]=(est[d.est]||0)+1);
+  $('n-est').textContent=`n = ${fmt(n)}`;
+  $('g-est').innerHTML=apilada(null,[{l:'Completo',v:est.Completo,c:'var(--federal)'},{l:'En progreso',v:est['En progreso'],c:'var(--sky)'},{l:'Sin iniciar',v:est['Sin iniciar'],c:'var(--gris)'}])+
+    `<div class="leyenda" style="margin-top:8px"><span><i style="background:var(--federal)"></i>Completo: ${fmt(est.Completo)}</span><span><i style="background:var(--sky)"></i>En progreso: ${fmt(est['En progreso'])}</span><span><i class="sd"></i>Sin iniciar: ${fmt(est['Sin iniciar'])}</span></div>`;
+  bindTips($('g-est'));
+}
+
+/* =================== LAS OLAS =================== */
+function renderOlas(){
+  const prog=filtrarProg();const ses=prog.filter(r=>r.tipo==='Sesión');
+  const keys=[...new Set(prog.map(r=>grupoKey(r.i,r.ci,r.g)))];
+  const c=e=>ses.filter(r=>r.est===e).length;
+  const k=[['Grupos',keys.length,'en la programación vigente'],['Sesiones programadas',ses.length,'S1, S2, S3 y S5 por grupo'],
+    ['Realizadas',c('Realizada'),`${pct(c('Realizada'),ses.length)}% de las sesiones`],['Programadas-confirmadas',c('Programada-confirmada'),'confirmadas, sin marca de realizada'],
+    ['Pendientes / sin dato',c('Pendiente')+c('Sin dato'),'según la columna de confirmación']];
+  $('kpis-olas').innerHTML=k.map(([a,b,d])=>`<div class="card kpi"><div class="et">${a}</div><div class="val">${fmt(b)}</div><div class="det">${d}</div></div>`).join('');
+  $('ley-estado').innerHTML=Object.entries(ST).map(([e,col])=>`<span><i ${e==='Sin dato'?'class="sd"':`style="background:${col}"`}></i>${e}</span>`).join('')+`<span>◆ sesión con fecha · línea vertical = hoy</span>`;
+  /* calendario */
+  const el=$('g-cal');
+  if(!keys.length){el.innerHTML='<p class="vacio">No hay grupos para el filtro seleccionado.</p>';$('n-cal').textContent='';$('nota-hitos').textContent='';}
+  else{
+  const orden=keys.map(kk=>{const [i,ci,g]=kk.split('|');const rs=prog.filter(r=>grupoKey(r.i,r.ci,r.g)===kk);return {kk,i,ci,g,ola:rs[0].ola,mod:rs[0].mod,rs};})
+    .sort((a,b)=>a.ola.localeCompare(b.ola)||a.i.localeCompare(b.i)||a.ci.localeCompare(b.ci)||a.g.localeCompare(b.g));
+  const W=ancho(el),lw=Math.min(250,W*0.36),rw=110,rh=26,top=26,H=top+orden.length*rh+10;
+  const t0=new Date('2026-08-01').getTime(),t1=new Date('2026-12-31').getTime();const iw=W-lw-rw-10;
+  const X=f=>lw+(new Date(f).getTime()-t0)/(t1-t0)*iw;
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}">`;
+  const meses=[['2026-08-01','ago'],['2026-09-01','sep'],['2026-10-01','oct'],['2026-11-01','nov'],['2026-12-01','dic']];
+  meses.forEach(([f,l])=>{const x=X(f);s+=`<line x1="${x}" x2="${x}" y1="${top-6}" y2="${H}" stroke="var(--linea)"/><text x="${x+4}" y="${top-12}" font-size="11" style="fill:var(--texto2)">${l} 2026</text>`;});
+  s+=`<text x="${lw+iw+14}" y="${top-12}" font-size="11" style="fill:var(--texto2)">Sin fecha</text>`;
+  let olaPrev=null;
+  orden.forEach((o,k)=>{const y=top+k*rh;
+    if(k%2===0)s+=`<rect x="0" y="${y}" width="${W}" height="${rh}" fill="var(--gris)" opacity=".55"/>`;
+    if(o.ola!==olaPrev&&k>0)s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--federal)" stroke-width="1"/>`;olaPrev=o.ola;
+    const gr=GRUPOS[o.kk]||{};const hitos=o.rs.filter(r=>r.tipo==='Hito').map(r=>`${r.tema} (${r.sem||'—'}${r.tri&&r.tri!=='Sin dato'?' · '+r.tri:''})`);
+    const tipG=`<b>${o.i} ${o.ci} · ${o.g}</b><br>${o.ola} · ${o.mod}<br>Pionero: ${esc(gr['Pionero responsable']||'—')}<br>Apoyo IEDD: ${esc(gr['Apoyo IEDD']||'—')}<br>Docentes (maestro): ${fmt(gr['Docentes (maestro)']||0)}<br><br><b>Hitos (sin fecha en la programación)</b><br>${hitos.map(esc).join('<br>')}`;
+    s+=`<g class="hov" data-tip="${esc(tipG)}"><text x="8" y="${y+rh/2+4}" font-size="11.5" font-weight="500">${esc(o.ola)} · ${o.i==='UNITEC'?'UNITEC':'CEUTEC'} ${esc(o.ci.replace('San Pedro Sula','SPS').replace('Tegucigalpa','TGU').replace('La Ceiba','LCE'))} · ${esc(o.g)}</text><text x="${lw-10}" y="${y+rh/2+4}" font-size="10.5" text-anchor="end" style="fill:var(--texto2)">${o.mod==='Teledocencia'?'Tele.':'Pres.'}</text></g>`;
+    const conF=o.rs.filter(r=>r.tipo==='Sesión'&&r.f);const sinF=o.rs.filter(r=>r.tipo==='Sesión'&&!r.f);
+    if(conF.length>1){const xs=conF.map(r=>X(r.f));s+=`<line x1="${Math.min(...xs)}" x2="${Math.max(...xs)}" y1="${y+rh/2}" y2="${y+rh/2}" stroke="var(--linea)" stroke-width="2"/>`;}
+    conF.forEach(r=>{const x=X(r.f),cy=y+rh/2,z=7;const col=ST[r.est];
+      const t=`<b>${esc(r.s)} · ${esc(r.tema)}</b> — ${o.i} ${o.ci} ${o.g}<br>${fechaTxt(r.f)}${r.h?' · '+esc(r.h):''}<br>Estado: <b>${esc(r.est)}</b><br>Responsable: ${esc(r.resp||r.respTxt||'—')}<br>Apoyo IEDD: ${esc(r.apI||'—')}${r.obs?'<br><br>'+esc(r.obs):''}`;
+      s+=`<path class="hov" d="M${x},${cy-z} L${x+z},${cy} L${x},${cy+z} L${x-z},${cy} Z" fill="${col}" stroke="${r.est==='Sin dato'?'var(--federal)':'var(--white)'}" stroke-width="${r.est==='Sin dato'?1:1.5}" data-tip="${esc(t)}"/>`;});
+    sinF.forEach((r,j)=>{const x=lw+iw+14+j*46,cy=y+rh/2;const t=`<b>${esc(r.s)} · ${esc(r.tema)}</b><br>Sin fecha en la programación<br>Estado: <b>${esc(r.est)}</b><br>Responsable: ${esc(r.resp||r.respTxt||'—')}`;
+      s+=`<g class="hov" data-tip="${esc(t)}"><path d="M${x},${cy-6} L${x+6},${cy} L${x},${cy+6} L${x-6},${cy} Z" fill="${ST[r.est]}"/><text x="${x+9}" y="${cy+4}" font-size="10.5" style="fill:var(--texto2)">${esc(r.s)}</text></g>`;});
+  });
+  const hoy=new Date();const xh=X(hoy.toISOString().slice(0,10));if(xh>lw&&xh<lw+iw)s+=`<line x1="${xh}" x2="${xh}" y1="${top-6}" y2="${H}" stroke="var(--crimson)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  s+=`</svg>`;el.innerHTML=s;bindTips(el);
+  $('n-cal').textContent=`${orden.length} grupos · ${ses.length} sesiones`;
+  $('nota-hitos').textContent='Los hitos (preparación y entrega del Planner, retroalimentación y seguimiento) solo traen semana y trimestre, sin fecha; se muestran al pasar el cursor sobre el nombre del grupo. La "Sesión 4" de la programación (Secuencias) se registra como S5.';
+  }
+  /* estado por institución */
+  const inst=['UNITEC','CEUTEC'].filter(i=>!F.i||F.i===i);
+  $('g-estinst').innerHTML=inst.map(i=>{const r=ses.filter(x=>x.i===i);return `<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px"><b style="font-weight:500">${i}</b><span class="n">n = ${r.length} sesiones</span></div>`+
+    apilada(null,Object.keys(ST).map(e=>({l:e,v:r.filter(x=>x.est===e).length,c:ST[e]})))+`<div class="leyenda" style="margin-top:6px">${Object.keys(ST).map(e=>`<span>${e}: ${r.filter(x=>x.est===e).length}</span>`).join('')}</div></div>`;}).join('')||'<p class="vacio">Sin datos</p>';
+  bindTips($('g-estinst'));$('n-estinst').textContent=`n = ${ses.length}`;
+  /* modalidad x institución */
+  const mods=['Presencial','Teledocencia'];
+  let t=`<table><thead><tr><th class="sinorden">Modalidad</th>${inst.map(i=>`<th class="num sinorden">${i} · grupos</th><th class="num sinorden">${i} · sesiones</th>`).join('')}</tr></thead><tbody>`;
+  mods.forEach(m=>{t+=`<tr><td>${m}</td>`+inst.map(i=>{const gs=keys.filter(kk=>kk.startsWith(i+'|')&&prog.find(r=>grupoKey(r.i,r.ci,r.g)===kk).mod===m).length;const ss=ses.filter(r=>r.i===i&&r.mod===m).length;return `<td class="num">${gs}</td><td class="num">${ss}</td>`;}).join('')+`</tr>`;});
+  t+=`</tbody></table>`;$('t-mod').innerHTML=t;$('n-mod').textContent=`n = ${keys.length} grupos`;
+  /* pioneros */
+  let pios=D.pioneros.filter(p=>(!F.i||p['Institución']===F.i)&&(!F.ci||p['Ciudad/Campus']===F.ci)&&(!F.pio||p.Nombre===F.pio));
+  if(F.ola||F.g||F.mod)pios=pios.filter(p=>(p['Grupos que lidera (Las Olas)']||'').split('; ').some(x=>(!F.ola||x.includes(F.ola+' '))&&(!F.g||x.includes(F.g))&&(!F.mod||x.includes(F.mod))));
+  pios.sort((a,b)=>(a['Institución']+a['Ciudad/Campus']+a.Nombre).localeCompare(b['Institución']+b['Ciudad/Campus']+b.Nombre,'es'));
+  const pb=(a,b)=>`<div style="display:flex;align-items:center;gap:6px;min-width:84px" title="${fmt(a)} de ${fmt(b)}"><div class="barra" style="flex:1"><span style="width:${pct(a,b)}%"></span></div><span style="min-width:40px;text-align:right;font-size:11.5px">${pct(a,b)}%</span></div>`;
+  let h=`<table><thead><tr><th class="sinorden">Pionero</th><th class="sinorden">Institución</th><th class="sinorden" style="min-width:120px">Grupos que lidera</th><th class="sinorden">Apoyo IEDD</th><th class="num sinorden">Sesiones<br>realiz. / asig.</th><th class="num sinorden">Docentes</th><th class="sinorden">% con S1</th><th class="sinorden">% con S3</th><th class="sinorden">% con Planner</th></tr></thead><tbody>`;
+  pios.forEach(p=>{const n=p['Docentes acompañados (maestro)']||0;const gl=(p['Grupos que lidera (Las Olas)']||'').split('; ').filter(x=>x);
+    const esMarco=p['Sesiones asignadas']>10;
+    const gtxt=(esMarco?'S5 (Secuencias) en todos los grupos<br>':'')+D.grupos.filter(g=>(g['Pionero responsable']||'').split(' / ').includes(p.Nombre)).map(g=>`${g['Ola']} · ${g['Grupo'].replace('Grupo ','G')} · ${g['Modalidad']==='Teledocencia'?'Tele.':'Pres.'}`).join('<br>');
+    h+=`<tr><td style="max-width:210px"><b style="font-weight:500">${esc(p.Nombre)}</b><br><span class="n">${esc(p['Programa / cargo']||'')}</span></td><td><span class="chip ${p['Institución']==='UNITEC'?'u':'c'}">${esc(p['Institución'])}</span><br><span class="n">${esc(p['Ciudad/Campus'])}</span></td><td style="font-size:12px;white-space:nowrap">${gtxt||'—'}</td><td style="font-size:12px">${esMarco?`${(p['Apoyo IEDD']||'').split(', ').length} Apoyo IEDD (todos los grupos)`:esc(p['Apoyo IEDD']||'—')}</td><td class="num">${fmt(p['Sesiones realizadas'])} / ${fmt(p['Sesiones asignadas'])}</td><td class="num">${fmt(n)}</td><td>${n?pb(p['Docentes con S1'],n):'—'}</td><td>${n?pb(p['Docentes con S3'],n):'—'}</td><td>${n?pb(p['Docentes con Planner entregado'],n):'—'}</td></tr>`;});
+  h+=`</tbody></table>`;$('t-pio').innerHTML=pios.length?h:'<p class="vacio">Ningún Pionero coincide con el filtro.</p>';
+  $('n-pio').textContent=`${pios.length} de ${D.pioneros.length} Pioneros`;
+}
+
+/* =================== EVALUACIONES =================== */
+const EV=D.evaluaciones;
+$('ev-sel').innerHTML=EV.map((e,i)=>`<option value="${i}">${e.ses} · ${esc(SESN[e.ses].split(' · ')[1])} — ${esc(e.etapa)} (n = ${e.n})</option>`).join('');
+opts($('ev-inst'),['UNITEC','CEUTEC','Ambos'],'Todas');
+const def=EV.findIndex(e=>e.etapa==='Las Olas');$('ev-sel').value=def>=0?def:0;
+$('ev-sel').addEventListener('change',renderEval);$('ev-inst').addEventListener('change',renderEval);
+$('ley-lik').innerHTML=[1,2,3,4,5].map(v=>`<span><i ${v===3?'class="sd"':`style="background:${LIK[v]}"`}></i>${LIKT[v]}</span>`).join('');
+function mediaLik(e,inst){let s=0,n=0;e.resp.forEach(r=>{if(inst&&r.i!==inst)return;e.preguntas.forEach((q,j)=>{if(q.tipo==='Likert 1-5'&&r.v[j]!=null){s+=r.v[j];n++;}});});return n?{m:s/n,n}:null;}
+function renderEval(){
+  const e=EV[+$('ev-sel').value];const inst=$('ev-inst').value;const resp=e.resp.filter(r=>!inst||r.i===inst);
+  $('ev-n').textContent=`n = ${fmt(resp.length)} respuestas${inst?' de '+inst:''} · hoja ${e.hoja}`;
+  const lik=e.preguntas.map((q,j)=>({q,j})).filter(x=>x.q.tipo==='Likert 1-5');
+  const diez=e.preguntas.map((q,j)=>({q,j})).filter(x=>x.q.tipo==='Escala 1-10');
+  $('n-lik').textContent=`n = ${fmt(resp.length)}`;
+  $('g-lik').innerHTML=lik.length?lik.map(({q,j})=>{const vals=resp.map(r=>r.v[j]).filter(v=>v!=null);const cnt=[1,2,3,4,5].map(v=>vals.filter(x=>Math.round(x)===v).length);
+    const m=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;const fav=pct(cnt[3]+cnt[4],vals.length);
+    return `<div class="likert-fila"><div class="q"><b>${q.c}</b> · ${esc(q.t)}</div>${apilada(null,[1,2,3,4,5].map((v,k)=>({l:LIKT[v],v:cnt[k],c:LIK[v]})),{h:20})}<div class="prom" data-tip="Promedio (1–5) · ${fav}% de acuerdo (4–5) · n = ${vals.length}">${m.toFixed(2)}</div><div class="n" style="grid-column:1/3">${fav}% de acuerdo o totalmente de acuerdo · n = ${fmt(vals.length)}</div></div>`;}).join(''):'<p class="vacio">Esta encuesta no tiene preguntas Likert (1–5). Revisa las preguntas en escala 1–10 más abajo.</p>';
+  bindTips($('g-lik'));
+  /* comparación */
+  const comp=EV.map((x,i)=>{const r=mediaLik(x,inst);return r?{i,l:`${x.ses} · ${x.etapa}`,m:r.m,nr:x.resp.filter(y=>!inst||y.i===inst).length}:null;}).filter(Boolean);
+  barrasH($('g-comp'),comp.map(c=>({l:c.l,v:c.m,txt:c.m.toFixed(2),c:c.i===+$('ev-sel').value?'var(--federal)':'var(--sky)',tip:`<b>${c.l}</b><br>Promedio Likert ${c.m.toFixed(2)} · n = ${c.nr} respuestas`})),{lw:170,max:5,rh:30});
+  /* escala 1-10 */
+  $('card-10').style.display=diez.length?'':'none';
+  $('n-10').textContent=`n = ${fmt(resp.length)}`;
+  $('g-10').innerHTML=`<div class="grid g2">`+diez.map(({q,j})=>{const vals=resp.map(r=>r.v[j]).filter(v=>v!=null);const cnt=Array.from({length:10},(_,k)=>vals.filter(x=>Math.round(x)===k+1).length);const mx=Math.max(1,...cnt);const m=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
+    let svg=`<svg viewBox="0 0 400 110" height="110">`;cnt.forEach((c,k)=>{const h=c/mx*70,x=8+k*39,y=82-h;svg+=`<rect class="hov" x="${x}" y="${y}" width="33" height="${Math.max(h,c?2:0)}" rx="3" fill="${k>=8?'var(--cobalt)':'var(--sky)'}" data-tip="Valor ${k+1}: ${c} respuestas (${pct(c,vals.length)}%)"/><text x="${x+16.5}" y="98" text-anchor="middle" font-size="11" style="fill:var(--texto2)">${k+1}</text>`;});svg+=`<line x1="4" x2="396" y1="82" y2="82" stroke="var(--linea)"/></svg>`;
+    return `<div><div style="font-size:12.5px"><b style="font-weight:500">${q.c}</b> · ${esc(q.t)}</div><div style="display:flex;align-items:baseline;gap:10px;margin:4px 0"><span style="font-size:24px;font-weight:700">${m.toFixed(2)}</span><span class="n">promedio · ${pct(cnt[8]+cnt[9],vals.length)}% marcó 9 o 10 · n = ${vals.length}</span></div>${svg}</div>`;}).join('')+`</div>`;
+  bindTips($('g-10'));
+  /* comentarios */
+  const com=D.comentarios.filter(c=>c.s===e.ses&&c.e===e.etapa&&(!inst||c.i===inst));
+  const temas={};com.forEach(c=>c.th.forEach(t=>{const o=temas[t]=temas[t]||{t,n:0,p:0,neu:0,neg:0};o.n++;if(c.to==='Positivo')o.p++;else if(c.to==='Negativo')o.neg++;else o.neu++;}));
+  const lista=Object.values(temas).filter(o=>o.t!=='Otros').sort((a,b)=>b.n-a.n).slice(0,10);
+  $('n-tem').textContent=`n = ${fmt(com.length)} comentarios sustantivos`;
+  const el=$('g-tem');
+  if(!lista.length){el.innerHTML='<p class="vacio">Sin comentarios para esta selección.</p>';}
+  else{const W=ancho(el),lw=Math.min(240,W*0.42),rh=28,H=lista.length*rh+4,iw=W-lw-96,mx=Math.max(...lista.map(o=>o.n));
+    let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}">`;
+    lista.forEach((o,k)=>{const y=k*rh+3,bh=rh-10;let x=lw;s+=`<text x="${lw-10}" y="${y+bh/2+4}" text-anchor="end" font-size="12">${esc(o.t)}</text>`;
+      [['p','var(--cobalt)','Positivo'],['neu','var(--gris)','Neutro'],['neg','var(--vermilion)','Negativo']].forEach(([kk,col,lab])=>{const w=o[kk]/mx*iw;if(w<=0)return;s+=`<rect class="hov" x="${x}" y="${y}" width="${Math.max(w-2,1)}" height="${bh}" fill="${col}" ${col.includes('gris')?'stroke="var(--linea)"':''} data-tip="<b>${esc(o.t)}</b><br>${lab}: ${o[kk]} de ${o.n} comentarios"/>`;x+=w;});
+      s+=`<text x="${x+6}" y="${y+bh/2+4}" font-size="12" font-weight="500">${o.n} · ${pct(o.n,com.length)}%</text>`;});
+    s+=`</svg>`;el.innerHTML=s;bindTips(el);}
+  /* interpretación */
+  const pos=com.filter(c=>c.to==='Positivo'),mej=com.filter(c=>c.m||c.to==='Negativo');
+  const top=(arr,n)=>{const m={};arr.forEach(c=>c.th.forEach(t=>{if(t!=='Otros'&&t!=='Satisfacción y reconocimiento')(m[t]=m[t]||[]).push(c);}));return Object.entries(m).sort((a,b)=>b[1].length-a[1].length).slice(0,n);};
+  const cita=arr=>{const c=arr.filter(x=>x.t.length>=50&&x.t.length<=240).sort((a,b)=>Math.abs(a.t.length-140)-Math.abs(b.t.length-140))[0]||arr[0];return c?c.t:'';};
+  const bloque=(tit,items,cls,tot)=>`<h3 style="font-size:13.5px;margin:12px 0 2px">${tit}</h3><ul class="temas-lista">`+(items.length?items.map(([t,arr])=>`<li><div class="t">${esc(t)}</div><div class="c">${arr.length} comentarios · ${pct(arr.length,tot)}% de este grupo</div><blockquote class="${cls}">“${esc(cita(arr))}”</blockquote></li>`).join(''):'<li class="c">Sin comentarios suficientes.</li>')+`</ul>`;
+  const princ=lista.slice(0,3).map(o=>o.t).join(', ');
+  $('interp').innerHTML=(com.length?`<p style="margin:0 0 4px;font-size:13px">Temas más mencionados: <b style="font-weight:500">${esc(princ||'—')}</b>. ${fmt(pos.length)} comentarios con tono positivo (${pct(pos.length,com.length)}%) y ${fmt(com.filter(c=>c.to==='Negativo').length)} con tono negativo.</p>`:'')+
+    bloque('Fortalezas',top(pos,3),'',pos.length)+bloque('Oportunidades de mejora',top(mej,3),'neg',mej.length)+
+    `<p class="nota-graf">Fortalezas: comentarios con tono positivo. Oportunidades: respuestas a preguntas sobre faltantes, barreras, retos o mejoras, y comentarios con tono negativo.</p>`;
+}
+
+/* =================== DOCENTES =================== */
+let pagina=0,orden={k:'n',d:1};const POR=25;
+const COLS=[['n','Nombre'],['i','Institución'],['ci','Ciudad'],['f','Facultad / área'],['ja','JA'],['ola','Ola'],['g','Grupo'],['pio','Pionero'],['ses','Sesiones'],['tot','Total'],['cv','Canvas'],['pl','Planner'],['est','Estado']];
+$('buscar').addEventListener('input',()=>{pagina=0;renderDocentes(filtrarDocentes());});
+$('f-est').addEventListener('change',()=>{pagina=0;renderDocentes(filtrarDocentes());});
+$('f-pl').addEventListener('change',()=>{pagina=0;renderDocentes(filtrarDocentes());});
+function renderDocentes(docs){
+  const q=$('buscar').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const fe=$('f-est').value,fp=$('f-pl').value;
+  let L=docs.filter(d=>(!fe||d.est===fe)&&(!fp||d.pl===fp)&&(!q||`${d.n} ${d.c||''} ${d.pr||''}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q)));
+  L.sort((a,b)=>{const k=orden.k;let x=k==='ses'?sesionesDe(a).length:a[k],y=k==='ses'?sesionesDe(b).length:b[k];if(typeof x==='number'||typeof y==='number')return ((x||0)-(y||0))*orden.d;return String(x||'').localeCompare(String(y||''),'es')*orden.d;});
+  const tot=L.length,pg=Math.max(1,Math.ceil(tot/POR));if(pagina>=pg)pagina=pg-1;
+  const P=L.slice(pagina*POR,pagina*POR+POR);
+  let h=`<table><thead><tr>${COLS.map(([k,l])=>`<th data-k="${k}" class="${k==='tot'?'num':''}">${l} <span class="flecha">${orden.k===k?(orden.d>0?'▲':'▼'):''}</span></th>`).join('')}</tr></thead><tbody>`;
+  P.forEach(d=>{const ss=new Set(sesionesDe(d));
+    h+=`<tr class="clic" data-id="${d.id}" tabindex="0"><td><b style="font-weight:500">${esc(d.n)}</b>${d.pi==='Sí'?' <span class="chip u" title="Pionero">Pionero</span>':''}${d.esja==='Sí'?' <span class="chip" title="Jefe académico">JA</span>':''}<br><span class="n">${esc(d.c||'sin correo')}</span></td>
+    <td>${d.i==='Sin dato'?'Sin dato':`<span class="chip ${d.i==='UNITEC'?'u':'c'}">${d.i}</span>`}</td><td>${esc(d.ci)}</td><td style="font-size:12px">${esc(d.f)}</td><td style="font-size:12px">${esc(d.ja||'—')}</td><td>${esc(d.ola||'—')}</td><td>${esc(d.g||'—')}</td><td style="font-size:12px">${esc(d.pio||'—')}</td>
+    <td><span class="ses">${SES.map(s=>`<span class="${ss.has(s)?'si':(!F.e&&d[s]==='No'?'no':'')}" title="${s}: ${ss.has(s)?'Sí':(d[s]==='No'?'No':'Sin registro')}">${s}</span>`).join('')}</span></td>
+    <td class="num">${F.e?ss.size:d.tot}</td><td>${esc(d.cv)}</td><td>${esc(d.pl)}</td><td>${esc(d.est)}</td></tr>`;});
+  h+=`</tbody></table>`;
+  $('t-doc').innerHTML=tot?h:'<p class="vacio">Ninguna persona coincide con la búsqueda y los filtros.</p>';
+  $('n-doc').textContent=`${fmt(tot)} personas${F.e?' · sesiones de la etapa '+F.e:''}`;
+  $('pag').innerHTML=tot>POR?`<button type="button" id="ant" ${pagina===0?'disabled':''}>Anterior</button><span>Página ${pagina+1} de ${pg}</span><button type="button" id="sig" ${pagina>=pg-1?'disabled':''}>Siguiente</button>`:'';
+  if($('ant'))$('ant').onclick=()=>{pagina--;renderDocentes(filtrarDocentes());};
+  if($('sig'))$('sig').onclick=()=>{pagina++;renderDocentes(filtrarDocentes());};
+  $('t-doc').querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;orden=orden.k===k?{k,d:-orden.d}:{k,d:1};renderDocentes(filtrarDocentes());});
+  $('t-doc').querySelectorAll('tr.clic').forEach(tr=>{tr.onclick=()=>detalle(tr.dataset.id);tr.onkeydown=e=>{if(e.key==='Enter')detalle(tr.dataset.id);};});
+}
+function detalle(id){
+  const d=D.docentes.find(x=>x.id===id);const as=(asisPor[id]||[]).slice().sort((a,b)=>ETAPAS.indexOf(a.e)-ETAPAS.indexOf(b.e)||a.s.localeCompare(b.s));
+  const cv=canvasPor[id]||[];
+  let h=`<h3>${esc(d.n)}</h3><div class="n">${esc(d.c||'sin correo')} · ID ${d.id}</div>
+  <div class="dl">
+   <div><span>Institución</span>${esc(d.i)}</div><div><span>Ciudad / campus</span>${esc(d.ci)}</div><div><span>Facultad / área</span>${esc(d.f)}</div>
+   <div><span>Programa</span>${esc(d.pr||'—')}</div><div><span>Jefe académico</span>${esc(d.ja||'—')}</div><div><span>Es JA / Es Pionero</span>${esc(d.esja)} / ${esc(d.pi)}${d.esja==='Sí'&&d.jareg?' · registro del curso: '+esc(d.jareg):''}</div>
+   <div><span>Etapa(s)</span>${esc(d.et)}</div><div><span>Ola y grupo (Las Olas)</span>${esc(d.ola||'—')} · ${esc(d.g||'—')}${d.mod?' · '+esc(d.mod):''}</div><div><span>Pionero que lo acompañó</span>${esc(d.pio||'—')}</div>
+   <div><span>Canvas</span>${esc(d.cv)}${cv.length?'<br><span class="n" style="display:inline">'+cv.map(c=>`${c.curso}: Planner ${c.ep} · webinar ${c.ew}`).map(esc).join('<br>')+'</span>':''}</div>
+   <div><span>Entrega del Planner</span>${esc(d.pl)}${d.plf?' ('+esc(d.plf)+')':''}</div><div><span>Estado general</span>${esc(d.est)} · ${d.tot} de 5 sesiones</div>
+  </div>
+  <h3 style="font-size:14px;margin:8px 0 6px">Registros de asistencia</h3>`;
+  h+=as.length?`<div class="tabla-wrap"><table><thead><tr><th class="sinorden">Sesión</th><th class="sinorden">Etapa</th><th class="sinorden">Asistió</th><th class="sinorden">Fecha</th><th class="sinorden">Ola · grupo</th><th class="sinorden">Fuente</th></tr></thead><tbody>`+
+    as.map(a=>`<tr><td>${esc(SESN[a.s]||a.s)}</td><td>${esc(a.e)}</td><td>${esc(a.a)}</td><td>${fechaTxt(a.f)}</td><td>${esc([a.ola,a.g].filter(Boolean).join(' · ')||'—')}</td><td style="font-size:11.5px">${esc(a.src)}<br><span class="n">${esc(a.ar)}</span></td></tr>`).join('')+`</tbody></table></div>`:'<p class="vacio">Sin registros de asistencia.</p>';
+  $('modal-cont').innerHTML=h;$('modal').classList.add('abierto');$('cerrar').focus();
+}
+$('cerrar').onclick=()=>$('modal').classList.remove('abierto');
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').classList.remove('abierto');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('abierto');});
+
+/* =================== NOTAS =================== */
+$('notas-lista').innerHTML=D.notas.map(n=>`<p><span class="cat">${esc(n.cat)}</span>${esc(n.t)}</p>`).join('');
+
+/* =================== render =================== */
+function render(){
+  const docs=filtrarDocentes();
+  const act=Object.entries(F).filter(([k,v])=>v).length;
+  $('resumen-filtro').textContent=act?`${act} filtro(s) activo(s) · ${fmt(docs.length)} personas`:`Sin filtros · ${fmt(docs.length)} personas`;
+  renderAsistencia(docs);renderOlas();renderDocentes(docs);
+}
+render();renderEval();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{render();renderEval();},150);});
+/* sección activa en la navegación */
+const links=[...document.querySelectorAll('nav.secciones a')];
+const obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.toggle('activo',l.getAttribute('href')==='#'+en.target.id));}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>obs.observe(s));
+window.__DASH_OK=true;
+})();
+</script>
+</body>
+</html>
