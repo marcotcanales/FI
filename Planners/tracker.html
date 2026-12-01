@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracker de Capacitación</title>
+<style>
+@font-face{font-family:'Poppins';font-weight:300;src:url('fonts/Poppins-Light.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:400;src:url('fonts/Poppins-Regular.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:500;src:url('fonts/Poppins-Medium.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:700;src:url('fonts/Poppins-Bold.ttf') format('truetype');}
+:root{
+  /* UNITEC */
+  --federal:#06065C; --cobalt:#0F49B6; --pacific:#03AED2; --sky:#47C8F0;
+  /* CEUTEC */
+  --carmine:#93061E; --crimson:#DF1B3B; --vermilion:#E04332; --pink:#FF5F72;
+  --white:#FFFFFF; --gris:#F2F2F2;
+  --texto:#06065C; --texto2:rgba(6,6,92,.68); --linea:rgba(6,6,92,.14); --linea2:rgba(6,6,92,.07);
+  --c-unitec:var(--cobalt); --c-ceutec:var(--crimson);
+  --st-real:var(--federal); --st-conf:var(--sky); --st-pend:var(--vermilion); --st-sd:var(--gris);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Poppins',sans-serif;color:var(--texto);background:var(--gris);font-size:14px;line-height:1.5}
+a{color:var(--cobalt)}
+/* ---------- Encabezado ---------- */
+.marca{background:var(--white);border-bottom:1px solid var(--linea)}
+.marca .in{max-width:1280px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logos{display:flex;align-items:center;gap:22px}
+.logos img{height:34px;width:auto;display:block}
+.logos .sep{width:1px;height:34px;background:var(--linea)}
+.actualizado{margin-left:auto;font-size:12.5px;color:var(--texto2);text-align:right}
+.actualizado b{color:var(--texto);font-weight:500}
+.hero{background:var(--federal);color:var(--white);position:relative;overflow:hidden}
+.hero .in{max-width:1280px;margin:0 auto;padding:30px 24px 32px;position:relative;z-index:1}
+.hero h1{margin:0;font-weight:700;font-size:28px;letter-spacing:-.01em}
+.hero .eyebrow{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-bottom:6px}
+.hero p{margin:6px 0 0;font-weight:300;font-size:15px;max-width:760px}
+.hero .facetas{position:absolute;right:0;top:0;bottom:0;width:38%;pointer-events:none}
+.hero .facetas span{position:absolute;top:0;bottom:0;background:var(--cobalt)}
+.hero .facetas span:nth-child(1){right:0;width:100%;clip-path:polygon(55% 0,100% 0,100% 100%,30% 100%)}
+.hero .facetas span:nth-child(2){right:0;width:100%;background:var(--federal);clip-path:polygon(78% 0,100% 0,100% 100%,62% 100%)}
+.hero .facetas span:nth-child(3){right:0;width:100%;background:var(--crimson);clip-path:polygon(92% 0,100% 0,100% 100%,86% 100%)}
+nav.secciones{background:var(--white);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:20}
+nav.secciones .in{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto}
+nav.secciones a{padding:12px 14px;text-decoration:none;color:var(--texto);font-weight:500;font-size:13.5px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.secciones a:hover{border-bottom-color:var(--sky)}
+nav.secciones a.pag{color:var(--cobalt)}
+.dms{display:inline-flex;gap:3px;vertical-align:middle}
+.dm{width:12px;height:12px;display:inline-block;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--linea)}
+.chip.ok{background:var(--federal);border-color:var(--federal);color:var(--white)}
+nav.secciones a.activo{border-bottom-color:var(--cobalt)}
+/* ---------- Filtros ---------- */
+.filtros{background:var(--white);border-bottom:1px solid var(--linea)}
+.filtros .in{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end}
+.filtros label{display:flex;flex-direction:column;font-size:11.5px;font-weight:500;color:var(--texto2);gap:3px}
+select,input[type=search]{font-family:'Poppins',sans-serif;font-size:13px;color:var(--texto);border:1px solid var(--linea);border-radius:4px;padding:6px 8px;background:var(--white);min-width:130px;max-width:220px}
+select:focus,input:focus{outline:2px solid var(--sky);outline-offset:0}
+button{font-family:'Poppins',sans-serif;font-size:13px;font-weight:500;border:1px solid var(--cobalt);background:var(--white);color:var(--cobalt);border-radius:4px;padding:6px 12px;cursor:pointer}
+button:hover{background:var(--cobalt);color:var(--white)}
+.filtros .resumen-filtro{font-size:12px;color:var(--texto2);margin-left:auto;align-self:center}
+/* ---------- Secciones ---------- */
+main{max-width:1280px;margin:0 auto;padding:8px 24px 40px}
+section{scroll-margin-top:60px;padding-top:26px}
+h2{font-size:21px;font-weight:700;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:12px;height:12px;background:var(--cobalt);transform:rotate(45deg);display:inline-block}
+.sub{color:var(--texto2);font-size:13px;margin:0 0 16px}
+h3{font-size:15px;font-weight:700;margin:0}
+.grid{display:grid;gap:16px}
+.grid>*{min-width:0}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g32{grid-template-columns:3fr 2fr}
+@media(max-width:1000px){.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g32{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--linea);border-radius:4px;padding:16px 18px;min-width:0;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.card .cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.n{font-size:12px;color:var(--texto2);white-space:nowrap}
+.kpi{border-top:3px solid var(--cobalt)}
+.kpi .et{font-size:12.5px;color:var(--texto2);font-weight:500}
+.kpi .val{font-size:30px;font-weight:700;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .det{font-size:12px;color:var(--texto2);margin-top:2px}
+.vista{display:inline-flex;margin:0 0 10px;border:1px solid var(--cobalt);border-radius:4px;overflow:hidden}
+.vista button{border:0;border-radius:0;padding:5px 12px;font-size:12.5px}
+.vista button.on{background:var(--cobalt);color:var(--white)}
+tr.total td{font-weight:700;border-top:2px solid var(--federal)}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--texto2);margin:2px 0 8px}
+.leyenda i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px;border-radius:2px}
+.leyenda i.sd{background:var(--gris);border:1px solid var(--linea)}
+.nota-graf{font-size:11.5px;color:var(--texto2);margin-top:6px}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:'Poppins',sans-serif;fill:var(--texto)}
+.ax text{font-size:11px;fill:var(--texto2)}
+.ax line,.ax path{stroke:var(--linea)}
+.grid-l line{stroke:var(--linea2)}
+.hov:hover{opacity:.82;cursor:default}
+/* tabla */
+.tabla-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{text-align:left;font-weight:500;color:var(--texto2);border-bottom:2px solid var(--federal);padding:8px 8px;white-space:nowrap;cursor:pointer;user-select:none;background:var(--white);position:sticky;top:0}
+th.sinorden{cursor:default}
+th .flecha{font-size:10px;color:var(--cobalt)}
+td{border-bottom:1px solid var(--linea2);padding:7px 8px;vertical-align:top}
+tbody tr.clic{cursor:pointer}
+tbody tr.clic:hover{background:rgba(71,200,240,.12)}
+td .n{white-space:normal}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:11px;font-weight:500;padding:1px 8px;border-radius:10px;border:1px solid var(--linea);white-space:nowrap}
+.chip.u{border-color:var(--cobalt);color:var(--cobalt)}
+.chip.c{border-color:var(--crimson);color:var(--carmine)}
+.ses{display:inline-flex;gap:3px}
+.ses span{width:22px;height:18px;font-size:10px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;border-radius:3px;border:1px solid var(--linea);color:var(--texto2)}
+.ses span.si{background:var(--cobalt);border-color:var(--cobalt);color:var(--white)}
+.ses span.no{background:var(--white);border-color:var(--vermilion);color:var(--vermilion)}
+.barra{height:8px;background:var(--gris);border-radius:4px;overflow:hidden;min-width:28px}
+.barra span{display:block;height:100%;background:var(--cobalt);border-radius:4px}
+.paginacion{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:12.5px;color:var(--texto2)}
+/* evaluaciones */
+.likert-fila{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:4px 12px;align-items:center;margin-bottom:12px}
+.likert-fila .q{font-size:12.5px;grid-column:1/3}
+.likert-fila .q b{font-weight:500}
+.likert-bar{display:flex;height:20px;gap:2px}
+.likert-bar span{display:block;height:100%}
+.likert-bar span:first-child{border-radius:4px 0 0 4px}
+.likert-bar span:last-child{border-radius:0 4px 4px 0}
+.likert-fila .prom{font-size:13px;font-weight:700;text-align:right}
+.temas-lista{list-style:none;padding:0;margin:0}
+.temas-lista li{padding:10px 0;border-bottom:1px solid var(--linea2)}
+.temas-lista li:last-child{border-bottom:0}
+.temas-lista .t{font-weight:500;font-size:13px}
+.temas-lista .c{font-size:11.5px;color:var(--texto2)}
+blockquote{margin:6px 0 0;padding:6px 10px;border-left:3px solid var(--sky);background:rgba(71,200,240,.08);font-size:12.5px;font-weight:300;font-style:italic}
+blockquote.neg{border-left-color:var(--vermilion);background:rgba(224,67,50,.06)}
+/* tooltip */
+#tip{position:fixed;pointer-events:none;background:var(--federal);color:var(--white);font-size:12px;padding:8px 10px;border-radius:4px;max-width:320px;z-index:100;display:none;line-height:1.45}
+#tip b{font-weight:700}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(6,6,92,.45);display:none;align-items:flex-start;justify-content:center;z-index:90;padding:40px 16px;overflow-y:auto}
+.modal.abierto{display:flex}
+.modal .caja{background:var(--white);max-width:780px;width:100%;border-radius:4px;border-top:6px solid var(--cobalt);padding:22px 24px;position:relative}
+.modal .cerrar{position:absolute;right:14px;top:12px}
+.modal h3{font-size:19px;margin-bottom:2px}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;margin:16px 0}
+@media(max-width:700px){.dl{grid-template-columns:1fr 1fr}}
+.dl div span{display:block;font-size:11px;color:var(--texto2);font-weight:500}
+.notas-lista{columns:2;column-gap:28px;font-size:12.5px}
+@media(max-width:900px){.notas-lista{columns:1}}
+.notas-lista p{break-inside:avoid;margin:0 0 10px}
+.notas-lista .cat{font-weight:500;color:var(--cobalt);font-size:11px;text-transform:uppercase;letter-spacing:.04em;display:block}
+details summary{cursor:pointer;font-weight:500;color:var(--cobalt);margin:4px 0 10px}
+footer{background:var(--federal);color:var(--white);font-size:12px}
+footer .in{max-width:1280px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-weight:300}
+.vacio{color:var(--texto2);font-size:13px;padding:20px 0;text-align:center}
+@media(max-width:640px){.hero h1{font-size:22px}.logos img{height:26px}.hero .facetas{width:30%}main,.filtros .in,.marca .in,.hero .in{padding-left:16px;padding-right:16px}}
+@media(max-width:640px){.n{white-space:normal}}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca"><div class="in">
+    <div class="logos">
+      <img src="img/unitec-horizontal-color.png" alt="Imagotipo de UNITEC">
+      <span class="sep" aria-hidden="true"></span>
+      <img src="img/ceutec-horizontal-color.png" alt="Imagotipo de CEUTEC">
+    </div>
+    <div class="actualizado">Última actualización de los datos<br><b id="fecha-act">—</b></div>
+  </div></div>
+  <div class="hero">
+    <div class="facetas" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="in">
+      <div class="eyebrow">Proyecto Ecosistema de Aprendizaje · Tracker</div>
+      <h1>Seguimiento de la capacitación docente</h1>
+      <p>Asistencia, Las Olas y Pioneros, y listado de docentes de UNITEC y CEUTEC: Piloto, Taller de los 100 y Las Olas. Decanatura de Innovación Educativa y Desarrollo Docente (IEDD).</p>
+    </div>
+  </div>
+</header>
+<nav class="secciones" aria-label="Secciones"><div class="in">
+  <a href="index.html" class="pag">← Portada</a><a href="#asistencia">Asistencia</a><a href="#olas">Las Olas y Pioneros</a><a href="#docentes">Listado de docentes</a><a href="#notas">Notas</a><a href="feedback.html" class="pag" style="margin-left:auto">Feedback de las sesiones →</a>
+</div></nav>
+<div class="filtros" id="filtros"><div class="in">
+  <label>Institución<select id="f-i"></select></label>
+  <label>Ciudad / campus<select id="f-ci"></select></label>
+  <label>Facultad<select id="f-fa"></select></label>
+  <label>Etapa<select id="f-e"></select></label>
+  <label>Ola<select id="f-ola"></select></label>
+  <label>Grupo<select id="f-g"></select></label>
+  <label>Modalidad<select id="f-mod"></select></label>
+  <label>Jefe académico<select id="f-ja"></select></label>
+  <label>Pionero<select id="f-pio"></select></label>
+  <button id="limpiar" type="button">Limpiar filtros</button>
+  <span class="resumen-filtro" id="resumen-filtro"></span>
+</div></div>
+
+<main>
+<!-- ================= ASISTENCIA ================= -->
+<section id="asistencia">
+  <h2>Asistencia</h2>
+  <p class="sub">Personas registradas en cualquier fuente (archivo maestro, listas de asistencia, encuestas con nombre y Canvas). Una asistencia cuenta una vez por persona y sesión aunque aparezca en varias fuentes. Los filtros de arriba aplican a todas las secciones de esta página.</p>
+  <div class="grid g5" id="kpis"></div>
+  <div class="grid g32" style="margin-top:16px">
+    <div class="card"><div class="cab"><h3>Asistencia por sesión frente a inscritos</h3><span class="n" id="n-ses"></span></div>
+      <div class="vista" role="group" aria-label="Vista de la gráfica"><button type="button" data-v="comb" class="on">UNITEC + CEUTEC</button><button type="button" data-v="inst">Por institución</button></div>
+      <div class="leyenda" id="ley-ses"></div>
+      <div id="g-ses"></div>
+      <div class="tabla-wrap" id="t-ses" style="margin-top:12px"></div>
+      <div class="nota-graf">Inscritos = personas registradas en el filtro (archivo maestro, listas de asistencia, encuestas con nombre o Canvas). Con el filtro de etapa solo cuentan las sesiones de esa etapa. S4 = Formación del Carácter · S5 = Secuencias de Aprendizaje (en Las Olas aparece como "Sesión 4").</div></div>
+    <div class="card"><div class="cab"><h3>Embudo de avance</h3><span class="n" id="n-emb"></span></div>
+      <div id="g-emb"></div>
+      <div class="nota-graf">Porcentajes respecto al total de inscritos del filtro. La entrega del Planner proviene del archivo maestro (Canvas aún no registra entregas calificadas).</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="cab"><h3>Estado general</h3><span class="n" id="n-est"></span></div>
+    <div id="g-est"></div>
+    <div class="nota-graf">Completo = asistió a S1–S5 y entregó el Planner · En progreso = al menos una asistencia o entrega · Sin iniciar = sin registros.</div></div>
+</section>
+
+<!-- ================= LAS OLAS ================= -->
+<section id="olas">
+  <h2>Las Olas y Pioneros</h2>
+  <p class="sub">Programación de las sesiones por ola y grupo (agosto a diciembre de 2026), calendario de Secuencias, estado de cada sesión con su evidencia y avance de los Pioneros y sus docentes.</p>
+  <div class="grid g5" id="kpis-olas"></div>
+  <div class="card" style="margin-top:16px">
+    <div class="cab"><h3>Calendario de sesiones por grupo</h3><span class="n" id="n-cal"></span></div>
+    <div class="leyenda" id="ley-estado"></div>
+    <div id="g-cal"></div>
+    <div class="nota-graf" id="nota-hitos"></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><div class="cab"><h3>Estado de las sesiones por institución</h3><span class="n" id="n-estinst"></span></div><div id="g-estinst"></div></div>
+    <div class="card"><div class="cab"><h3>Grupos y sesiones por modalidad</h3><span class="n" id="n-mod"></span></div><div class="tabla-wrap" id="t-mod"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="cab"><h3>Los Pioneros</h3><span class="n" id="n-pio"></span></div>
+    <div class="tabla-wrap" id="t-pio"></div>
+    <div class="nota-graf">Cada Pionero estaba planificado para impartir 3 sesiones (S1–S3); si impartió las 3, completó. Una sesión cuenta como impartida si la programación la marca como realizada o si hay docentes del grupo con asistencia registrada. En La Ceiba, los tres Pioneros se reparten las sesiones de dos grupos, por lo que la programación asigna 2 a cada uno. Docentes acompañados = docentes del archivo maestro cuyo grupo tiene al Pionero como responsable de S1–S3. Marco Tulio Canales imparte además las 12 sesiones virtuales de Secuencias (S5).</div>
+  </div>
+</section>
+
+<!-- ================= DOCENTES ================= -->
+<section id="docentes">
+  <h2>Listado de docentes</h2>
+  <p class="sub">Haz clic en una fila para ver el detalle de la persona. Ordena con clic en los encabezados.</p>
+  <div class="card">
+    <div class="cab" style="align-items:flex-end">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="display:flex;flex-direction:column;font-size:11.5px;font-weight:500;color:var(--texto2);gap:3px">Buscar<input type="search" id="buscar" placeholder="Nombre, correo o programa" style="min-width:240px"></label>
+        <label style="display:flex;flex-direction:column;font-size:11.5px;font-weight:500;color:var(--texto2);gap:3px">Estado general<select id="f-est"></select></label>
+        <label style="display:flex;flex-direction:column;font-size:11.5px;font-weight:500;color:var(--texto2);gap:3px">Planner<select id="f-pl"></select></label>
+      </div>
+      <span class="n" id="n-doc"></span>
+    </div>
+    <div class="tabla-wrap" id="t-doc"></div>
+    <div class="paginacion" id="pag"></div>
+  </div>
+</section>
+
+<!-- ================= NOTAS ================= -->
+<section id="notas">
+  <h2>Notas y supuestos</h2>
+  <p class="sub">Decisiones de mapeo, equivalencias de sesiones e inconsistencias detectadas en las fuentes (viñeta Notas del consolidado).</p>
+  <div class="card"><details><summary>Ver todas las notas</summary><div class="notas-lista" id="notas-lista"></div></details></div>
+</section>
+</main>
+<footer><div class="in">
+  <span>Fuente: Consolidado_Ecosistema.xlsx (generado por consolidar_ecosistema.py). Datos personales de uso interno: no publicar ni compartir fuera de la carpeta.</span>
+  <span>UNITEC · CEUTEC — IEDD</span>
+</div></footer>
+
+<div id="tip" role="tooltip"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="caja"><button class="cerrar" id="cerrar" type="button">Cerrar</button><div id="modal-cont"></div></div></div>
+
+<script src="datos.js"></script>
+<script>
+(function(){
+"use strict";
+const D = window.DATOS;
+if(!D){document.querySelector('main').innerHTML='<p class="vacio">No se encontró datos.js. Ejecuta consolidar_ecosistema.py para generarlo.</p>';return;}
+const SES=['S1','S2','S3','S4','S5'];
+const SESN={S1:'S1 · Ecosistema',S2:'S2 · Planner',S3:'S3 · Evidencia',S4:'S4 · Carácter',S5:'S5 · Secuencias'};
+const ETAPAS=['Piloto','Taller de los 100','Las Olas'];
+const FACS=['Ciencias de la Salud','Estudios de Inglés','Arte y Diseño','Ciencias Administrativas y Sociales','Ingeniería','Posgrado','Otras áreas','Sin dato'];
+const COL={UNITEC:'var(--c-unitec)',CEUTEC:'var(--c-ceutec)'};
+const ST={'Realizada':'var(--st-real)','Programada-confirmada':'var(--st-conf)','Pendiente':'var(--st-pend)','Sin dato':'var(--st-sd)'};
+const LIK={1:'var(--carmine)',2:'var(--pink)',3:'var(--gris)',4:'var(--sky)',5:'var(--cobalt)'};
+const LIKT={1:'1 · Totalmente en desacuerdo',2:'2 · En desacuerdo',3:'3 · Intermedio',4:'4 · De acuerdo',5:'5 · Totalmente de acuerdo'};
+const fmt=n=>Number(n).toLocaleString('es-HN');
+const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const fechaTxt=f=>{if(!f)return '—';const [y,m,d]=f.split('-');return `${d}/${m}/${y}`;};
+$('fecha-act').textContent=D.actualizado;
+
+/* ---------- índices ---------- */
+const asisPor={};D.asistencia.forEach(a=>{(asisPor[a.id]=asisPor[a.id]||[]).push(a);});
+const canvasPor={};D.canvas.forEach(c=>{(canvasPor[c.id]=canvasPor[c.id]||[]).push(c);});
+const grupoKey=(i,ci,g)=>`${i}|${ci}|${g}`;
+const GRUPOS={};D.grupos.forEach(g=>GRUPOS[grupoKey(g['Institución'],g['Ciudad'],g['Grupo'])]=g);
+
+/* ---------- tooltip ---------- */
+const tip=$('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.display='block';moveTip(e);}
+function moveTip(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+'px';tip.style.top=y+'px';}
+function hideTip(){tip.style.display='none';}
+function bindTips(root){root.querySelectorAll('[data-tip]').forEach(el=>{el.addEventListener('mouseenter',e=>showTip(e,el.getAttribute('data-tip')));el.addEventListener('mousemove',moveTip);el.addEventListener('mouseleave',hideTip);});}
+
+/* ---------- filtros ---------- */
+const F={i:'',ci:'',fa:'',e:'',ola:'',g:'',mod:'',ja:'',pio:''};
+function opts(sel,vals,todos){sel.innerHTML=`<option value="">${todos}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join('');}
+const uniq=a=>[...new Set(a.filter(v=>v!=null&&v!==''))].sort((a,b)=>String(a).localeCompare(String(b),'es'));
+opts($('f-i'),['UNITEC','CEUTEC'],'Todas');
+opts($('f-ci'),uniq(D.docentes.map(d=>d.ci)).filter(v=>v!=='Sin dato').concat(['Sin dato']),'Todas');
+opts($('f-fa'),FACS.filter(f=>D.docentes.some(d=>d.fa===f)),'Todas');
+opts($('f-e'),ETAPAS,'Todas');
+opts($('f-ola'),uniq(D.docentes.map(d=>d.ola)).filter(v=>v!=='Sin dato'),'Todas');
+opts($('f-g'),uniq(D.docentes.map(d=>d.g)),'Todos');
+opts($('f-mod'),['Presencial','Teledocencia'],'Todas');
+const jaList=uniq(D.docentes.flatMap(d=>d.ja?d.ja.split('; '):[]));
+opts($('f-ja'),jaList,'Todos');
+opts($('f-pio'),uniq(D.pioneros.map(p=>p.Nombre)),'Todos');
+opts($('f-est'),['Completo','En progreso','Sin iniciar'],'Todos');
+opts($('f-pl'),['Sí','No','Sin dato'],'Todos');
+[['f-i','i'],['f-ci','ci'],['f-fa','fa'],['f-e','e'],['f-ola','ola'],['f-g','g'],['f-mod','mod'],['f-ja','ja'],['f-pio','pio']].forEach(([id,k])=>$(id).addEventListener('change',e=>{F[k]=e.target.value;pagina=0;render();}));
+$('limpiar').addEventListener('click',()=>{Object.keys(F).forEach(k=>F[k]='');document.querySelectorAll('#filtros select').forEach(s=>s.value='');pagina=0;render();});
+
+function filtrarDocentes(){
+  return D.docentes.filter(d=>{
+    if(F.i&&d.i!==F.i)return false;
+    if(F.ci&&d.ci!==F.ci)return false;
+    if(F.fa&&d.fa!==F.fa)return false;
+    if(F.e&&!(d.et||'').includes(F.e))return false;
+    if(F.ola&&d.ola!==F.ola)return false;
+    if(F.g&&d.g!==F.g)return false;
+    if(F.mod&&d.mod!==F.mod)return false;
+    if(F.ja&&!(d.ja||'').split('; ').includes(F.ja))return false;
+    if(F.pio&&!(d.pio||'').split(' / ').includes(F.pio)&&!(d.pi==='Sí'&&d.n===F.pio))return false;
+    return true;});
+}
+/* sesiones asistidas de una persona, limitadas a la etapa del filtro */
+function sesionesDe(d){
+  if(!F.e)return SES.filter(s=>d[s]==='Sí');
+  return [...new Set((asisPor[d.id]||[]).filter(a=>a.e===F.e&&a.a==='Sí').map(a=>a.s))];
+}
+function filtrarProg(){
+  return D.programacion.filter(r=>{
+    if(F.i&&r.i!==F.i)return false; if(F.ci&&r.ci!==F.ci)return false; if(F.ola&&r.ola!==F.ola)return false;
+    if(F.g&&r.g!==F.g)return false; if(F.mod&&r.mod!==F.mod)return false;
+    if(F.pio){const k=grupoKey(r.i,r.ci,r.g);const gr=GRUPOS[k];if(!gr||!(gr['Pionero responsable']||'').split(' / ').includes(F.pio))return false;}
+    if(F.e&&F.e!=='Las Olas')return false;
+    return true;});
+}
+
+/* ---------- utilidades de gráficas SVG ---------- */
+function ancho(el){return Math.max(280,el.clientWidth||600);}
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));const m=v/p;return (m<=1?1:m<=2?2:m<=5?5:10)*p;}
+function ticks(max,n=4){const t=[];const step=niceMax(max/n);for(let v=0;v<=max+1e-9;v+=step)t.push(v);return t;}
+
+function barrasAgrupadas(el,cats,series,opt={}){
+  const W=ancho(el),H=opt.h||260,m={t:18,r:8,b:34,l:40};
+  const iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const max=niceMax(Math.max(1,...series.flatMap(s=>s.values)));
+  const tk=ticks(max);const bw=iw/cats.length;const gap=2;const inner=Math.min(34,(bw*0.7-gap*(series.length-1))/series.length);
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(opt.aria||'')}"><g class="grid-l">`;
+  tk.forEach(v=>{const y=m.t+ih-v/max*ih;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}"/>`;});
+  s+=`</g><g class="ax">`;tk.forEach(v=>{const y=m.t+ih-v/max*ih;s+=`<text x="${m.l-6}" y="${y+4}" text-anchor="end">${fmt(v)}</text>`;});
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${m.t+ih}" y2="${m.t+ih}"/>`;
+  cats.forEach((c,i)=>{s+=`<text x="${m.l+bw*i+bw/2}" y="${H-12}" text-anchor="middle">${esc(c)}</text>`;});s+=`</g>`;
+  cats.forEach((c,i)=>{const gw=inner*series.length+gap*(series.length-1);const x0=m.l+bw*i+(bw-gw)/2;
+    series.forEach((se,j)=>{const v=se.values[i];const h=v/max*ih;const x=x0+j*(inner+gap),y=m.t+ih-h;
+      const r=Math.min(4,h);
+      s+=`<path class="hov" fill="${se.color}" d="M${x},${m.t+ih} V${y+r} Q${x},${y} ${x+r},${y} H${x+inner-r} Q${x+inner},${y} ${x+inner},${y+r} V${m.t+ih} Z" data-tip="<b>${esc(c)} · ${esc(se.name)}</b><br>${fmt(v)} personas${se.den?` (${pct(v,se.den[i])}% de ${fmt(se.den[i])})`:''}"/>`;
+      if(opt.etiquetas&&v>0)s+=`<text x="${x+inner/2}" y="${y-4}" text-anchor="middle" font-size="10.5" style="fill:var(--texto2)">${fmt(v)}</text>`;});});
+  s+=`</svg>`;el.innerHTML=s;bindTips(el);
+}
+function barrasH(el,items,opt={}){
+  const W=ancho(el),lw=opt.lw||150,rh=opt.rh||30,H=items.length*rh+6;const iw=W-lw-(opt.rw||70);
+  const max=opt.max||Math.max(1,...items.map(i=>i.v));
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}">`;
+  items.forEach((it,k)=>{const y=k*rh+4,w=Math.max(it.v>0?2:0,it.v/max*iw),bh=rh-12;
+    s+=`<text x="${lw-10}" y="${y+bh/2+4}" text-anchor="end" font-size="12">${esc(it.l)}</text>`;
+    s+=`<rect x="${lw}" y="${y}" width="${iw}" height="${bh}" fill="var(--gris)" rx="4"/>`;
+    s+=`<rect class="hov" x="${lw}" y="${y}" width="${w}" height="${bh}" fill="${it.c||'var(--cobalt)'}" rx="4" data-tip="${esc(it.tip||(it.l+': '+fmt(it.v)))}"/>`;
+    s+=`<text x="${lw+iw+8}" y="${y+bh/2+4}" font-size="12" font-weight="500">${esc(it.txt!=null?it.txt:fmt(it.v))}</text>`;});
+  s+=`</svg>`;el.innerHTML=s;bindTips(el);
+}
+function apilada(el,segs,opt={}){ /* barra 100% con etiquetas */
+  const tot=segs.reduce((a,b)=>a+b.v,0)||1;
+  let h=`<div class="likert-bar" style="height:${opt.h||26}px">`;
+  segs.forEach(sg=>{if(sg.v<=0)return;const p=sg.v/tot*100;h+=`<span class="hov" style="width:${p}%;background:${sg.c};${sg.c.includes('gris')?'outline:1px solid var(--linea);outline-offset:-1px':''}" data-tip="<b>${esc(sg.l)}</b><br>${fmt(sg.v)} (${Math.round(p*10)/10}%)"></span>`;});
+  h+=`</div>`;return h;
+}
+
+/* =================== ASISTENCIA =================== */
+let vistaSes='comb';
+document.querySelectorAll('.vista button').forEach(b=>b.addEventListener('click',()=>{vistaSes=b.dataset.v;renderAsistencia(filtrarDocentes());}));
+function renderAsistencia(docs){
+  const n=docs.length;
+  const sesCount={};SES.forEach(s=>sesCount[s]={UNITEC:0,CEUTEC:0,total:0});
+  let cinco=0,plan=0,canv=0;const cincoI={UNITEC:0,CEUTEC:0};
+  docs.forEach(d=>{const ss=sesionesDe(d);ss.forEach(s=>{sesCount[s].total++;if(sesCount[s][d.i]!=null)sesCount[s][d.i]++;});
+    if((F.e?ss.length:d.tot)===5){cinco++;if(cincoI[d.i]!=null)cincoI[d.i]++;} if(d.pl==='Sí')plan++; if(d.cv&&d.cv!=='No')canv++;});
+  const nU0=docs.filter(d=>d.i==='UNITEC').length,nC0=docs.filter(d=>d.i==='CEUTEC').length;
+  const k=[
+    ['Docentes inscritos',fmt(n),`UNITEC ${fmt(nU0)} · CEUTEC ${fmt(nC0)}${F.e?' · '+F.e:''}`],
+    ['Asistieron a S1',fmt(sesCount.S1.total),`${pct(sesCount.S1.total,n)}% de los inscritos`],
+    ['Completaron las 5 sesiones',fmt(cinco),`${pct(cinco,n)}% de los inscritos`],
+    ['Entregaron el Planner',fmt(plan),`${pct(plan,n)}% de los inscritos`],
+    ['Inscritos en Canvas',fmt(canv),`${pct(canv,n)}% de los inscritos`]];
+  $('kpis').innerHTML=k.map(([a,b,c])=>`<div class="card kpi"><div class="et">${a}</div><div class="val">${b}</div><div class="det">${c}</div></div>`).join('');
+  const nU=docs.filter(d=>d.i==='UNITEC').length,nC=docs.filter(d=>d.i==='CEUTEC').length;
+  $('n-ses').textContent=`n = ${fmt(n)} inscritos (UNITEC ${fmt(nU)} · CEUTEC ${fmt(nC)}${n-nU-nC?' · sin institución '+fmt(n-nU-nC):''})`;
+  document.querySelectorAll('.vista button').forEach(b=>b.classList.toggle('on',b.dataset.v===vistaSes));
+  if(vistaSes==='comb'){
+    $('ley-ses').innerHTML=`<span><i style="background:var(--federal)"></i>Asistieron (UNITEC + CEUTEC)</span><span><i class="sd"></i>Inscritos que no tienen registro de la sesión</span>`;
+    barrasH($('g-ses'),SES.map(s=>({l:SESN[s],v:sesCount[s].total,c:'var(--federal)',txt:`${fmt(sesCount[s].total)} de ${fmt(n)} · ${pct(sesCount[s].total,n)}%`,
+      tip:`<b>${SESN[s]}</b><br>Asistieron: ${fmt(sesCount[s].total)} de ${fmt(n)} inscritos (${pct(sesCount[s].total,n)}%)<br>UNITEC: ${fmt(sesCount[s].UNITEC)} · CEUTEC: ${fmt(sesCount[s].CEUTEC)}<br>Sin registro de asistencia: ${fmt(n-sesCount[s].total)}`})),{lw:130,max:Math.max(1,n),rh:36,rw:130});
+  }else{
+    $('ley-ses').innerHTML=`<span><i style="background:var(--c-unitec)"></i>UNITEC</span><span><i style="background:var(--c-ceutec)"></i>CEUTEC</span>`;
+    barrasAgrupadas($('g-ses'),SES.map(s=>SESN[s]),[
+      {name:'UNITEC',color:COL.UNITEC,values:SES.map(s=>sesCount[s].UNITEC),den:SES.map(()=>nU)},
+      {name:'CEUTEC',color:COL.CEUTEC,values:SES.map(s=>sesCount[s].CEUTEC),den:SES.map(()=>nC)}],{etiquetas:true,aria:'Asistencia por sesión'});
+  }
+  const fila=(lab,u,c,t,cls='')=>`<tr class="${cls}"><td>${lab}</td><td class="num">${u}</td><td class="num">${c}</td><td class="num">${t}</td></tr>`;
+  $('t-ses').innerHTML=`<table><thead><tr><th class="sinorden">Sesión</th><th class="num sinorden">UNITEC</th><th class="num sinorden">CEUTEC</th><th class="num sinorden">Total</th></tr></thead><tbody>`+
+    fila('Inscritos',fmt(nU),fmt(nC),fmt(n))+
+    SES.map(s=>fila(SESN[s],`${fmt(sesCount[s].UNITEC)} <span class="n">${pct(sesCount[s].UNITEC,nU)}%</span>`,`${fmt(sesCount[s].CEUTEC)} <span class="n">${pct(sesCount[s].CEUTEC,nC)}%</span>`,`${fmt(sesCount[s].total)} <span class="n">${pct(sesCount[s].total,n)}%</span>`)).join('')+
+    fila('Completaron las 5 sesiones',fmt(cincoI.UNITEC),fmt(cincoI.CEUTEC),`${fmt(cinco)} <span class="n">${pct(cinco,n)}%</span>`,'total')+`</tbody></table>`;
+  const emb=[{l:'Inscritos',v:n},{l:'S1 · Ecosistema',v:sesCount.S1.total},{l:'S2 · Planner',v:sesCount.S2.total},{l:'S3 · Evidencia',v:sesCount.S3.total},{l:'S5 · Secuencias',v:sesCount.S5.total},{l:'Planner entregado',v:plan}];
+  emb.forEach((e,i)=>{e.txt=`${fmt(e.v)} · ${pct(e.v,n)}%`;e.c=i===0?'var(--federal)':(i===emb.length-1?'var(--pacific)':'var(--cobalt)');});
+  $('n-emb').textContent=`n = ${fmt(n)}`;
+  barrasH($('g-emb'),emb,{lw:140,max:Math.max(1,n),rh:34,rw:100});
+  const est={Completo:0,'En progreso':0,'Sin iniciar':0};docs.forEach(d=>est[d.est]=(est[d.est]||0)+1);
+  $('n-est').textContent=`n = ${fmt(n)}`;
+  $('g-est').innerHTML=apilada(null,[{l:'Completo',v:est.Completo,c:'var(--federal)'},{l:'En progreso',v:est['En progreso'],c:'var(--sky)'},{l:'Sin iniciar',v:est['Sin iniciar'],c:'var(--gris)'}])+
+    `<div class="leyenda" style="margin-top:8px"><span><i style="background:var(--federal)"></i>Completo: ${fmt(est.Completo)}</span><span><i style="background:var(--sky)"></i>En progreso: ${fmt(est['En progreso'])}</span><span><i class="sd"></i>Sin iniciar: ${fmt(est['Sin iniciar'])}</span></div>`;
+  bindTips($('g-est'));
+}
+
+/* =================== LAS OLAS =================== */
+const diam=(on,col)=>`<span class="dm${on?' on':''}" style="${on?`background:${col||'var(--cobalt)'}`:''}"></span>`;
+function renderOlas(){
+  const prog=filtrarProg().filter(r=>r.ola!=='Todas');const ses=prog.filter(r=>r.tipo==='Sesión');
+  const secs=(!F.e||F.e==='Las Olas')?D.programacion.filter(r=>r.ola==='Todas'):[];
+  const keys=[...new Set(prog.map(r=>grupoKey(r.i,r.ci,r.g)))];
+  const c=e=>ses.filter(r=>r.estEv===e).length;
+  const sinEv=ses.filter(r=>r.estEv!=='Realizada').length;
+  const pios=piosFiltrados();
+  const comp=pios.filter(p=>String(p['Estado del Pionero']).startsWith('Completó')).length;
+  const k=[['Grupos',keys.length,'en la programación vigente'],
+    ['Sesiones de grupo',ses.length,`S1, S2, S3 y S5 por grupo${secs.length?' · S5 en '+secs.length+' sesiones virtuales':''}`],
+    ['Realizadas',c('Realizada'),`${pct(c('Realizada'),ses.length)}% · programación o asistencia registrada`],
+    ['Sin evidencia de realización',sinEv,'pendientes, sin fecha o aún por ocurrir'],
+    ['Pioneros que completaron',`${comp} de ${pios.length}`,'impartieron sus 3 sesiones planificadas']];
+  $('kpis-olas').innerHTML=k.map(([a,b,d])=>`<div class="card kpi"><div class="et">${a}</div><div class="val">${typeof b==='number'?fmt(b):b}</div><div class="det">${d}</div></div>`).join('');
+  $('ley-estado').innerHTML=Object.entries(ST).map(([e,col])=>`<span><i ${e==='Sin dato'?'class="sd"':`style="background:${col}"`}></i>${e==='Realizada'?'Realizada (programación o asistencia)':e}</span>`).join('')+`<span>◆ sesión con fecha · línea punteada = hoy</span>`;
+  /* calendario */
+  const el=$('g-cal');
+  if(!keys.length&&!secs.length){el.innerHTML='<p class="vacio">No hay grupos para el filtro seleccionado.</p>';$('n-cal').textContent='';$('nota-hitos').textContent='';}
+  else{
+  const orden=keys.map(kk=>{const [i,ci,g]=kk.split('|');const rs=prog.filter(r=>grupoKey(r.i,r.ci,r.g)===kk);return {kk,i,ci,g,ola:rs[0].ola,mod:rs[0].mod,rs};})
+    .sort((a,b)=>a.ola.localeCompare(b.ola)||a.i.localeCompare(b.i)||a.ci.localeCompare(b.ci)||a.g.localeCompare(b.g));
+  const extra=secs.length?1:0;
+  const W=ancho(el),lw=Math.min(250,W*0.36),rw=110,rh=26,top=26,H=top+(orden.length+extra)*rh+10+(extra?8:0);
+  const t0=new Date('2026-08-01').getTime(),t1=new Date('2026-12-31').getTime();const iw=W-lw-rw-10;
+  const X=f=>lw+(new Date(f).getTime()-t0)/(t1-t0)*iw;
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}">`;
+  const meses=[['2026-08-01','ago'],['2026-09-01','sep'],['2026-10-01','oct'],['2026-11-01','nov'],['2026-12-01','dic']];
+  meses.forEach(([f,l])=>{const x=X(f);s+=`<line x1="${x}" x2="${x}" y1="${top-6}" y2="${H}" stroke="var(--linea)"/><text x="${x+4}" y="${top-12}" font-size="11" style="fill:var(--texto2)">${l} 2026</text>`;});
+  s+=`<text x="${lw+iw+14}" y="${top-12}" font-size="11" style="fill:var(--texto2)">Sin fecha</text>`;
+  if(extra){const y=top,cy=y+rh/2;
+    s+=`<rect x="0" y="${y}" width="${W}" height="${rh}" fill="rgba(71,200,240,.14)"/>`;
+    s+=`<text x="8" y="${cy+4}" font-size="11.5" font-weight="700">S5 Secuencias · todos los grupos</text><text x="${lw-10}" y="${cy+4}" font-size="10.5" text-anchor="end" style="fill:var(--texto2)">Virtual</text>`;
+    const porFecha={};secs.forEach(r=>(porFecha[r.f]=porFecha[r.f]||[]).push(r));
+    const fs=Object.keys(porFecha).sort();const xs=fs.map(X);
+    s+=`<line x1="${Math.min(...xs)}" x2="${Math.max(...xs)}" y1="${cy}" y2="${cy}" stroke="var(--linea)" stroke-width="2"/>`;
+    fs.forEach(f=>{const rr=porFecha[f],x=X(f),z=6;const t=`<b>S5 · Secuencias de Aprendizaje</b><br>${fechaTxt(f)} · virtual<br>${rr.map(r=>esc(r.h)).join('<br>')}<br>Responsable: ${esc(rr[0].resp||'Marco Canales')}<br>Estado: <b>Realizada</b> (calendario proporcionado por IEDD)`;
+      s+=`<path class="hov" d="M${x},${cy-z} L${x+z},${cy} L${x},${cy+z} L${x-z},${cy} Z" fill="${ST['Realizada']}" stroke="var(--white)" stroke-width="1.2" data-tip="${esc(t)}"/>`;
+      if(rr.length>1)s+=`<text x="${x}" y="${cy-9}" text-anchor="middle" font-size="9.5" style="fill:var(--texto2)">×${rr.length}</text>`;});
+    s+=`<line x1="0" x2="${W}" y1="${y+rh+4}" y2="${y+rh+4}" stroke="var(--federal)" stroke-width="1"/>`;
+  }
+  let olaPrev=null;const y0=top+(extra?rh+8:0);
+  orden.forEach((o,k)=>{const y=y0+k*rh;
+    if(k%2===0)s+=`<rect x="0" y="${y}" width="${W}" height="${rh}" fill="var(--gris)" opacity=".55"/>`;
+    if(o.ola!==olaPrev&&k>0)s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--federal)" stroke-width="1"/>`;olaPrev=o.ola;
+    const gr=GRUPOS[o.kk]||{};const hitos=o.rs.filter(r=>r.tipo==='Hito').map(r=>`${r.tema} (${r.sem||'—'}${r.tri&&r.tri!=='Sin dato'?' · '+r.tri:''})`);
+    const tipG=`<b>${o.i} ${o.ci} · ${o.g}</b><br>${o.ola} · ${o.mod}<br>Pionero: ${esc(gr['Pionero responsable']||'—')}<br>Apoyo IEDD: ${esc(gr['Apoyo IEDD']||'—')}<br>Docentes (maestro): ${fmt(gr['Docentes (maestro)']||0)}<br><br><b>Hitos (sin fecha en la programación)</b><br>${hitos.map(esc).join('<br>')}`;
+    s+=`<g class="hov" data-tip="${esc(tipG)}"><text x="8" y="${y+rh/2+4}" font-size="11.5" font-weight="500">${esc(o.ola)} · ${o.i} ${esc(o.ci.replace('San Pedro Sula','SPS').replace('Tegucigalpa','TGU').replace('La Ceiba','LCE'))} · ${esc(o.g)}</text><text x="${lw-10}" y="${y+rh/2+4}" font-size="10.5" text-anchor="end" style="fill:var(--texto2)">${o.mod==='Teledocencia'?'Tele.':'Pres.'}</text></g>`;
+    const conF=o.rs.filter(r=>r.tipo==='Sesión'&&r.f);const sinF=o.rs.filter(r=>r.tipo==='Sesión'&&!r.f);
+    if(conF.length>1){const xs=conF.map(r=>X(r.f));s+=`<line x1="${Math.min(...xs)}" x2="${Math.max(...xs)}" y1="${y+rh/2}" y2="${y+rh/2}" stroke="var(--linea)" stroke-width="2"/>`;}
+    const tipS=r=>`<b>${esc(r.s)} · ${esc(r.tema)}</b> — ${o.i} ${o.ci} ${o.g}<br>${r.f?fechaTxt(r.f):'Sin fecha en la programación'}${r.h?' · '+esc(r.h):''}<br>Estado: <b>${esc(r.estEv)}</b>${r.est!==r.estEv?` (en la programación: ${esc(r.est)})`:''}<br>Evidencia: ${esc(r.imp||'—')}<br>Responsable: ${esc(r.resp||r.respTxt||'—')}<br>Apoyo IEDD: ${esc(r.apI||'—')}${r.obs?'<br><br>'+esc(r.obs):''}`;
+    conF.forEach(r=>{const x=X(r.f),cy=y+rh/2,z=7;const col=ST[r.estEv];
+      s+=`<path class="hov" d="M${x},${cy-z} L${x+z},${cy} L${x},${cy+z} L${x-z},${cy} Z" fill="${col}" stroke="${r.estEv==='Sin dato'?'var(--federal)':'var(--white)'}" stroke-width="${r.estEv==='Sin dato'?1:1.5}" data-tip="${esc(tipS(r))}"/>`;});
+    sinF.forEach((r,j)=>{const x=lw+iw+14+j*46,cy=y+rh/2;
+      s+=`<g class="hov" data-tip="${esc(tipS(r))}"><path d="M${x},${cy-6} L${x+6},${cy} L${x},${cy+6} L${x-6},${cy} Z" fill="${ST[r.estEv]}" ${r.estEv==='Sin dato'?'stroke="var(--federal)"':''}/><text x="${x+9}" y="${cy+4}" font-size="10.5" style="fill:var(--texto2)">${esc(r.s)}</text></g>`;});
+  });
+  const hoy=new Date();const xh=X(hoy.toISOString().slice(0,10));if(xh>lw&&xh<lw+iw)s+=`<line x1="${xh}" x2="${xh}" y1="${top-6}" y2="${H}" stroke="var(--crimson)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  s+=`</svg>`;el.innerHTML=s;bindTips(el);
+  $('n-cal').textContent=`${orden.length} grupos · ${ses.length} sesiones de grupo${secs.length?' · '+secs.length+' sesiones de Secuencias':''}`;
+  $('nota-hitos').textContent='La primera fila muestra el calendario general de Secuencias (S5): 12 sesiones virtuales del 5 al 28 de noviembre, abiertas a todos los grupos; en cada grupo, S5 aparece en "Sin fecha" porque la programación no indica a qué fecha asistió cada grupo. Una sesión se marca como realizada si la programación lo indica o si hay docentes del grupo con asistencia registrada. Los hitos (entrega y retroalimentación del Planner, seguimiento) solo traen semana y trimestre; aparecen al pasar el cursor sobre el nombre del grupo.';
+  }
+  /* estado por institución */
+  const inst=['UNITEC','CEUTEC'].filter(i=>!F.i||F.i===i);
+  $('g-estinst').innerHTML=inst.map(i=>{const r=ses.filter(x=>x.i===i);return `<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px"><b style="font-weight:500">${i}</b><span class="n">n = ${r.length} sesiones de grupo</span></div>`+
+    apilada(null,Object.keys(ST).map(e=>({l:e,v:r.filter(x=>x.estEv===e).length,c:ST[e]})))+`<div class="leyenda" style="margin-top:6px">${Object.keys(ST).map(e=>`<span>${e}: ${r.filter(x=>x.estEv===e).length}</span>`).join('')}</div></div>`;}).join('')||'<p class="vacio">Sin datos</p>';
+  bindTips($('g-estinst'));$('n-estinst').textContent=`n = ${ses.length}`;
+  /* modalidad x institución */
+  const mods=['Presencial','Teledocencia'];
+  let t=`<table><thead><tr><th class="sinorden">Modalidad</th>${inst.map(i=>`<th class="num sinorden">${i} · grupos</th><th class="num sinorden">${i} · sesiones</th>`).join('')}</tr></thead><tbody>`;
+  mods.forEach(m=>{t+=`<tr><td>${m}</td>`+inst.map(i=>{const gs=keys.filter(kk=>kk.startsWith(i+'|')&&prog.find(r=>grupoKey(r.i,r.ci,r.g)===kk).mod===m).length;const ss=ses.filter(r=>r.i===i&&r.mod===m).length;return `<td class="num">${gs}</td><td class="num">${ss}</td>`;}).join('')+`</tr>`;});
+  t+=`</tbody></table>`;$('t-mod').innerHTML=t;$('n-mod').textContent=`n = ${keys.length} grupos`;
+  /* pioneros */
+  pios.sort((a,b)=>(a['Institución']+a['Ciudad/Campus']+a.Nombre).localeCompare(b['Institución']+b['Ciudad/Campus']+b.Nombre,'es'));
+  const pb=(a,b)=>`<div style="display:flex;align-items:center;gap:6px;min-width:84px" title="${fmt(a)} de ${fmt(b)}"><div class="barra" style="flex:1"><span style="width:${pct(a,b)}%"></span></div><span style="min-width:40px;text-align:right;font-size:11.5px">${pct(a,b)}%</span></div>`;
+  let h=`<table><thead><tr><th class="sinorden">Pionero</th><th class="sinorden">Institución</th><th class="sinorden" style="min-width:110px">Grupos que lidera</th><th class="sinorden">Apoyo IEDD</th><th class="sinorden">Sesiones impartidas<br><span style="font-weight:400">meta: 3</span></th><th class="num sinorden">Docentes</th><th class="sinorden">% con S1</th><th class="sinorden">% con S3</th><th class="sinorden">% con Planner</th></tr></thead><tbody>`;
+  pios.forEach(p=>{const n=p['Docentes acompañados (maestro)']||0;
+    const s5=p['Sesiones S5 (Secuencias) a cargo']||0;const imp=p['Sesiones impartidas']||0;const conf=p['Confirmación IEDD'];const asig=p['Sesiones S1–S3 asignadas']||0;
+    const ok=String(p['Estado del Pionero']).startsWith('Completó');
+    const gtxt=D.grupos.filter(g=>(g['Pionero responsable']||'').split(' / ').includes(p.Nombre)).map(g=>`${g['Ola']} · ${g['Grupo'].replace('Grupo ','G')} · ${g['Modalidad']==='Teledocencia'?'Tele.':'Pres.'}`).join('<br>')+(s5?'<br>+ S5 Secuencias (todos)':'');
+    const dms=[0,1,2].map(i=>diam(i<imp,ok?'var(--federal)':'var(--sky)')).join('');
+    const estado=ok?'<span class="chip ok">Completó</span>':`<span class="chip">${imp} de 3</span>`;
+    h+=`<tr><td style="max-width:210px"><b style="font-weight:500">${esc(p.Nombre)}</b><br><span class="n">${esc(p['Programa / cargo']||'')}</span></td><td><span class="chip ${p['Institución']==='UNITEC'?'u':'c'}">${esc(p['Institución'])}</span><br><span class="n">${esc(p['Ciudad/Campus'])}</span></td><td style="font-size:12px;white-space:nowrap">${gtxt||'—'}</td><td style="font-size:12px">${s5?`${(p['Apoyo IEDD']||'').split(', ').length} Apoyo IEDD (todos los grupos)`:esc(p['Apoyo IEDD']||'—')}</td>
+    <td style="white-space:nowrap" data-tip="${esc(`<b>${p.Nombre}</b><br>${p['Estado del Pionero']}${conf?'<br>'+conf:''}<br>Con evidencia en las fuentes: ${p['Sesiones S1–S3 impartidas (con evidencia)']} de 3<br>Sesiones S1–S3 asignadas en la programación: ${asig}${s5?`<br>Además: ${s5} sesiones virtuales de Secuencias (S5)`:''}`)}"><span class="dms">${dms}</span> ${estado}${conf?`<br><span class="n">confirmado por IEDD</span>`:''}</td>
+    <td class="num">${fmt(n)}</td><td>${n?pb(p['Docentes con S1'],n):'—'}</td><td>${n?pb(p['Docentes con S3'],n):'—'}</td><td>${n?pb(p['Docentes con Planner entregado'],n):'—'}</td></tr>`;});
+  h+=`</tbody></table>`;$('t-pio').innerHTML=pios.length?h:'<p class="vacio">Ningún Pionero coincide con el filtro.</p>';
+  bindTips($('t-pio'));
+  $('n-pio').textContent=`${pios.length} de ${D.pioneros.length} Pioneros · ${comp} completaron sus 3 sesiones`;
+}
+function piosFiltrados(){
+  let pios=D.pioneros.filter(p=>(!F.i||p['Institución']===F.i)&&(!F.ci||p['Ciudad/Campus']===F.ci)&&(!F.pio||p.Nombre===F.pio));
+  if(F.ola||F.g||F.mod)pios=pios.filter(p=>D.grupos.some(g=>(g['Pionero responsable']||'').split(' / ').includes(p.Nombre)&&(!F.ola||g['Ola']===F.ola)&&(!F.g||g['Grupo']===F.g)&&(!F.mod||g['Modalidad']===F.mod)));
+  return pios;
+}
+
+/* =================== DOCENTES =================== */
+let pagina=0,orden={k:'n',d:1};const POR=25;
+const COLS=[['n','Nombre'],['i','Institución'],['ci','Ciudad'],['fa','Facultad'],['ja','JA'],['ola','Ola'],['g','Grupo'],['pio','Pionero'],['ses','Sesiones'],['tot','Total'],['cv','Canvas'],['pl','Planner'],['est','Estado']];
+$('buscar').addEventListener('input',()=>{pagina=0;renderDocentes(filtrarDocentes());});
+$('f-est').addEventListener('change',()=>{pagina=0;renderDocentes(filtrarDocentes());});
+$('f-pl').addEventListener('change',()=>{pagina=0;renderDocentes(filtrarDocentes());});
+function renderDocentes(docs){
+  const q=$('buscar').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const fe=$('f-est').value,fp=$('f-pl').value;
+  let L=docs.filter(d=>(!fe||d.est===fe)&&(!fp||d.pl===fp)&&(!q||`${d.n} ${d.c||''} ${d.pr||''}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q)));
+  L.sort((a,b)=>{const k=orden.k;let x=k==='ses'?sesionesDe(a).length:a[k],y=k==='ses'?sesionesDe(b).length:b[k];if(typeof x==='number'||typeof y==='number')return ((x||0)-(y||0))*orden.d;return String(x||'').localeCompare(String(y||''),'es')*orden.d;});
+  const tot=L.length,pg=Math.max(1,Math.ceil(tot/POR));if(pagina>=pg)pagina=pg-1;
+  const P=L.slice(pagina*POR,pagina*POR+POR);
+  let h=`<table><thead><tr>${COLS.map(([k,l])=>`<th data-k="${k}" class="${k==='tot'?'num':''}">${l} <span class="flecha">${orden.k===k?(orden.d>0?'▲':'▼'):''}</span></th>`).join('')}</tr></thead><tbody>`;
+  P.forEach(d=>{const ss=new Set(sesionesDe(d));
+    h+=`<tr class="clic" data-id="${d.id}" tabindex="0"><td><b style="font-weight:500">${esc(d.n)}</b>${d.pi==='Sí'?' <span class="chip u" title="Pionero">Pionero</span>':''}${d.esja==='Sí'?' <span class="chip" title="Jefe académico">JA</span>':''}<br><span class="n">${esc(d.c||'sin correo')}</span></td>
+    <td>${d.i==='Sin dato'?'Sin dato':`<span class="chip ${d.i==='UNITEC'?'u':'c'}">${d.i}</span>`}</td><td>${esc(d.ci)}</td><td style="font-size:12px">${esc(d.fa)}${d.f&&d.f!==d.fa&&d.f!=='Sin dato'?`<br><span class="n">${esc(d.f)}</span>`:''}</td><td style="font-size:12px">${esc(d.ja||'—')}</td><td>${esc(d.ola||'—')}</td><td>${esc(d.g||'—')}</td><td style="font-size:12px">${esc(d.pio||'—')}</td>
+    <td><span class="ses">${SES.map(s=>`<span class="${ss.has(s)?'si':(!F.e&&d[s]==='No'?'no':'')}" title="${s}: ${ss.has(s)?'Sí':(d[s]==='No'?'No':'Sin registro')}">${s}</span>`).join('')}</span></td>
+    <td class="num">${F.e?ss.size:d.tot}</td><td>${esc(d.cv)}</td><td>${esc(d.pl)}</td><td>${esc(d.est)}</td></tr>`;});
+  h+=`</tbody></table>`;
+  $('t-doc').innerHTML=tot?h:'<p class="vacio">Ninguna persona coincide con la búsqueda y los filtros.</p>';
+  $('n-doc').textContent=`${fmt(tot)} personas${F.e?' · sesiones de la etapa '+F.e:''}`;
+  $('pag').innerHTML=tot>POR?`<button type="button" id="ant" ${pagina===0?'disabled':''}>Anterior</button><span>Página ${pagina+1} de ${pg}</span><button type="button" id="sig" ${pagina>=pg-1?'disabled':''}>Siguiente</button>`:'';
+  if($('ant'))$('ant').onclick=()=>{pagina--;renderDocentes(filtrarDocentes());};
+  if($('sig'))$('sig').onclick=()=>{pagina++;renderDocentes(filtrarDocentes());};
+  $('t-doc').querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;orden=orden.k===k?{k,d:-orden.d}:{k,d:1};renderDocentes(filtrarDocentes());});
+  $('t-doc').querySelectorAll('tr.clic').forEach(tr=>{tr.onclick=()=>detalle(tr.dataset.id);tr.onkeydown=e=>{if(e.key==='Enter')detalle(tr.dataset.id);};});
+}
+function detalle(id){
+  const d=D.docentes.find(x=>x.id===id);const as=(asisPor[id]||[]).slice().sort((a,b)=>ETAPAS.indexOf(a.e)-ETAPAS.indexOf(b.e)||a.s.localeCompare(b.s));
+  const cv=canvasPor[id]||[];
+  let h=`<h3>${esc(d.n)}</h3><div class="n">${esc(d.c||'sin correo')} · ID ${d.id}</div>
+  <div class="dl">
+   <div><span>Institución</span>${esc(d.i)}</div><div><span>Ciudad / campus</span>${esc(d.ci)}</div><div><span>Facultad (agrupada)</span>${esc(d.fa)}<br><span class="n" style="display:inline">${esc(d.f)}</span></div>
+   <div><span>Programa</span>${esc(d.pr||'—')}</div><div><span>Jefe académico</span>${esc(d.ja||'—')}</div><div><span>Es JA / Es Pionero</span>${esc(d.esja)} / ${esc(d.pi)}${d.esja==='Sí'&&d.jareg?' · registro del curso: '+esc(d.jareg):''}</div>
+   <div><span>Etapa(s)</span>${esc(d.et)}</div><div><span>Ola y grupo (Las Olas)</span>${esc(d.ola||'—')} · ${esc(d.g||'—')}${d.mod?' · '+esc(d.mod):''}</div><div><span>Pionero que lo acompañó</span>${esc(d.pio||'—')}</div>
+   <div><span>Canvas</span>${esc(d.cv)}${cv.length?'<br><span class="n" style="display:inline">'+cv.map(c=>`${c.curso}: Planner ${c.ep} · webinar ${c.ew}`).map(esc).join('<br>')+'</span>':''}</div>
+   <div><span>Entrega del Planner</span>${esc(d.pl)}${d.plf?' ('+esc(d.plf)+')':''}</div><div><span>Estado general</span>${esc(d.est)} · ${d.tot} de 5 sesiones</div>
+  </div>
+  <h3 style="font-size:14px;margin:8px 0 6px">Registros de asistencia</h3>`;
+  h+=as.length?`<div class="tabla-wrap"><table><thead><tr><th class="sinorden">Sesión</th><th class="sinorden">Etapa</th><th class="sinorden">Asistió</th><th class="sinorden">Fecha</th><th class="sinorden">Ola · grupo</th><th class="sinorden">Fuente</th></tr></thead><tbody>`+
+    as.map(a=>`<tr><td>${esc(SESN[a.s]||a.s)}</td><td>${esc(a.e)}</td><td>${esc(a.a)}</td><td>${fechaTxt(a.f)}</td><td>${esc([a.ola,a.g].filter(Boolean).join(' · ')||'—')}</td><td style="font-size:11.5px">${esc(a.src)}<br><span class="n">${esc(a.ar)}</span></td></tr>`).join('')+`</tbody></table></div>`:'<p class="vacio">Sin registros de asistencia.</p>';
+  $('modal-cont').innerHTML=h;$('modal').classList.add('abierto');$('cerrar').focus();
+}
+$('cerrar').onclick=()=>$('modal').classList.remove('abierto');
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').classList.remove('abierto');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('abierto');});
+
+/* =================== NOTAS =================== */
+$('notas-lista').innerHTML=D.notas.map(n=>`<p><span class="cat">${esc(n.cat)}</span>${esc(n.t)}</p>`).join('');
+
+/* =================== render =================== */
+function render(){
+  const docs=filtrarDocentes();
+  const act=Object.entries(F).filter(([k,v])=>v).length;
+  $('resumen-filtro').textContent=act?`${act} filtro(s) activo(s) · ${fmt(docs.length)} personas`:`Sin filtros · ${fmt(docs.length)} personas`;
+  renderAsistencia(docs);renderOlas();renderDocentes(docs);
+}
+render();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{render();},150);});
+/* sección activa en la navegación */
+const links=[...document.querySelectorAll('nav.secciones a')];
+const obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.toggle('activo',l.getAttribute('href')==='#'+en.target.id));}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>obs.observe(s));
+window.__DASH_OK=true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback de las Sesiones</title>
+<style>
+
+@font-face{font-family:'Poppins';font-weight:300;src:url('fonts/Poppins-Light.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:400;src:url('fonts/Poppins-Regular.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:500;src:url('fonts/Poppins-Medium.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:700;src:url('fonts/Poppins-Bold.ttf') format('truetype');}
+:root{
+  /* UNITEC */
+  --federal:#06065C; --cobalt:#0F49B6; --pacific:#03AED2; --sky:#47C8F0;
+  /* CEUTEC */
+  --carmine:#93061E; --crimson:#DF1B3B; --vermilion:#E04332; --pink:#FF5F72;
+  --white:#FFFFFF; --gris:#F2F2F2;
+  --texto:#06065C; --texto2:rgba(6,6,92,.68); --linea:rgba(6,6,92,.14); --linea2:rgba(6,6,92,.07);
+  --c-unitec:var(--cobalt); --c-ceutec:var(--crimson);
+  --st-real:var(--federal); --st-conf:var(--sky); --st-pend:var(--vermilion); --st-sd:var(--gris);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Poppins',sans-serif;color:var(--texto);background:var(--gris);font-size:14px;line-height:1.5}
+a{color:var(--cobalt)}
+/* ---------- Encabezado ---------- */
+.marca{background:var(--white);border-bottom:1px solid var(--linea)}
+.marca .in{max-width:1280px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logos{display:flex;align-items:center;gap:22px}
+.logos img{height:34px;width:auto;display:block}
+.logos .sep{width:1px;height:34px;background:var(--linea)}
+.actualizado{margin-left:auto;font-size:12.5px;color:var(--texto2);text-align:right}
+.actualizado b{color:var(--texto);font-weight:500}
+.hero{background:var(--federal);color:var(--white);position:relative;overflow:hidden}
+.hero .in{max-width:1280px;margin:0 auto;padding:30px 24px 32px;position:relative;z-index:1}
+.hero h1{margin:0;font-weight:700;font-size:28px;letter-spacing:-.01em}
+.hero .eyebrow{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-bottom:6px}
+.hero p{margin:6px 0 0;font-weight:300;font-size:15px;max-width:760px}
+.hero .facetas{position:absolute;right:0;top:0;bottom:0;width:38%;pointer-events:none}
+.hero .facetas span{position:absolute;top:0;bottom:0;background:var(--cobalt)}
+.hero .facetas span:nth-child(1){right:0;width:100%;clip-path:polygon(55% 0,100% 0,100% 100%,30% 100%)}
+.hero .facetas span:nth-child(2){right:0;width:100%;background:var(--federal);clip-path:polygon(78% 0,100% 0,100% 100%,62% 100%)}
+.hero .facetas span:nth-child(3){right:0;width:100%;background:var(--crimson);clip-path:polygon(92% 0,100% 0,100% 100%,86% 100%)}
+nav.secciones{background:var(--white);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:20}
+nav.secciones .in{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto}
+nav.secciones a{padding:12px 14px;text-decoration:none;color:var(--texto);font-weight:500;font-size:13.5px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.secciones a:hover{border-bottom-color:var(--sky)}
+nav.secciones a.pag{color:var(--cobalt)}
+.dms{display:inline-flex;gap:3px;vertical-align:middle}
+.dm{width:12px;height:12px;display:inline-block;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--linea)}
+.chip.ok{background:var(--federal);border-color:var(--federal);color:var(--white)}
+nav.secciones a.activo{border-bottom-color:var(--cobalt)}
+/* ---------- Filtros ---------- */
+.filtros{background:var(--white);border-bottom:1px solid var(--linea)}
+.filtros .in{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end}
+.filtros label{display:flex;flex-direction:column;font-size:11.5px;font-weight:500;color:var(--texto2);gap:3px}
+select,input[type=search]{font-family:'Poppins',sans-serif;font-size:13px;color:var(--texto);border:1px solid var(--linea);border-radius:4px;padding:6px 8px;background:var(--white);min-width:130px;max-width:220px}
+select:focus,input:focus{outline:2px solid var(--sky);outline-offset:0}
+button{font-family:'Poppins',sans-serif;font-size:13px;font-weight:500;border:1px solid var(--cobalt);background:var(--white);color:var(--cobalt);border-radius:4px;padding:6px 12px;cursor:pointer}
+button:hover{background:var(--cobalt);color:var(--white)}
+.filtros .resumen-filtro{font-size:12px;color:var(--texto2);margin-left:auto;align-self:center}
+/* ---------- Secciones ---------- */
+main{max-width:1280px;margin:0 auto;padding:8px 24px 40px}
+section{scroll-margin-top:60px;padding-top:26px}
+h2{font-size:21px;font-weight:700;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:12px;height:12px;background:var(--cobalt);transform:rotate(45deg);display:inline-block}
+.sub{color:var(--texto2);font-size:13px;margin:0 0 16px}
+h3{font-size:15px;font-weight:700;margin:0}
+.grid{display:grid;gap:16px}
+.grid>*{min-width:0}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g32{grid-template-columns:3fr 2fr}
+@media(max-width:1000px){.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g32{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--linea);border-radius:4px;padding:16px 18px;min-width:0;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.card .cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.n{font-size:12px;color:var(--texto2);white-space:nowrap}
+.kpi{border-top:3px solid var(--cobalt)}
+.kpi .et{font-size:12.5px;color:var(--texto2);font-weight:500}
+.kpi .val{font-size:30px;font-weight:700;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .det{font-size:12px;color:var(--texto2);margin-top:2px}
+.vista{display:inline-flex;margin:0 0 10px;border:1px solid var(--cobalt);border-radius:4px;overflow:hidden}
+.vista button{border:0;border-radius:0;padding:5px 12px;font-size:12.5px}
+.vista button.on{background:var(--cobalt);color:var(--white)}
+tr.total td{font-weight:700;border-top:2px solid var(--federal)}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--texto2);margin:2px 0 8px}
+.leyenda i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px;border-radius:2px}
+.leyenda i.sd{background:var(--gris);border:1px solid var(--linea)}
+.nota-graf{font-size:11.5px;color:var(--texto2);margin-top:6px}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:'Poppins',sans-serif;fill:var(--texto)}
+.ax text{font-size:11px;fill:var(--texto2)}
+.ax line,.ax path{stroke:var(--linea)}
+.grid-l line{stroke:var(--linea2)}
+.hov:hover{opacity:.82;cursor:default}
+/* tabla */
+.tabla-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{text-align:left;font-weight:500;color:var(--texto2);border-bottom:2px solid var(--federal);padding:8px 8px;white-space:nowrap;cursor:pointer;user-select:none;background:var(--white);position:sticky;top:0}
+th.sinorden{cursor:default}
+th .flecha{font-size:10px;color:var(--cobalt)}
+td{border-bottom:1px solid var(--linea2);padding:7px 8px;vertical-align:top}
+tbody tr.clic{cursor:pointer}
+tbody tr.clic:hover{background:rgba(71,200,240,.12)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:11px;font-weight:500;padding:1px 8px;border-radius:10px;border:1px solid var(--linea);white-space:nowrap}
+.chip.u{border-color:var(--cobalt);color:var(--cobalt)}
+.chip.c{border-color:var(--crimson);color:var(--carmine)}
+.ses{display:inline-flex;gap:3px}
+.ses span{width:22px;height:18px;font-size:10px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;border-radius:3px;border:1px solid var(--linea);color:var(--texto2)}
+.ses span.si{background:var(--cobalt);border-color:var(--cobalt);color:var(--white)}
+.ses span.no{background:var(--white);border-color:var(--vermilion);color:var(--vermilion)}
+.barra{height:8px;background:var(--gris);border-radius:4px;overflow:hidden;min-width:28px}
+.barra span{display:block;height:100%;background:var(--cobalt);border-radius:4px}
+.paginacion{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:12.5px;color:var(--texto2)}
+/* evaluaciones */
+.likert-fila{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:4px 12px;align-items:center;margin-bottom:12px}
+.likert-fila .q{font-size:12.5px;grid-column:1/3}
+.likert-fila .q b{font-weight:500}
+.likert-bar{display:flex;height:20px;gap:2px}
+.likert-bar span{display:block;height:100%}
+.likert-bar span:first-child{border-radius:4px 0 0 4px}
+.likert-bar span:last-child{border-radius:0 4px 4px 0}
+.likert-fila .prom{font-size:13px;font-weight:700;text-align:right}
+.temas-lista{list-style:none;padding:0;margin:0}
+.temas-lista li{padding:10px 0;border-bottom:1px solid var(--linea2)}
+.temas-lista li:last-child{border-bottom:0}
+.temas-lista .t{font-weight:500;font-size:13px}
+.temas-lista .c{font-size:11.5px;color:var(--texto2)}
+blockquote{margin:6px 0 0;padding:6px 10px;border-left:3px solid var(--sky);background:rgba(71,200,240,.08);font-size:12.5px;font-weight:300;font-style:italic}
+blockquote.neg{border-left-color:var(--vermilion);background:rgba(224,67,50,.06)}
+/* tooltip */
+#tip{position:fixed;pointer-events:none;background:var(--federal);color:var(--white);font-size:12px;padding:8px 10px;border-radius:4px;max-width:320px;z-index:100;display:none;line-height:1.45}
+#tip b{font-weight:700}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(6,6,92,.45);display:none;align-items:flex-start;justify-content:center;z-index:90;padding:40px 16px;overflow-y:auto}
+.modal.abierto{display:flex}
+.modal .caja{background:var(--white);max-width:780px;width:100%;border-radius:4px;border-top:6px solid var(--cobalt);padding:22px 24px;position:relative}
+.modal .cerrar{position:absolute;right:14px;top:12px}
+.modal h3{font-size:19px;margin-bottom:2px}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;margin:16px 0}
+@media(max-width:700px){.dl{grid-template-columns:1fr 1fr}}
+.dl div span{display:block;font-size:11px;color:var(--texto2);font-weight:500}
+.notas-lista{columns:2;column-gap:28px;font-size:12.5px}
+@media(max-width:900px){.notas-lista{columns:1}}
+.notas-lista p{break-inside:avoid;margin:0 0 10px}
+.notas-lista .cat{font-weight:500;color:var(--cobalt);font-size:11px;text-transform:uppercase;letter-spacing:.04em;display:block}
+details summary{cursor:pointer;font-weight:500;color:var(--cobalt);margin:4px 0 10px}
+footer{background:var(--federal);color:var(--white);font-size:12px}
+footer .in{max-width:1280px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-weight:300}
+.vacio{color:var(--texto2);font-size:13px;padding:20px 0;text-align:center}
+@media(max-width:640px){.hero h1{font-size:22px}.logos img{height:26px}.hero .facetas{width:30%}main,.filtros .in,.marca .in,.hero .in{padding-left:16px;padding-right:16px}}
+
+/* ---------- Feedback ---------- */
+.ruta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+@media(max-width:1000px){.ruta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ruta{grid-template-columns:1fr}}
+.ruta-col h3{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:0 0 10px;min-height:38px}
+.ruta-col h3 .dia{width:26px;height:26px;flex:none;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--federal);color:var(--white);font-size:10px;font-weight:700;display:grid;place-items:center}
+.ruta-col h3 small{display:block;font-weight:400;color:var(--texto2);font-size:11.5px}
+.enc{display:block;width:100%;text-align:left;background:var(--white);border:1px solid var(--linea);border-left:4px solid var(--cobalt);border-radius:4px;padding:12px 14px;margin-bottom:10px;cursor:pointer;color:var(--texto);font-family:'Poppins',sans-serif}
+.enc:hover{border-color:var(--cobalt);background:var(--white);color:var(--texto)}
+.enc.sel{background:rgba(71,200,240,.10);border-color:var(--cobalt);box-shadow:inset 0 0 0 1px var(--cobalt)}
+.enc .et{font-size:11px;font-weight:500;color:var(--texto2);text-transform:uppercase;letter-spacing:.05em;display:flex;justify-content:space-between}
+.enc .big{font-size:26px;font-weight:700;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
+.enc .big small{font-size:12px;font-weight:400;color:var(--texto2);margin-left:4px}
+.enc .lin{font-size:11.5px;color:var(--texto2);margin-top:6px}
+.enc .tono{display:flex;height:6px;gap:2px;margin-top:4px}
+.enc .tono span{display:block;height:100%}
+.vacia{border:1px dashed var(--linea);border-radius:4px;padding:12px 14px;font-size:12px;color:var(--texto2)}
+.selbar{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;background:var(--white);border:1px solid var(--linea);border-radius:4px;padding:12px 16px;position:sticky;top:46px;z-index:15;margin-bottom:16px}
+.selbar label{display:flex;flex-direction:column;font-size:11.5px;font-weight:500;color:var(--texto2);gap:3px}
+.seg{display:inline-flex;border:1px solid var(--cobalt);border-radius:4px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:6px 14px}
+.seg button.on{background:var(--cobalt);color:var(--white)}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi .q{font-size:12px;color:var(--texto);margin-top:4px;line-height:1.35}
+/* barras divergentes */
+.dv{margin-bottom:14px}
+.dv .q{font-size:12.5px;margin-bottom:4px;display:flex;gap:8px}
+.dv .q b{font-weight:500;color:var(--cobalt);flex:none}
+.dv .fila{display:grid;grid-template-columns:52px minmax(0,1fr) 52px 50px;gap:8px;align-items:center}
+.dv .lado{font-size:11.5px;color:var(--texto2);font-variant-numeric:tabular-nums}
+.dv .lado.izq{text-align:right}
+.dv .prom{font-size:13px;font-weight:700;text-align:right}
+.dv .pista{position:relative;height:20px}
+.dv .pista::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1.5px;background:var(--federal)}
+.dv .seg2{position:absolute;top:0;bottom:0;width:50%;display:flex;gap:1px}
+.dv .seg2.izq{right:50%;justify-content:flex-end}
+.dv .seg2.der{left:50%}
+.dv .seg2 span{display:block;height:100%}
+.eje-dv{display:grid;grid-template-columns:52px minmax(0,1fr) 52px 50px;gap:8px;font-size:11px;color:var(--texto2);margin-bottom:8px}
+.eje-dv div:nth-child(2){display:flex;justify-content:space-between}
+/* comentarios */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips button{font-size:12px;padding:3px 10px;border-radius:14px;border-color:var(--linea);color:var(--texto)}
+.chips button.on{background:var(--federal);border-color:var(--federal);color:var(--white)}
+.com{border-bottom:1px solid var(--linea2);padding:10px 0;font-size:13px}
+.com:last-child{border-bottom:0}
+.com .meta{font-size:11px;color:var(--texto2);margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.tono-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+.voz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.voz{grid-template-columns:1fr}}
+.voz h3{display:flex;align-items:center;gap:8px}
+.voz .marca-f{width:10px;height:10px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--cobalt)}
+.voz .marca-o{width:10px;height:10px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--vermilion)}
+@media(max-width:640px){.selbar{position:static}.selbar label{max-width:100%}#ev-sel{width:100%!important}#f-preg{max-width:100%!important;width:100%}#ev-n{white-space:normal}#voz label{width:100%}#voz label input,#voz label select{min-width:0!important;width:100%}.dv .fila,.eje-dv{grid-template-columns:40px minmax(0,1fr) 40px 38px}}
+@media(max-width:640px){.n{white-space:normal}}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca"><div class="in">
+    <div class="logos">
+      <img src="img/unitec-horizontal-color.png" alt="Imagotipo de UNITEC">
+      <span class="sep" aria-hidden="true"></span>
+      <img src="img/ceutec-horizontal-color.png" alt="Imagotipo de CEUTEC">
+    </div>
+    <div class="actualizado">Última actualización de los datos<br><b id="fecha-act">—</b></div>
+  </div></div>
+  <div class="hero">
+    <div class="facetas" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="in">
+      <div class="eyebrow">Proyecto Ecosistema de Aprendizaje · Feedback</div>
+      <h1>Feedback de las sesiones</h1>
+      <p>Lo que respondieron los participantes en las encuestas de cierre del Piloto, el Taller de los 100 y Las Olas: valoraciones por pregunta, diferencias entre UNITEC y CEUTEC y los temas de sus comentarios.</p>
+    </div>
+  </div>
+</header>
+<nav class="secciones" aria-label="Secciones"><div class="in">
+  <a href="index.html" class="pag">← Portada</a><a href="#panorama">Panorama</a><a href="#detalle">Detalle por encuesta</a><a href="#voz">Voz de los participantes</a><a href="tracker.html" class="pag" style="margin-left:auto">Tracker de capacitación →</a>
+</div></nav>
+
+<main>
+<section id="panorama">
+  <h2>Panorama</h2>
+  <p class="sub">Una tarjeta por encuesta, ordenadas por sesión del curso. Selecciona una tarjeta para ver su detalle. Las encuestas son anónimas (salvo S2 de Las Olas) y sus preguntas no son idénticas entre etapas.</p>
+  <div class="grid g5" id="kpis"></div>
+  <div class="ruta" id="ruta" style="margin-top:20px"></div>
+  <div class="leyenda" style="margin-top:2px"><span>Barra inferior de cada tarjeta = tono de los comentarios:</span><span><i style="background:var(--cobalt)"></i>Positivo</span><span><i class="sd"></i>Neutro</span><span><i style="background:var(--vermilion)"></i>Negativo</span></div>
+</section>
+
+<section id="detalle">
+  <h2>Detalle por encuesta</h2>
+  <p class="sub">Valoración de cada pregunta, comparación entre instituciones y preguntas en escala 1–10.</p>
+  <div class="selbar">
+    <label>Encuesta<select id="ev-sel" style="max-width:100%;min-width:0;width:300px"></select></label>
+    <label>Institución<span class="seg" id="ev-inst"><button type="button" data-i="" class="on">Todas</button><button type="button" data-i="UNITEC">UNITEC</button><button type="button" data-i="CEUTEC">CEUTEC</button></span></label>
+    <span class="n" id="ev-n" style="margin-left:auto;align-self:center"></span>
+  </div>
+  <div class="grid g4" id="kpis-det"></div>
+  <div class="grid g32" style="margin-top:16px">
+    <div class="card" id="card-dv"><div class="cab"><h3>Valoración por pregunta</h3><span class="n" id="n-dv"></span></div>
+      <div class="leyenda" id="ley-lik"></div>
+      <div id="g-dv"></div>
+      <div class="nota-graf">Barras centradas en el punto neutro: a la izquierda, en desacuerdo (1–2); a la derecha, de acuerdo (4–5); la respuesta intermedia (3) se reparte a ambos lados. Preguntas ordenadas de mayor a menor acuerdo.</div></div>
+    <div class="card"><div class="cab"><h3>UNITEC frente a CEUTEC</h3><span class="n" id="n-ins"></span></div>
+      <div class="leyenda"><span><i style="background:var(--c-unitec);border-radius:50%"></i>UNITEC</span><span><i style="background:var(--c-ceutec);border-radius:50%"></i>CEUTEC</span></div>
+      <div id="g-ins"></div>
+      <div class="nota-graf">Promedio por pregunta (1–5) de cada institución. El eje empieza cerca del valor mínimo para que las diferencias se vean; revisa el n antes de sacar conclusiones.</div></div>
+  </div>
+  <div class="card" style="margin-top:16px" id="card-10"><div class="cab"><h3>Preguntas en escala 1–10</h3><span class="n" id="n-10"></span></div><div id="g-10"></div></div>
+</section>
+
+<section id="voz">
+  <h2>Voz de los participantes</h2>
+  <p class="sub">Comentarios abiertos de la encuesta seleccionada. Temas y tono asignados automáticamente por palabras clave; las citas no llevan nombre y se ocultan los nombres de Pioneros, JA y personal de apoyo.</p>
+  <div class="grid g32">
+    <div class="card"><div class="cab"><h3>Temas mencionados</h3><span class="n" id="n-tem"></span></div>
+      <div class="leyenda"><span><i style="background:var(--cobalt)"></i>Positivo</span><span><i class="sd"></i>Neutro</span><span><i style="background:var(--vermilion)"></i>Negativo</span></div>
+      <div id="g-tem"></div></div>
+    <div class="card"><h3 style="margin-bottom:8px">En pocas palabras</h3><div id="resumen-voz"></div></div>
+  </div>
+  <div class="voz" style="margin-top:16px">
+    <div class="card"><h3><span class="marca-f"></span>Fortalezas</h3><ul class="temas-lista" id="fort"></ul></div>
+    <div class="card"><h3><span class="marca-o"></span>Oportunidades de mejora</h3><ul class="temas-lista" id="opor"></ul></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="cab"><h3>Explorar comentarios</h3><span class="n" id="n-com"></span></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px">
+      <label style="display:flex;flex-direction:column;font-size:11.5px;font-weight:500;color:var(--texto2);gap:3px">Buscar<input type="search" id="buscar" placeholder="Palabra o frase" style="min-width:220px"></label>
+      <label style="display:flex;flex-direction:column;font-size:11.5px;font-weight:500;color:var(--texto2);gap:3px">Tono<select id="f-tono"><option value="">Todos</option><option>Positivo</option><option>Neutro</option><option>Negativo</option></select></label>
+      <label style="display:flex;flex-direction:column;font-size:11.5px;font-weight:500;color:var(--texto2);gap:3px">Pregunta<select id="f-preg" style="max-width:360px"></select></label>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="lista-com"></div>
+    <div class="paginacion" id="pag"></div>
+  </div>
+</section>
+</main>
+<footer><div class="in">
+  <span>Fuente: Consolidado_Ecosistema.xlsx (viñetas Eval_*, Eval_Resumen y Comentarios_Detalle). Uso interno: no publicar ni compartir fuera de la carpeta.</span>
+  <span>UNITEC · CEUTEC — IEDD</span>
+</div></footer>
+<div id="tip" role="tooltip"></div>
+
+<script src="datos.js"></script>
+<script>
+(function(){
+"use strict";
+const D=window.DATOS;
+if(!D){document.querySelector('main').innerHTML='<p class="vacio">No se encontró datos.js. Ejecuta consolidar_ecosistema.py para generarlo.</p>';return;}
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('es-HN');
+const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SESN={S1:'Ecosistema y Nuevo Paradigma',S2:'El Porqué y El Qué (Planner)',S3:'Construyendo la Evidencia',S4:'Formación del Carácter',S5:'Secuencias de Aprendizaje'};
+const SESC={S1:'Ecosistema',S2:'Planner',S3:'Evidencia',S4:'Carácter',S5:'Secuencias'};
+const ETAPAS=['Piloto','Taller de los 100','Las Olas'];
+const LIK={1:'var(--carmine)',2:'var(--pink)',3:'var(--gris)',4:'var(--sky)',5:'var(--cobalt)'};
+const LIKT={1:'Totalmente en desacuerdo',2:'En desacuerdo',3:'Intermedio',4:'De acuerdo',5:'Totalmente de acuerdo'};
+const TONO={Positivo:'var(--cobalt)',Neutro:'var(--gris)',Negativo:'var(--vermilion)'};
+$('fecha-act').textContent=D.actualizado;
+const EV=D.evaluaciones;
+let sel=Math.max(0,EV.findIndex(e=>e.ses==='S1'&&e.etapa==='Las Olas')),inst='';
+const tip=$('tip');
+function showTip(e,h){tip.innerHTML=h;tip.style.display='block';moveTip(e);}
+function moveTip(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+'px';tip.style.top=y+'px';}
+function bindTips(r){r.querySelectorAll('[data-tip]').forEach(el=>{el.addEventListener('mouseenter',e=>showTip(e,el.getAttribute('data-tip')));el.addEventListener('mousemove',moveTip);el.addEventListener('mouseleave',()=>tip.style.display='none');});}
+const qCorta=t=>String(t).replace(/^\d+\.\s*/,'');
+
+/* ---------- cálculos ---------- */
+function respDe(e,i){return e.resp.filter(r=>!i||r.i===i);}
+function statsPregunta(e,j,i){const v=respDe(e,i).map(r=>r.v[j]).filter(x=>x!=null);const n=v.length;
+  const c=[1,2,3,4,5].map(k=>v.filter(x=>Math.round(x)===k).length);
+  return {n,c,m:n?v.reduce((a,b)=>a+b,0)/n:null,acu:pct(c[3]+c[4],n),des:pct(c[0]+c[1],n)};}
+function statsEnc(e,i){let s=0,n=0,a=0;respDe(e,i).forEach(r=>e.preguntas.forEach((q,j)=>{if(q.tipo==='Likert 1-5'&&r.v[j]!=null){s+=r.v[j];n++;if(r.v[j]>=4)a++;}}));
+  return n?{m:s/n,acu:pct(a,n),nr:respDe(e,i).length}:{m:null,acu:null,nr:respDe(e,i).length};}
+function comDe(e,i){return D.comentarios.filter(c=>c.s===e.ses&&c.e===e.etapa&&(!i||c.i===i));}
+function tonos(cs){const t={Positivo:0,Neutro:0,Negativo:0};cs.forEach(c=>t[c.to]++);return t;}
+
+/* =================== PANORAMA =================== */
+function renderPanorama(){
+  let s=0,n=0,a=0;EV.forEach(e=>e.resp.forEach(r=>e.preguntas.forEach((q,j)=>{if(q.tipo==='Likert 1-5'&&r.v[j]!=null){s+=r.v[j];n++;if(r.v[j]>=4)a++;}})));
+  const totR=EV.reduce((x,e)=>x+e.n,0);const tc=tonos(D.comentarios);
+  const k=[['Respuestas',fmt(totR),`${EV.length} encuestas de cierre`],['Promedio Likert',(s/n).toFixed(2),`escala 1–5 · ${fmt(n)} valoraciones`],
+    ['De acuerdo o totalmente',pct(a,n)+'%','de todas las valoraciones Likert'],['Comentarios analizados',fmt(D.comentarios.length),'respuestas abiertas sustantivas'],
+    ['Tono positivo',pct(tc.Positivo,D.comentarios.length)+'%',`${fmt(tc.Negativo)} comentarios con tono negativo`]];
+  $('kpis').innerHTML=k.map(([x,y,z])=>`<div class="card kpi"><div class="et">${x}</div><div class="val">${y}</div><div class="det">${z}</div></div>`).join('');
+  $('ruta').innerHTML=['S1','S2','S3','S4','S5'].map(S=>{
+    const lst=EV.map((e,i)=>({e,i})).filter(x=>x.e.ses===S).sort((a,b)=>ETAPAS.indexOf(a.e.etapa)-ETAPAS.indexOf(b.e.etapa));
+    return `<div class="ruta-col"><h3><span class="dia">${S}</span><span>${SESC[S]}<small>${SESN[S]}</small></span></h3>`+
+      (lst.length?lst.map(({e,i})=>{const st=statsEnc(e,'');const t=tonos(comDe(e,''));const tt=t.Positivo+t.Neutro+t.Negativo;
+        const diez=e.preguntas.map((q,j)=>({q,j})).filter(x=>x.q.tipo==='Escala 1-10');
+        const m10=diez.length?statsPregunta(e,diez[0].j,'').m:null;
+        const v10=diez.length?(()=>{const v=e.resp.map(r=>r.v[diez[0].j]).filter(x=>x!=null);return v.reduce((a,b)=>a+b,0)/v.length;})():null;
+        return `<button type="button" class="enc${i===sel?' sel':''}" data-i="${i}"><div class="et"><span>${esc(e.etapa)}</span><span>n = ${fmt(e.n)}</span></div>`+
+          (st.m!=null?`<div class="big">${st.m.toFixed(2)}<small>/ 5</small></div><div class="lin">${st.acu}% de acuerdo</div><div class="barra" style="margin-top:4px"><span style="width:${st.acu}%"></span></div>`
+                     :`<div class="big">${v10!=null?v10.toFixed(1):'—'}<small>/ 10</small></div><div class="lin">sin preguntas Likert; promedio de la primera pregunta 1–10</div>`)+
+          (tt?`<div class="lin">${fmt(tt)} comentarios</div><div class="tono">${['Positivo','Neutro','Negativo'].map(k=>t[k]?`<span style="width:${t[k]/tt*100}%;background:${TONO[k]};${k==='Neutro'?'outline:1px solid var(--linea);outline-offset:-1px':''}"></span>`:'').join('')}</div>`:'')+`</button>`;}).join('')
+      :`<div class="vacia">Sin encuesta registrada para esta sesión.</div>`)+`</div>`;}).join('');
+  $('ruta').querySelectorAll('.enc').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;$('ev-sel').value=sel;renderTodo();document.getElementById('detalle').scrollIntoView({behavior:'smooth'});});
+}
+
+/* =================== DETALLE =================== */
+$('ev-sel').innerHTML=EV.map((e,i)=>`<option value="${i}">${e.ses} · ${esc(SESC[e.ses])} — ${esc(e.etapa)} (n = ${e.n})</option>`).join('');
+$('ev-sel').value=sel;$('ev-sel').onchange=()=>{sel=+$('ev-sel').value;renderTodo();};
+$('ev-inst').querySelectorAll('button').forEach(b=>b.onclick=()=>{inst=b.dataset.i;$('ev-inst').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderTodo();});
+$('ley-lik').innerHTML=[1,2,3,4,5].map(v=>`<span><i ${v===3?'class="sd"':`style="background:${LIK[v]}"`}></i>${v} · ${LIKT[v]}</span>`).join('');
+
+function renderDetalle(){
+  const e=EV[sel];const R=respDe(e,inst);
+  $('ev-n').textContent=`${e.ses} · ${SESN[e.ses]} — ${e.etapa} · n = ${fmt(R.length)} respuestas${inst?' de '+inst:''}`;
+  const lik=e.preguntas.map((q,j)=>({q,j,st:statsPregunta(e,j,inst)})).filter(x=>x.q.tipo==='Likert 1-5'&&x.st.n);
+  const st=statsEnc(e,inst);
+  lik.sort((a,b)=>b.st.acu-a.st.acu||b.st.m-a.st.m);
+  const mejor=lik[0],peor=lik[lik.length-1];
+  const k=lik.length?[
+    ['Promedio Likert',st.m.toFixed(2),`escala 1–5 · n = ${fmt(R.length)}`,''],
+    ['De acuerdo o totalmente',st.acu+'%','promedio de todas las preguntas',''],
+    ['Pregunta mejor valorada',mejor.st.acu+'%',`${mejor.q.c} · promedio ${mejor.st.m.toFixed(2)}`,qCorta(mejor.q.t)],
+    ['Pregunta con menor acuerdo',peor.st.acu+'%',`${peor.q.c} · promedio ${peor.st.m.toFixed(2)}`,qCorta(peor.q.t)]]
+   :[['Respuestas',fmt(R.length),'esta encuesta no tiene preguntas Likert','']];
+  $('kpis-det').innerHTML=k.map(([a,b,c,q])=>`<div class="card kpi"><div class="et">${a}</div><div class="val">${b}</div><div class="det">${esc(c)}</div>${q?`<div class="q">${esc(q.length>150?q.slice(0,147)+'…':q)}</div>`:''}</div>`).join('');
+  /* divergente */
+  $('card-dv').style.display=lik.length?'':'none';
+  $('n-dv').textContent=`n = ${fmt(R.length)}`;
+  let h=`<div class="eje-dv"><div></div><div><span>100%</span><span>50%</span><span>0</span><span>50%</span><span>100%</span></div><div></div><div style="text-align:right">Prom.</div></div>`;
+  lik.forEach(({q,st})=>{const p=st.c.map(x=>x/st.n*100);const izq=p[0]+p[1]+p[2]/2;
+    const L=[[1,p[0]],[2,p[1]],[3,p[2]/2]],Rr=[[3,p[2]/2],[4,p[3]],[5,p[4]]];
+    const span=([v,w])=>w>0?`<span class="hov" style="width:${w}%;background:${LIK[v]};${v===3?'outline:1px solid var(--linea);outline-offset:-1px':''}" data-tip="<b>${LIKT[v]}</b><br>${fmt(st.c[v-1])} respuestas (${(st.c[v-1]/st.n*100).toFixed(1)}%)"></span>`:'';
+    h+=`<div class="dv"><div class="q"><b>${q.c}</b><span>${esc(qCorta(q.t))}</span></div><div class="fila"><div class="lado izq">${st.des}%</div>
+      <div class="pista"><div class="seg2 izq">${L.map(span).join('')}</div><div class="seg2 der">${Rr.map(span).join('')}</div></div>
+      <div class="lado">${st.acu}%</div><div class="prom">${st.m.toFixed(2)}</div></div></div>`;});
+  $('g-dv').innerHTML=h;bindTips($('g-dv'));
+  /* UNITEC vs CEUTEC */
+  const el=$('g-ins');
+  const nU=respDe(e,'UNITEC').length,nC=respDe(e,'CEUTEC').length;
+  $('n-ins').textContent=`n: UNITEC ${fmt(nU)} · CEUTEC ${fmt(nC)}`;
+  const qs=e.preguntas.map((q,j)=>({q,j})).filter(x=>x.q.tipo==='Likert 1-5');
+  if(!qs.length||nU<5||nC<5){el.innerHTML=`<p class="vacio">${qs.length?'Hay muy pocas respuestas de una de las instituciones para comparar (mínimo 5 de cada una).':'Esta encuesta no tiene preguntas Likert.'}</p>`;}
+  else{
+    const rows=qs.map(({q,j})=>({q,u:statsPregunta(e,j,'UNITEC'),c:statsPregunta(e,j,'CEUTEC')}));
+    const lo=Math.max(1,Math.floor(Math.min(...rows.flatMap(r=>[r.u.m,r.c.m]))*4)/4-0.25);
+    const W=Math.max(280,el.clientWidth||400),lw=46,rw=10,rh=30,H=rows.length*rh+30,iw=W-lw-rw;
+    const X=v=>lw+(v-lo)/(5-lo)*iw;
+    let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}">`;
+    for(let v=Math.ceil(lo*4)/4;v<=5.001;v+=0.25){const x=X(v);const ent=Math.abs(v*2-Math.round(v*2))<1e-6;
+      s+=`<line x1="${x}" x2="${x}" y1="4" y2="${H-22}" stroke="${ent?'var(--linea)':'var(--linea2)'}"/>`;if(ent)s+=`<text x="${x}" y="${H-6}" text-anchor="middle" font-size="11" style="fill:var(--texto2)">${v.toFixed(1)}</text>`;}
+    rows.forEach((r,k)=>{const y=k*rh+14;const xu=X(r.u.m),xc=X(r.c.m);const d=r.u.m-r.c.m;
+      s+=`<text x="0" y="${y+4}" font-size="11.5" font-weight="500" style="fill:var(--cobalt)">${r.q.c}</text>`;
+      s+=`<line x1="${Math.min(xu,xc)}" x2="${Math.max(xu,xc)}" y1="${y}" y2="${y}" stroke="var(--linea)" stroke-width="3"/>`;
+      const t=`<b>${esc(r.q.c)}</b> · ${esc(qCorta(r.q.t))}<br>UNITEC: ${r.u.m.toFixed(2)} (n = ${r.u.n})<br>CEUTEC: ${r.c.m.toFixed(2)} (n = ${r.c.n})<br>Diferencia: ${d>=0?'+':''}${d.toFixed(2)}`;
+      s+=`<g class="hov" data-tip="${esc(t)}"><rect x="${lw}" y="${y-rh/2}" width="${iw}" height="${rh}" fill="transparent"/><circle cx="${xu}" cy="${y}" r="6" fill="var(--c-unitec)" stroke="var(--white)" stroke-width="2"/><circle cx="${xc}" cy="${y}" r="6" fill="var(--c-ceutec)" stroke="var(--white)" stroke-width="2"/></g>`;});
+    s+=`</svg>`;el.innerHTML=s;bindTips(el);}
+  /* escala 1-10 */
+  const diez=e.preguntas.map((q,j)=>({q,j})).filter(x=>x.q.tipo==='Escala 1-10');
+  $('card-10').style.display=diez.length?'':'none';$('n-10').textContent=`n = ${fmt(R.length)}`;
+  $('g-10').innerHTML=`<div class="grid g2">`+diez.map(({q,j})=>{const v=R.map(r=>r.v[j]).filter(x=>x!=null);const cnt=Array.from({length:10},(_,k)=>v.filter(x=>Math.round(x)===k+1).length);const mx=Math.max(1,...cnt);const m=v.length?v.reduce((a,b)=>a+b,0)/v.length:0;
+    let svg=`<svg viewBox="0 0 400 112" height="112">`;cnt.forEach((c,k)=>{const hh=c/mx*72,x=8+k*39,y=84-hh;svg+=`<rect class="hov" x="${x}" y="${y}" width="33" height="${Math.max(hh,c?2:0)}" rx="3" fill="${k>=8?'var(--cobalt)':k>=6?'var(--sky)':'var(--pink)'}" data-tip="Valor ${k+1}: ${c} respuestas (${pct(c,v.length)}%)"/><text x="${x+16.5}" y="100" text-anchor="middle" font-size="11" style="fill:var(--texto2)">${k+1}</text>`;});svg+=`<line x1="4" x2="396" y1="84" y2="84" stroke="var(--linea)"/></svg>`;
+    return `<div><div style="font-size:12.5px"><b style="font-weight:500;color:var(--cobalt)">${q.c}</b> · ${esc(qCorta(q.t))}</div><div style="display:flex;align-items:baseline;gap:10px;margin:4px 0;flex-wrap:wrap"><span style="font-size:26px;font-weight:700">${m.toFixed(2)}</span><span class="n">promedio · ${pct(cnt[8]+cnt[9],v.length)}% marcó 9 o 10 · ${pct(cnt.slice(0,6).reduce((a,b)=>a+b,0),v.length)}% marcó 6 o menos · n = ${v.length}</span></div>${svg}</div>`;}).join('')+`</div>`;
+  bindTips($('g-10'));
+}
+
+/* =================== VOZ =================== */
+let tema='',pagina=0;const POR=12;
+['buscar','f-tono','f-preg'].forEach(id=>$(id).addEventListener(id==='buscar'?'input':'change',()=>{pagina=0;renderLista();}));
+const TEMA_EXCL=['Otros'];
+function renderVoz(){
+  const e=EV[sel];const cs=comDe(e,inst);
+  const temas={};cs.forEach(c=>c.th.forEach(t=>{const o=temas[t]=temas[t]||{t,n:0,Positivo:0,Neutro:0,Negativo:0};o.n++;o[c.to]++;}));
+  const lista=Object.values(temas).filter(o=>!TEMA_EXCL.includes(o.t)).sort((a,b)=>b.n-a.n);
+  $('n-tem').textContent=`n = ${fmt(cs.length)} comentarios`;
+  const el=$('g-tem');
+  if(!lista.length)el.innerHTML='<p class="vacio">Sin comentarios para esta selección.</p>';
+  else{const top=lista.slice(0,10);const W=Math.max(280,el.clientWidth||600),lw=Math.min(240,W*0.42),rh=28,H=top.length*rh+4,iw=W-lw-96,mx=Math.max(...top.map(o=>o.n));
+    let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}">`;
+    top.forEach((o,k)=>{const y=k*rh+3,bh=rh-10;let x=lw;s+=`<text x="${lw-10}" y="${y+bh/2+4}" text-anchor="end" font-size="12">${esc(o.t)}</text>`;
+      ['Positivo','Neutro','Negativo'].forEach(kk=>{const w=o[kk]/mx*iw;if(w<=0)return;s+=`<rect class="hov" x="${x}" y="${y}" width="${Math.max(w-2,1)}" height="${bh}" fill="${TONO[kk]}" ${kk==='Neutro'?'stroke="var(--linea)"':''} data-tip="<b>${esc(o.t)}</b><br>${kk}: ${o[kk]} de ${o.n} comentarios"/>`;x+=w;});
+      s+=`<text x="${x+6}" y="${y+bh/2+4}" font-size="12" font-weight="500">${o.n} · ${pct(o.n,cs.length)}%</text>`;});
+    s+=`</svg>`;el.innerHTML=s;bindTips(el);}
+  const t=tonos(cs);
+  const pos=cs.filter(c=>c.to==='Positivo'),mej=cs.filter(c=>c.m||c.to==='Negativo');
+  const top=(arr,n)=>{const m={};arr.forEach(c=>c.th.forEach(x=>{if(x!=='Otros'&&x!=='Satisfacción y reconocimiento')(m[x]=m[x]||[]).push(c);}));return Object.entries(m).sort((a,b)=>b[1].length-a[1].length).slice(0,n);};
+  const cita=arr=>{const c=arr.filter(x=>x.t.length>=50&&x.t.length<=240).sort((a,b)=>Math.abs(a.t.length-140)-Math.abs(b.t.length-140))[0]||arr[0];return c?c.t:'';};
+  $('resumen-voz').innerHTML=cs.length?`<p style="margin:0 0 10px;font-size:13.5px">En ${esc(e.ses)} · ${esc(e.etapa)}${inst?' ('+inst+')':''} se analizaron <b style="font-weight:500">${fmt(cs.length)} comentarios</b>. Los temas más frecuentes son <b style="font-weight:500">${esc(lista.slice(0,3).map(o=>o.t.toLowerCase()).join(', '))}</b>.</p>`+
+    `<div class="likert-bar" style="height:22px">${['Positivo','Neutro','Negativo'].map(k=>t[k]?`<span class="hov" style="width:${t[k]/cs.length*100}%;background:${TONO[k]};${k==='Neutro'?'outline:1px solid var(--linea);outline-offset:-1px':''}" data-tip="${k}: ${t[k]} (${pct(t[k],cs.length)}%)"></span>`:'').join('')}</div>`+
+    `<div class="leyenda" style="margin-top:6px"><span><i style="background:var(--cobalt)"></i>Positivo ${pct(t.Positivo,cs.length)}%</span><span><i class="sd"></i>Neutro ${pct(t.Neutro,cs.length)}%</span><span><i style="background:var(--vermilion)"></i>Negativo ${pct(t.Negativo,cs.length)}%</span></div>`+
+    `<p class="nota-graf">El tono depende de la pregunta: en las que piden barreras, retos o lo que falta, predominan por diseño los comentarios críticos.</p>`:'<p class="vacio">Sin comentarios.</p>';
+  bindTips($('resumen-voz'));
+  const blo=(items,cls,tot)=>items.length?items.map(([th,arr])=>`<li><div class="t">${esc(th)}</div><div class="c">${arr.length} comentarios · ${pct(arr.length,tot)}%</div><blockquote class="${cls}">“${esc(cita(arr))}”</blockquote></li>`).join(''):'<li class="c">Sin comentarios suficientes.</li>';
+  $('fort').innerHTML=blo(top(pos,3),'',pos.length);$('opor').innerHTML=blo(top(mej,3),'neg',mej.length);
+  /* chips y preguntas */
+  $('chips').innerHTML=[['','Todos los temas']].concat(lista.map(o=>[o.t,`${o.t} (${o.n})`])).map(([v,l])=>`<button type="button" data-t="${esc(v)}" class="${v===tema?'on':''}">${esc(l)}</button>`).join('');
+  $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{tema=b.dataset.t;pagina=0;$('chips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderLista();});
+  const pregs=[...new Set(cs.map(c=>c.q))];
+  $('f-preg').innerHTML=`<option value="">Todas (${pregs.length})</option>`+pregs.map((q,i)=>`<option value="${i}">${esc(qCorta(q).slice(0,90))}</option>`).join('');
+  $('f-preg').dataset.qs=JSON.stringify(pregs);
+  renderLista();
+}
+function renderLista(){
+  const e=EV[sel];const q=$('buscar').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const to=$('f-tono').value;const pregs=JSON.parse($('f-preg').dataset.qs||'[]');const pq=$('f-preg').value===''?null:pregs[+$('f-preg').value];
+  let L=comDe(e,inst).filter(c=>(!tema||c.th.includes(tema))&&(!to||c.to===to)&&(!pq||c.q===pq)&&(!q||c.t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q)));
+  const tot=L.length,pg=Math.max(1,Math.ceil(tot/POR));if(pagina>=pg)pagina=pg-1;
+  $('n-com').textContent=`${fmt(tot)} comentarios`;
+  $('lista-com').innerHTML=tot?L.slice(pagina*POR,pagina*POR+POR).map(c=>`<div class="com">“${esc(c.t)}”<div class="meta"><span><span class="tono-dot" style="background:${TONO[c.to]};${c.to==='Neutro'?'outline:1px solid var(--linea)':''}"></span>${c.to}</span><span>${esc(c.i)}</span><span>${esc(c.th.join(' · '))}</span><span title="${esc(c.q)}">Pregunta: ${esc(qCorta(c.q).slice(0,80))}${qCorta(c.q).length>80?'…':''}</span></div></div>`).join(''):'<p class="vacio">Ningún comentario coincide con los filtros.</p>';
+  $('pag').innerHTML=tot>POR?`<button type="button" id="ant" ${pagina===0?'disabled':''}>Anterior</button><span>Página ${pagina+1} de ${pg}</span><button type="button" id="sig" ${pagina>=pg-1?'disabled':''}>Siguiente</button>`:'';
+  if($('ant'))$('ant').onclick=()=>{pagina--;renderLista();};if($('sig'))$('sig').onclick=()=>{pagina++;renderLista();};
+}
+function renderTodo(){
+  document.querySelectorAll('.enc').forEach(b=>b.classList.toggle('sel',+b.dataset.i===sel));
+  tema='';pagina=0;renderDetalle();renderVoz();
+}
+renderPanorama();renderTodo();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{renderDetalle();renderVoz();},150);});
+const links=[...document.querySelectorAll('nav.secciones a:not(.pag)')];
+const obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(l=>l.classList.toggle('activo',l.getAttribute('href')==='#'+en.target.id));}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>obs.observe(s));
+window.__DASH_OK=true;
+})();
+</script>
+</body>
+</html>
