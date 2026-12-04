@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentes en Claude · UNITEC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: taller institucional UNITEC, seguro y enérgico, que guía paso a paso.
+   IDEA: un diamante facetado, donde cada faceta es una capa del flujo (Skill, Asistente, Agente).
+   PICTURE: portada con cortes diagonales en Cobalt sobre Federal Blue y monograma "ut" como supergráfico.
+   COLOUR and TYPE: solo la paleta UNITEC en colores planos y Poppins (Black para cifras y títulos).
+   LAYOUT: bandas a sangre con cortes diagonales; módulos interactivos a 1240px; en móvil todo en una columna. */
+:root{color-scheme:light dark;--fb:#06065C;--cb:#0F49B6;--pc:#03AED2;--sky:#47C8F0;--w:#FFFFFF;--soft:#F2F2F2;
+--bg:light-dark(#FFFFFF,#06065C);--bg2:light-dark(#F2F2F2,#0F49B6);--ink:light-dark(#06065C,#FFFFFF);--card:light-dark(#FFFFFF,#06065C);--line:light-dark(#47C8F0,#47C8F0);--acc:light-dark(#0F49B6,#47C8F0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Poppins',sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.6vw,50px);font-weight:900;letter-spacing:-.02em}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.lead{font-size:17px;max-width:68ch;font-weight:300}
+.kick{font-size:14px;font-weight:600;color:var(--acc);margin-bottom:10px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:#06065C;color:#fff;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)}
+.top img{height:34px;width:auto;display:block}
+.nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.nav a{flex:none;color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:2px}
+.nav a:hover{background:#0F49B6}
+.nav a.nb{background:#03AED2;color:#06065C;font-weight:700}
+@media(max-width:900px){.top{position:static;flex-wrap:wrap}.nav{margin-left:0;width:100%}}
+</style>
+<header class="top">
+  <img src="assets/unitec-horizontal-blanco.png" alt="UNITEC, imagotipo horizontal en blanco">
+  <nav class="nav" aria-label="Secciones">
+    <a href="#tiempo">Tiempo</a><a href="#jerarquia">Jerarquía</a><a href="#fases">Construir un agente</a><a href="#cadena">Encadenar</a><a href="#mapa">Mapa</a><a href="#tarjetas">Tarjetas</a><a href="#quiz">Quiz</a><a href="#recursos">Recursos</a><a href="#galeria">Galería</a><a class="nb" href="https://notebook.google.com/notebook/d035d9cc-6d19-44d6-9021-f90b0cac4087" target="_blank" rel="noopener">Notebook ↗</a>
+  </nav>
+</header>
+
+<style>
+.hero{position:relative;background:#06065C;color:#fff;overflow:hidden;padding:clamp(48px,8vw,120px) max(5vw,16px) clamp(90px,12vw,170px);clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.hero .f1,.hero .f2,.hero .f3{position:absolute;pointer-events:none}
+.hero .f1{inset:0 0 0 52%;background:#0F49B6;clip-path:polygon(28% 0,100% 0,100% 100%,0 100%)}
+.hero .f2{inset:0 0 0 70%;background:#03AED2;clip-path:polygon(60% 0,100% 0,100% 46%)}
+.hero .f3{right:-6%;bottom:-18%;width:min(620px,62vw);opacity:.14}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(46px,8.4vw,112px);font-weight:900;letter-spacing:-.035em;line-height:.95}
+.hero h1 span{display:block;font-weight:300;font-size:.38em;letter-spacing:0;margin-top:16px;line-height:1.2}
+.goals{background:#fff;color:#06065C;padding:26px 26px 18px;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px))}
+.goals h3{font-size:16px;margin-bottom:12px}
+.goals ol{margin:0;padding:0;list-style:none;counter-reset:g}
+.goals li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;gap:8px;padding:8px 0;border-top:1px solid #47C8F0;font-size:15px}
+.goals li::before{content:counter(g);font-weight:900;color:#0F49B6;font-size:22px;line-height:1}
+.cta{display:inline-flex;align-items:center;min-height:48px;margin-top:26px;padding:12px 24px;background:#03AED2;color:#06065C;font-weight:700;text-decoration:none}
+.cta:hover{background:#47C8F0}
+.q{font-size:clamp(17px,1.8vw,21px);font-weight:300;max-width:46ch;margin-top:26px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero .f1{inset:auto 0 0 0;height:45%;clip-path:polygon(0 40%,100% 0,100% 100%,0 100%)}.hero .f2{display:none}}
+</style>
+<section class="hero" aria-labelledby="t">
+  <div class="f1"></div><div class="f2"></div>
+  <img class="f3" src="assets/unitec-monograma-ut-blanco.png" alt="">
+  <div class="wrap">
+    <div>
+      <h1 id="t">Agentes en Claude<span>Automatización creativa y operativa</span></h1>
+      <p class="q">¿Qué harías si pudieras delegar las tareas más mecánicas de tu jornada a una entidad inteligente que trabaja horas sin perder precisión? La meta no es trabajar más horas: es reubicar tu atención en lo que tiene alto impacto académico y estratégico.</p>
+      <a class="cta" href="https://notebook.google.com/notebook/d035d9cc-6d19-44d6-9021-f90b0cac4087" target="_blank" rel="noopener">Abrir el Notebook del taller ↗</a>
+    </div>
+    <div class="goals">
+      <h3>Al finalizar esta lección activa, serás capaz de:</h3>
+      <ol>
+        <li>Diferenciar con total claridad la jerarquía funcional entre Asistente, Skill y Agente en Claude.</li>
+        <li>Configurar un directorio local en Claude Desktop vinculado a carpetas operativas del sistema.</li>
+        <li>Diseñar prompts de instrucción e iterar conversacionalmente para construir herramientas de automatización.</li>
+        <li>Ejecutar flujos avanzados de procesamiento masivo con anonimización estricta de datos institucionales.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.time{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:36px;align-items:start}
+.toggle{display:inline-flex;border:2px solid var(--acc);margin-bottom:22px}
+.toggle button{border:0;background:none;color:var(--ink);padding:10px 22px;min-height:44px;font-weight:600}
+.toggle button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+.bar{display:flex;height:120px;font-weight:700;color:#fff}
+.bar div{display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px;transition:flex-basis .9s cubic-bezier(.7,0,.2,1);overflow:hidden;white-space:nowrap}
+.bar b{font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1}
+.bar small{font-size:13px;font-weight:500}
+.bar div{min-width:96px}@media(max-width:600px){.bar{height:100px}.bar div{padding:10px}.bar small{font-size:12px;white-space:normal}}
+#bD{background:#0F49B6}#bC{background:#03AED2;color:#06065C}
+.tnote{font-size:15px;margin-top:14px;min-height:3.2em}
+.cmp{display:grid;gap:10px}
+.cmp .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--bg2);}
+.cmp .r>div{padding:14px 16px}
+.cmp .h{grid-column:1/-1;font-weight:700;padding-bottom:0!important}
+.cmp .a{font-size:14px;opacity:.85}
+.cmp .d{font-size:14px;font-weight:600;border-left:4px solid var(--pc)}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}
+.tools div{border:2px solid var(--line);padding:20px}
+.tools h3{font-size:17px;margin-bottom:6px}
+.tools p{font-size:15px;margin:0}
+@media(max-width:820px){.time,.tools{grid-template-columns:1fr}}
+</style>
+<section class="band" id="tiempo">
+  <div class="wrap">
+    <div class="kick">1 · El cambio de paradigma</div>
+    <h2>La ecuación del tiempo se invierte</h2>
+    <p class="lead" style="margin-top:14px">En el taller, el Dr. Marco Tulio Canales Chávez lo mostró con su propio trabajo de diseño instruccional: antes, el diseño gráfico de una presentación le tomaba el 80% del tiempo. Al delegar lo mecánico, dedica 4.5 horas al análisis y la metodología y solo 30 minutos al ensamble visual.</p>
+    <div class="time">
+      <div>
+        <div class="toggle" role="group" aria-label="Comparar escenarios">
+          <button id="tA" aria-pressed="true">Antes</button><button id="tB" aria-pressed="false">Con agentes</button>
+        </div>
+        <div class="bar" role="img" id="bar" aria-label="Antes: 80% diseño, 20% contenido">
+          <div id="bD" style="flex-basis:80%"><b id="vD">80%</b><small id="lD">diseño y formato</small></div>
+          <div id="bC" style="flex-basis:20%"><b id="vC">20%</b><small>contenido</small></div>
+        </div>
+        <p class="tnote" id="tn">La mayor parte de la energía profesional se va en formatear celdas, validar listas a mano y diagramar diapositivas.</p>
+      </div>
+      <div class="cmp" aria-label="Comparativa de casos institucionales">
+        <div class="r"><div class="h">Revisión de 250 planners</div><div class="a">Más de 200 horas de revisión manual</div><div class="d">5 horas automatizadas y 5 minutos de validación</div></div>
+        <div class="r"><div class="h">Elaboración de un taller de 5 horas</div><div class="a">10% contenido, 90% diseño de presentaciones</div><div class="d">90% contenido, 10% generación con IA</div></div>
+        <div class="r"><div class="h">Análisis de comentarios abiertos</div><div class="a">Semanas consolidando hojas de cálculo</div><div class="d">15 minutos con tableros interactivos</div></div>
+      </div>
+    </div>
+    <div class="tools">
+      <div><h3>Herramientas de salida única (Canva AI, Gamma)</h3><p>Son excelentes para producir piezas gráficas o presentaciones a partir de un esquema de texto, pero no tienen capacidad analítica ni razonamiento estadístico complejo.</p></div>
+      <div><h3>Modelos fundacionales en Claude</h3><p>Razonan con amplitud de contexto. Con los tokens de la licencia institucional pueden procesar matrices de evaluación docente, detectar valores atípicos y elaborar proyecciones presupuestarias.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.jer{background:#06065C;color:#fff;clip-path:polygon(0 5%,100% 0,100% 95%,0 100%);padding-block:clamp(80px,9vw,130px)}
+.jer .kick{color:#47C8F0}
+.jgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);margin-top:34px;align-items:center}
+.dia{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:auto}
+.dia svg{width:100%;height:100%;display:block}
+.dia polygon{transition:fill .4s,stroke .4s;cursor:pointer}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{background:none;border:2px solid #47C8F0;color:#fff;padding:10px 18px;min-height:44px;font-weight:600}
+.tabs button[aria-selected=true]{background:#47C8F0;color:#06065C}
+.panel h3{font-size:clamp(24px,3vw,34px);font-weight:900;margin-bottom:10px}
+.panel p{font-weight:300}
+.panel .ex{border-left:4px solid #03AED2;padding:6px 0 6px 16px;margin-top:16px}
+.panel .ex b{display:block;font-weight:700}
+.lvl{font-size:13px;font-weight:600;color:#47C8F0;margin-bottom:6px}
+@media(max-width:820px){.jgrid{grid-template-columns:1fr}.dia{max-width:300px}}
+</style>
+<section class="band jer" id="jerarquia">
+  <div class="wrap">
+    <div class="kick">2 · La jerarquía operativa</div>
+    <h2>Skill, Asistente y Agente</h2>
+    <p class="lead" style="margin-top:14px">Son tres capas del mismo diamante. Toca una faceta o una pestaña para ver qué hace cada nivel y un ejemplo real del taller.</p>
+    <div class="jgrid">
+      <div class="dia">
+        <svg viewBox="0 0 400 400" role="img" aria-label="Diamante en tres capas: Agente en el exterior, Asistente al medio y Skill al centro">
+          <polygon data-k="agente" points="200,10 390,200 200,390 10,200" fill="#0F49B6" stroke="#47C8F0" stroke-width="2"/>
+          <polygon data-k="asistente" points="200,75 325,200 200,325 75,200" fill="#0F49B6" stroke="#47C8F0" stroke-width="2"/>
+          <polygon data-k="skill" points="200,140 260,200 200,260 140,200" fill="#0F49B6" stroke="#47C8F0" stroke-width="2"/>
+          <text x="200" y="52" text-anchor="middle" fill="#fff" font-family="Poppins" font-weight="700" font-size="17" pointer-events="none">Agente</text>
+          <text x="200" y="114" text-anchor="middle" fill="#fff" font-family="Poppins" font-weight="700" font-size="15" pointer-events="none">Asistente</text>
+          <text x="200" y="206" text-anchor="middle" fill="#fff" font-family="Poppins" font-weight="700" font-size="14" pointer-events="none">Skill</text>
+        </svg>
+      </div>
+      <div>
+        <div class="tabs" role="tablist" aria-label="Niveles">
+          <button role="tab" id="j-skill" aria-selected="true" data-k="skill">Skill</button>
+          <button role="tab" id="j-asistente" aria-selected="false" data-k="asistente">Asistente</button>
+          <button role="tab" id="j-agente" aria-selected="false" data-k="agente">Agente / Proyecto</button>
+        </div>
+        <div class="panel" id="jp" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ph-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:34px;border-bottom:3px solid var(--acc)}
+.ph-tabs button{background:none;border:0;color:var(--ink);padding:14px 10px;min-height:64px;text-align:left;border-top:3px solid transparent}
+.ph-tabs button b{display:block;font-size:clamp(22px,3vw,34px);font-weight:900;line-height:1;color:var(--acc)}
+.ph-tabs button span{font-size:14px;font-weight:600}
+.ph-tabs button[aria-selected=true]{background:var(--acc);color:var(--bg)}
+.ph-tabs button[aria-selected=true] b{color:var(--bg)}
+.phase{background:var(--bg2);padding:clamp(20px,3vw,38px);min-height:360px}
+.phase h3{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin-bottom:10px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:18px}
+.rule{font-weight:600;border-left:4px solid var(--pc);padding-left:14px}
+.anon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.anon div{background:var(--card);padding:16px;font-size:14px}
+.anon .no{border-top:5px solid #06065C}.anon .si{border-top:5px solid #03AED2}
+.anon s{opacity:.7}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font-weight:900;font-size:22px;color:var(--acc);line-height:1.2}
+.prompt{background:#06065C;color:#fff;padding:18px;font-size:14px}
+.prompt mark{background:none;color:#47C8F0;font-weight:700}
+.alerts{display:grid;gap:8px;margin-top:12px}
+.alerts div{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;background:var(--card);padding:10px 12px;font-size:14px}
+.alerts b{color:#fff;padding:4px 10px;text-align:center;font-size:13px}
+.outs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.outs div{background:var(--card);padding:14px;font-size:14px;border-top:5px solid #0F49B6}
+.outs b{display:block}
+.cli{font-size:clamp(16px,2vw,20px);font-weight:600;background:var(--card);border:2px solid var(--acc);padding:16px 18px;margin:10px 0 16px}
+.pnav{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.pnav button{background:var(--acc);color:var(--bg);border:0;padding:10px 20px;min-height:44px;font-weight:600}
+.pnav button:disabled{opacity:.35;cursor:default}
+@media(max-width:820px){.pgrid,.outs{grid-template-columns:1fr}.ph-tabs span{display:none}.anon{grid-template-columns:1fr}}
+</style>
+<section class="band" id="fases">
+  <div class="wrap">
+    <div class="kick">3 · Paso a paso con Wilfredo Zavala</div>
+    <h2>Construye un agente para analizar encuestas estudiantiles</h2>
+    <p class="lead" style="margin-top:14px">El taller construyó desde cero un agente que analiza los comentarios de la evaluación docente. Recorre sus cuatro fases.</p>
+    <div class="ph-tabs" role="tablist" aria-label="Fases del proyecto">
+      <button role="tab" aria-selected="true" data-i="0"><b>1</b><span>Preparación</span></button>
+      <button role="tab" aria-selected="false" data-i="1"><b>2</b><span>Entorno</span></button>
+      <button role="tab" aria-selected="false" data-i="2"><b>3</b><span>Meta-prompting</span></button>
+      <button role="tab" aria-selected="false" data-i="3"><b>4</b><span>Ejecución</span></button>
+    </div>
+    <div class="phase" role="tabpanel" aria-live="polite">
+      <div class="ph" data-p="0">
+        <h3>Privacidad y anonimización de datos</h3>
+        <p class="rule">Regla de oro: la limpieza manual es obligatoria. Nunca se procesa información personal identificable; los nombres se sustituyen por el código institucional (TH).</p>
+        <div class="pgrid">
+          <ol class="steps">
+            <li><span><b>Eliminar datos de estudiantes.</b> Se borran nombres y números de cuenta para evitar triangular identidades.</span></li>
+            <li><span><b>Anonimizar a los docentes.</b> Se quitan sus nombres y se conserva solo el código TH.</span></li>
+            <li><span><b>Cerrar el archivo.</b> Cierra Excel para evitar bloqueos de lectura y escritura.</span></li>
+          </ol>
+          <div>
+            <div class="anon">
+              <div class="no"><b>Antes</b><br>Estudiante: <s>McGuffin Angus</s><br>Cuenta: <s>120394</s><br>Docente: <s>Moyo Chiripa</s></div>
+              <div class="si"><b>Después</b><br>Docente: TH-4892<br>Docente: TH-5921<br>Sin datos de estudiantes</div>
+            </div>
+            <p style="font-size:13px;margin-top:8px;opacity:.8">Nombres y códigos ficticios, tomados del ejemplo del taller.</p>
+          </div>
+        </div>
+      </div>
+      <div class="ph" data-p="1" hidden>
+        <h3>Configuración del entorno local</h3>
+        <p class="rule">Requisito técnico: usa la aplicación Claude Desktop. La versión web no puede leer ni escribir en carpetas de tu computadora.</p>
+        <div class="pgrid">
+          <ol class="steps">
+            <li><span>Crea una carpeta en OneDrive (en el taller se llamó <b>prueba IA</b>) y guarda allí el Excel ya anonimizado.</span></li>
+            <li><span>En Claude Desktop, entra a <b>Proyectos › Nuevo proyecto</b> y nómbralo <b>Análisis de comentarios</b>.</span></li>
+            <li><span>Define el objetivo: <i>analizar los comentarios de estudiantes para identificar alertas.</i></span></li>
+            <li><span>En el panel lateral, vincula la carpeta y marca <b>Permitir siempre</b>.</span></li>
+          </ol>
+          <div class="prompt">Nota técnica: si alojas la carpeta en OneDrive, los archivos que produce el agente quedan listos para compartir sin pasos manuales adicionales.</div>
+        </div>
+      </div>
+      <div class="ph" data-p="2" hidden>
+        <h3>La estrategia del meta-prompting</h3>
+        <p class="rule">No necesitas escribir las instrucciones desde cero: pídele a Claude que las redacte a partir de tu archivo de ejemplo, ajústalas conversando y luego pégalas en el bloque de Instrucciones del proyecto.</p>
+        <div class="pgrid">
+          <div class="prompt">“Quiero tu ayuda redactando las instrucciones para este proyecto. <mark>[Contexto]</mark> Este proyecto analiza comentarios de estudiantes sobre docentes en el documento Excel que adjunto… <mark>[Salida esperada]</mark> Entregará 2 archivos: un Excel con los resultados del análisis y un Word con un correo dirigido al decano o director del campus.”</div>
+          <div>
+            <b>Reglas de clasificación</b>
+            <div class="alerts">
+              <div><b style="background:#06065C">Alta</b>Situaciones críticas que exigen intervención inmediata, como abuso o maltrato.</div>
+              <div><b style="background:#0F49B6">Intermedia</b>Quejas académicas y operativas generales.</div>
+              <div><b style="background:#03AED2;color:#06065C">Baja</b>Todos los demás comentarios.</div>
+            </div>
+            <p style="font-size:14px;margin-top:12px">Calibración: Claude preguntó si debía contar los comentarios de la hoja final y la respuesta fue “No tomes en cuenta la hoja final”. Después, la hoja de cálculo se carga en <b>Archivos</b> para que esté siempre disponible.</p>
+          </div>
+        </div>
+      </div>
+      <div class="ph" data-p="3" hidden>
+        <h3>Ejecución con un prompt ultracorto</h3>
+        <p>El 80% del esfuerzo está en afinar las instrucciones. A partir de ahí, cada ejecución diaria tarda segundos.</p>
+        <div class="cli">› Quiero un análisis de CEUTEC Londres</div>
+        <div class="outs">
+          <div><b>Carpetas por campus</b>Una estructura ordenada para cada sede.</div>
+          <div><b>Matriz en Excel</b>Métricas cuantitativas y códigos TH clasificados por nivel de alerta.</div>
+          <div><b>Correo en Word</b>Un borrador para el decano con los hallazgos resumidos.</div>
+          <div><b>Bitácora</b>Un registro interno de cada ejecución.</div>
+        </div>
+      </div>
+      <div class="pnav"><button id="pPrev" disabled>‹ Anterior</button><button id="pNext">Siguiente ›</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cadena{background:#0F49B6;color:#fff;clip-path:polygon(0 0,100% 5%,100% 100%,0 95%);padding-block:clamp(80px,9vw,130px)}
+.cadena .kick{color:#47C8F0}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:34px 0 46px}
+.chain div{background:#06065C;padding:22px 30px 22px 22px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%,20px 50%);opacity:.35;transition:opacity .5s,background .5s}
+.chain div:first-child{clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}
+.chain div.on{opacity:1}
+.chain div:last-child.on{background:#03AED2;color:#06065C}
+.chain b{display:block;font-size:16px;margin-bottom:4px;padding-left:10px}
+.chain span{display:block;font-size:13px;font-weight:300;padding-left:10px}
+.sched{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.big{font-size:clamp(56px,9vw,120px);font-weight:900;line-height:.9;letter-spacing:-.04em}
+.big small{display:block;font-size:16px;font-weight:500;letter-spacing:0;margin-top:10px}
+.mins{display:grid;gap:10px}
+.mins div{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:10px;font-size:14px}
+.mins i{display:block;height:28px;background:#47C8F0}
+.play{background:#fff;color:#06065C;border:0;padding:10px 20px;min-height:44px;font-weight:700}
+@media(max-width:820px){.chain{grid-template-columns:1fr;gap:6px}.chain div,.chain div:first-child{clip-path:none}.sched{grid-template-columns:1fr}}
+</style>
+<section class="band cadena" id="cadena">
+  <div class="wrap">
+    <div class="kick">4 · Encadenamiento modular y tareas programadas</div>
+    <h2>De un guion en Word a 29 diapositivas</h2>
+    <p class="lead" style="margin-top:14px">Los Skills se conectan en serie: cada uno toma lo que produjo el anterior.</p>
+    <div class="chain" id="chain">
+      <div><b>Guion narrativo</b><span>Redacción libre del contenido en Word</span></div>
+      <div><b>Skill de planners</b><span>Convierte el texto en un Planner con tiempos y objetivos</span></div>
+      <div><b>Presentaciones + Edna Mode</b><span>Lee el Planner y aplica el manual de marca</span></div>
+      <div><b>29 diapositivas</b><span>Una presentación institucional lista para proyectar</span></div>
+    </div>
+    <button class="play" id="play">▶ Ver la cadena</button>
+    <div class="sched" style="margin-top:50px">
+      <div>
+        <div class="big">250<small>planners revisados por el Revisor de Planners de Aarón Alvarado, en bloques de 5 horas, mediante tareas programadas de Claude Desktop.</small></div>
+        <p style="margin-top:18px;font-weight:300">El agente abrió cada archivo, aplicó el Skill de revisión, insertó comentarios pedagógicos homogéneos y guardó las correcciones en la carpeta local.</p>
+      </div>
+      <div class="mins" aria-label="Tiempo humano por documento">
+        <div>Revisión manual<i style="width:100%"></i></div>
+        <div>Por documento<span>45 a 60 minutos</span></div>
+        <div>Con el agente<i style="width:9%"></i></div>
+        <div>Auditoría final<span>5 minutos</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mm{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mm .root{grid-column:1/-1;background:#06065C;color:#fff;padding:18px 22px;font-weight:800;font-size:20px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%)}
+.br{border-top:6px solid var(--acc);background:var(--bg2)}
+.br>button{width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:16px 18px;font-weight:700;font-size:17px;min-height:44px;display:flex;justify-content:space-between;gap:10px}
+.br details{border-top:1px solid var(--line);padding:0 18px}
+.br summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}
+.br ul{margin:0 0 14px;padding-left:18px;font-size:15px}
+@media(max-width:820px){.mm{grid-template-columns:1fr}}
+</style>
+<section class="band" id="mapa">
+  <div class="wrap">
+    <div class="kick">5 · Mapa mental</div>
+    <h2>Conexiones de automatización en Claude</h2>
+    <div class="mm" id="mm"><div class="root">Conexiones de automatización en Claude</div></div>
+  </div>
+</section>
+
+<style>
+.fcb{background:#06065C;color:#fff}
+.fcb .kick{color:#47C8F0}
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.fstats{display:flex;gap:16px;font-size:14px;font-weight:600}
+.fstats b{font-size:26px;font-weight:900;display:block;line-height:1;color:#47C8F0}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;margin-top:28px;padding-bottom:6px;scrollbar-width:none}
+.card{flex:0 0 min(620px,86%);scroll-snap-align:center;perspective:1400px;height:330px}
+.inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d;cursor:pointer}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:28px;display:flex;flex-direction:column;justify-content:space-between;clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,36px 100%,0 calc(100% - 36px))}
+.face.f{background:#fff;color:#06065C}
+.face.b{background:#03AED2;color:#06065C;transform:rotateY(180deg)}
+.face p{font-size:clamp(18px,2.2vw,24px);font-weight:600;line-height:1.3;margin:0}
+.face.b p{font-size:clamp(16px,1.8vw,19px);font-weight:500}
+.face small{font-size:13px;font-weight:600}
+.fctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.fctl button{background:none;border:2px solid #47C8F0;color:#fff;padding:10px 18px;min-height:44px;font-weight:600}
+.fctl .k{background:#47C8F0;color:#06065C}
+.fctl span{margin-left:auto;font-weight:600}
+@media(max-width:600px){.card{height:380px}.fctl span{margin-left:0;width:100%}}
+</style>
+<section class="band fcb" id="tarjetas">
+  <div class="wrap">
+    <div class="fhead">
+      <div><div class="kick">6 · Repaso</div><h2>20 tarjetas de estudio</h2></div>
+      <div class="fstats"><div><b id="nK">0</b>La sé</div><div><b id="nR">0</b>Por repasar</div></div>
+    </div>
+    <p class="lead" style="margin-top:12px">Toca la tarjeta o presiona la barra espaciadora para voltearla; usa las flechas para avanzar.</p>
+    <div class="deck" id="deck" tabindex="0" aria-label="Tarjetas de estudio"></div>
+    <div class="fctl">
+      <button id="fPrev">‹ Anterior</button><button id="fFlip">Voltear</button><button id="fNext">Siguiente ›</button>
+      <button class="k" id="fK">✓ La sé</button><button id="fR">↺ Repasar</button>
+      <span id="fPos">1 / 20</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.qz{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);margin-top:30px;align-items:start}
+.qprog{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:20px}
+.qprog i{height:10px;background:var(--bg2)}
+.qprog i.ok{background:#03AED2}.qprog i.ko{background:#06065C;outline:2px solid #47C8F0}.qprog i.cur{background:#0F49B6}
+.score{font-size:clamp(56px,8vw,96px);font-weight:900;line-height:1;color:var(--acc);margin-top:20px}
+.qbox{background:var(--bg2);padding:clamp(20px,3vw,34px)}
+.qbox h3{font-size:clamp(18px,2vw,22px);font-weight:700;line-height:1.35;margin-bottom:6px}
+.qtype{font-size:13px;font-weight:600;color:var(--acc);margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid transparent;padding:14px 16px;margin-top:10px;font-size:15px;min-height:44px}
+.opt[aria-pressed=true]{border-color:var(--acc)}
+.opt.ok{border-color:#03AED2;background:#03AED2;color:#06065C}
+.opt.ko{border-color:var(--ink);text-decoration:line-through}
+.opt.miss{border-color:#03AED2;border-style:dashed}
+.why{font-size:14px;margin-top:6px;padding:0 4px}
+.qact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.qact button{background:var(--acc);color:var(--bg);border:0;padding:10px 20px;min-height:44px;font-weight:600}
+.qact .ghost{background:none;color:var(--ink);border:2px solid var(--acc)}
+.hint{font-size:14px;border-left:4px solid var(--pc);padding-left:12px;margin-top:14px}
+@media(max-width:820px){.qz{grid-template-columns:1fr}}
+</style>
+<section class="band" id="quiz">
+  <div class="wrap">
+    <div class="kick">7 · Pon a prueba lo aprendido</div>
+    <h2>Cuestionario de práctica</h2>
+    <div class="qz">
+      <div>
+        <p class="lead">Son 12 preguntas. Algunas tienen más de una respuesta correcta. Cada respuesta incluye su porqué.</p>
+        <div class="qprog" id="qprog"></div>
+        <div class="score" id="score">0/12</div>
+        <div style="font-size:14px;font-weight:600">respuestas correctas</div>
+      </div>
+      <div class="qbox" id="qbox" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.bp{background:var(--bg2)}
+.bpg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.bpg div{background:var(--card);padding:22px;border-top:6px solid #0F49B6}
+.bpg div:nth-child(2){border-color:#03AED2}.bpg div:nth-child(3){border-color:#47C8F0}.bpg div:nth-child(4){border-color:#06065C}
+.bpg h3{font-size:17px;margin-bottom:8px}
+.bpg p{font-size:15px;margin:0}
+@media(max-width:980px){.bpg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.bpg{grid-template-columns:1fr}}
+</style>
+<section class="band bp" id="practicas">
+  <div class="wrap">
+    <div class="kick">8 · Síntesis</div>
+    <h2>Cuatro buenas prácticas</h2>
+    <div class="bpg">
+      <div><h3>La seguridad primero</h3><p>Nunca te saltes la limpieza manual. Nada reemplaza la anonimización de los datos personales.</p></div>
+      <div><h3>Usa Claude Desktop</h3><p>Trabaja desde la aplicación de escritorio para que el agente pueda leer y escribir en tus carpetas.</p></div>
+      <div><h3>Practica el meta-prompting</h3><p>Tú defines el objetivo y Claude redacta las reglas que seguirá el agente.</p></div>
+      <div><h3>Valida como persona</h3><p>El agente asiste y produce los archivos. La persona experta revisa las excepciones, aprueba los correos y toma la decisión final.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+.rc{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;align-items:start;background:var(--bg2);padding:22px;text-decoration:none;color:var(--ink);border-left:6px solid #0F49B6;transition:border-color .2s}
+.rc:hover{border-left-color:#03AED2}
+.rc .tg{display:grid;place-items:center;height:76px;background:#06065C;color:#fff;font-weight:900;font-size:15px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.rc .tg.x{background:#03AED2;color:#06065C}
+.rc h3{font-size:18px;margin-bottom:6px}
+.rc p{font-size:14px;margin:0 0 8px}
+.rc small{font-size:13px;font-weight:600;color:var(--acc)}
+.rc.na{pointer-events:none;opacity:.6}
+#recNote{font-size:14px;margin-top:14px;border-left:4px solid var(--pc);padding-left:12px}
+@media(max-width:820px){.rec{grid-template-columns:1fr}}
+</style>
+<section class="band" id="recursos">
+  <div class="wrap">
+    <div class="kick">9 · Materiales del taller</div>
+    <h2>Recursos para practicar</h2>
+    <p class="lead" style="margin-top:14px">Todo lo que se usó en el taller virtual. Descárgalo para repetir el ejercicio con tu equipo.</p>
+    <div class="rec">
+      <a class="rc" href="recursos/encuestas_aplicada_2026-M5_SIMULADO_magia_v2.xlsx" download>
+        <span class="tg x">XLSX</span>
+        <div><h3>Archivo simulado de encuestas</h3><p>Respuestas ficticias de la encuesta “Alumno a Maestro” (inicial y final), ambientadas en un mundo mágico. Úsalo para practicar la anonimización y el análisis de comentarios con tu proyecto.</p><small>Excel · 7.7 MB · datos simulados</small></div>
+      </a>
+      <a class="rc" href="recursos/Presentacion_De-asistente-a-agente_UNITEC.pdf" target="_blank" rel="noopener">
+        <span class="tg">PDF</span>
+        <div><h3>Presentación del taller</h3><p>“De asistente a agente: delegar lo repetitivo a Claude”, de Marco Canales: las 45 diapositivas usadas en la sesión virtual, con la guía para redactar las instrucciones.</p><small>PDF · 45 diapositivas · 528 KB</small></div>
+      </a>
+      <a class="rc" href="recursos/Politica_Interna_de_uso_de_IA.pdf" target="_blank" rel="noopener">
+        <span class="tg">PDF</span>
+        <div><h3>Política interna de uso de IA</h3><p>Principios, los cuatro niveles de clasificación de información, herramientas aprobadas y buenas prácticas. Es la referencia de los resguardos del agente.</p><small>PDF · 13 páginas · 1.5 MB</small></div>
+      </a>
+      <a class="rc" href="recursos/Planner_Taller_de_Asistente_a_Agente.pdf" target="_blank" rel="noopener">
+        <span class="tg">PDF</span>
+        <div><h3>Planner del taller</h3><p>El Unitec Planner del taller de 120 minutos: pregunta detonante, Gran Idea, metas, evidencia y las secuencias Conectar-Construir-Contribuir y Deconstruir-Identificar-Practicar.</p><small>PDF · 3 páginas · 150 KB</small></div>
+      </a>
+    </div>
+    <p id="recNote" hidden>En esta versión publicada los archivos no están disponibles para descarga. Se encuentran en la carpeta del sitio, dentro de “recursos”.</p>
+  </div>
+</section>
+
+<style>
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-top:28px;padding-bottom:8px}
+.gal figure{flex:0 0 min(560px,86%);scroll-snap-align:start;margin:0;background:var(--bg2)}
+.gal img{display:block;width:100%;aspect-ratio:1376/768;object-fit:cover;background:var(--bg2)}
+.gal .fb{display:none;aspect-ratio:1376/768;padding:22px;background:#06065C;color:#fff;flex-direction:column;justify-content:space-between}
+.gal .fb b{font-size:18px;line-height:1.3}
+.gal .fb a{color:#47C8F0;font-weight:600}
+.gal figure.off img{display:none}.gal figure.off .fb{display:flex}
+.gal figcaption{padding:12px 16px;font-size:14px}
+.gnav{display:flex;gap:10px;margin-top:14px}
+.gnav button{background:none;border:2px solid var(--acc);color:var(--ink);padding:10px 18px;min-height:44px;font-weight:600}
+</style>
+<section class="band" id="galeria">
+  <div class="wrap">
+    <div class="kick">10 · Recursos originales de la guía</div>
+    <h2>Galería de Gemini Notebook</h2>
+    <p class="lead" style="margin-top:14px">Estas son la infografía y las 12 diapositivas originales que generó Gemini Notebook, con su estilo visual propio y no con el de UNITEC. Si una imagen no carga desde aquí, ábrela en <a href="https://notebooklm.link.google/NYHE4Y7kbTY9" style="color:var(--acc)">la guía original</a>. Las fuentes, el audio y todos los recursos están en el <a href="https://notebook.google.com/notebook/d035d9cc-6d19-44d6-9021-f90b0cac4087" target="_blank" rel="noopener" style="color:var(--acc)">Notebook del taller</a>.</p>
+    <div class="gal" id="gal"></div>
+    <div class="gnav"><button id="gPrev">‹ Anterior</button><button id="gNext">Siguiente ›</button></div>
+  </div>
+</section>
+
+<style>
+.foot{background:#06065C;color:#fff;padding:40px max(5vw,16px);clip-path:polygon(0 18%,100% 0,100% 100%,0 100%);padding-top:80px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}
+.foot img{height:40px;width:auto;display:block}
+.foot p{font-size:13px;font-weight:300;max-width:62ch;margin:0}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <img src="assets/unitec-horizontal-blanco.png" alt="UNITEC">
+    <p>Contenido basado en la guía de Gemini Notebook “Dominando los Agentes en Claude: Automatización Creativa y Operativa”, que se generó con las fuentes del taller. Diseño con la identidad de marca UNITEC. <a href="https://notebook.google.com/notebook/d035d9cc-6d19-44d6-9021-f90b0cac4087" target="_blank" rel="noopener" style="color:#47C8F0">Abrir el Notebook ↗</a></p>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* 1 · Tiempo */
+const TS={a:{d:80,c:20,l:'diseño y formato',n:'La mayor parte de la energía profesional se va en formatear celdas, validar listas a mano y diagramar diapositivas.'},
+b:{d:10,c:90,l:'ensamble visual',n:'Con lo mecánico delegado, quedan 4.5 horas para el análisis, la metodología y las recomendaciones, y solo 30 minutos para el ensamble visual.'}};
+function setT(k){const t=TS[k];$('#bD').style.flexBasis=t.d+'%';$('#bC').style.flexBasis=t.c+'%';$('#vD').textContent=t.d+'%';$('#vC').textContent=t.c+'%';$('#lD').textContent=t.l;$('#tn').textContent=t.n;
+$('#bar').setAttribute('aria-label',(k==='a'?'Antes':'Con agentes')+': '+t.d+'% '+t.l+', '+t.c+'% contenido');$('#tA').setAttribute('aria-pressed',k==='a');$('#tB').setAttribute('aria-pressed',k==='b')}
+$('#tA').onclick=()=>setT('a');$('#tB').onclick=()=>setT('b');
+
+/* 2 · Jerarquía */
+const J={skill:{lvl:'Nivel 1 · Habilidad',t:'Skill',p:'Un paquete reutilizable de instrucciones fijas y recursos estandarizados que hace siempre la misma tarea específica. Sigue un estándar abierto y se invoca en cualquier chat escribiendo una barra diagonal (/). Cuida su descripción: si es vaga, Claude puede activarlo donde no corresponde.',ex:[['Skill de verificación de Talento Humano (TH)','Cruza un listado de asistencia con la base oficial docente y entrega un Excel validado con su resumen ejecutivo.'],['Skill Edna Mode','Funciona como socio de diseño gráfico: aplica los manuales de marca de UNITEC y CEUTEC, la paleta, Poppins y los logotipos.']]},
+asistente:{lvl:'Nivel 2 · Marco fijo',t:'Asistente',p:'Un entorno cerrado con directrices fijas que siempre responde dentro de un mismo marco y avanza según las solicitudes del usuario.',ex:[['Diseñador de Rúbricas ABET','Guía la creación de instrumentos de evaluación técnica con criterios normativos.']]},
+agente:{lvl:'Nivel 3 · Objetivo holístico',t:'Agente / Proyecto',p:'Es el nivel más alto. En lugar de seguir un guion rígido, trabaja hacia un objetivo: se conecta a una carpeta local mediante Claude Desktop, toma decisiones, coordina varios Skills y gestiona análisis masivos.',ex:[['Tracker de Ecosistema','Conectó reportes de Forms y datos de Canvas de UNITEC y CEUTEC para seguir a 751 docentes inscritos, evaluar las entregas de planners y generar un tablero HTML filtrable.']]}};
+function setJ(k){const j=J[k];$('#jp').innerHTML='<div class="lvl">'+j.lvl+'</div><h3>'+j.t+'</h3><p>'+j.p+'</p>'+j.ex.map(e=>'<div class="ex"><b>'+e[0]+'</b>'+e[1]+'</div>').join('');
+$$('.tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+$$('.dia polygon').forEach(p=>{const on=p.dataset.k===k;p.setAttribute('fill',on?'#03AED2':'#0F49B6')})}
+$$('.tabs [role=tab]').forEach(b=>b.onclick=()=>setJ(b.dataset.k));
+$$('.dia polygon').forEach(p=>p.addEventListener('click',()=>setJ(p.dataset.k)));
+setJ('skill');
+
+/* 3 · Fases */
+let ph=0;function setP(i){ph=i;$$('.ph').forEach(d=>d.hidden=+d.dataset.p!==i);$$('.ph-tabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));$('#pPrev').disabled=i===0;$('#pNext').disabled=i===3}
+$$('.ph-tabs button').forEach(b=>b.onclick=()=>setP(+b.dataset.i));$('#pPrev').onclick=()=>setP(Math.max(0,ph-1));$('#pNext').onclick=()=>setP(Math.min(3,ph+1));
+
+/* 4 · Cadena */
+const chs=$$('#chain div');let tm=[];
+function runChain(){tm.forEach(clearTimeout);chs.forEach(c=>c.classList.remove('on'));chs.forEach((c,i)=>tm.push(setTimeout(()=>c.classList.add('on'),i*650)))}
+$('#play').onclick=runChain;
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){runChain();io.disconnect()}},{threshold:.4});io.observe($('#chain'));
+
+/* 5 · Mapa mental */
+const MM=[['Encadenamiento modular de Skills',[['Definición y concepto',['Paquete de instrucciones y recursos','Alcance para tareas repetitivas','Generación interactiva mediante prompt']],['Ejemplos de Skills aplicados',['Edna Mode: diseño gráfico y manuales','Revisor de Planners: evaluación masiva','Diseñador de Rúbricas y de Planners']],['Flujo de trabajo modular',['Se invoca con la barra diagonal (/) en el chat','Combinación de varios Skills','Integración dentro de agentes']]]],
+['Tareas programadas desatendidas',[['Funcionamiento autónomo',['Automatización sin intervención humana','Procesamiento masivo de archivos','Menos fatiga mental']],['Aplicación práctica',['Análisis repetitivo de más de 250 planners','Ejecuciones de 5 a 10 horas','Validación humana final de resultados']]]],
+['Políticas institucionales y ética',[['Cumplimiento y directrices',['Uso ético de la inteligencia artificial','Protección de datos de estudiantes','Limpieza previa de información sensible']],['Integración operativa',['Skill de política institucional de UNITEC','Aplicación automática en proyectos']]]]];
+$('#mm').insertAdjacentHTML('beforeend',MM.map(([n,s])=>'<div class="br"><button aria-expanded="true">'+n+'<span aria-hidden="true">−</span></button><div>'+s.map(([t,l],i)=>'<details'+(i===0?' open':'')+'><summary>'+t+'</summary><ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>').join('')+'</div></div>').join(''));
+$$('.br>button').forEach(b=>b.onclick=()=>{const op=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',op);b.lastChild.textContent=op?'−':'+';b.nextElementSibling.hidden=!op});
+
+/* 6 · Tarjetas */
+const FC=[["¿Qué es un Asistente de IA según las definiciones presentadas en la capacitación?","Es una configuración basada en un conjunto fijo de instrucciones y base de conocimiento que orienta las respuestas de la IA siempre en una misma dirección a partir de las solicitudes directas del usuario."],
+["¿Cómo se define un Agente de IA (o Proyecto) en el contexto de Claude?","Es un entorno de trabajo al que se le define un objetivo general, capaz de utilizar contexto, carpetas de archivos y múltiples herramientas/skills para tomar decisiones y generar productos complejos de forma autónoma."],
+["¿Qué es un Skill en Claude?","Un paquete estandarizado de instrucciones y recursos de conocimiento diseñado para ejecutar un tipo específico de tarea siempre de la misma manera."],
+["¿Cuál es la diferencia operativa principal entre un Asistente y un Agente de IA?","El Asistente requiere guía paso a paso basada en instrucciones previas fijas, mientras que el Agente recibe un objetivo amplio y selecciona los recursos y pasos necesarios para alcanzar el resultado."],
+["¿Cuál es la diferencia estructural entre un Skill y un Agente (Proyecto) en Claude?","El Skill es una habilidad concreta reutilizable para una función delimitada, mientras que el Agente es un entorno contenedor que puede incorporar y ejecutar múltiples Skills según el objetivo."],
+["¿Qué carácter o símbolo se utiliza en la interfaz de chat de Claude para invocar manualmente un Skill guardado?","La pleca o barra diagonal (/)."],
+["¿Por qué es crucial la redacción del campo 'Descripción' al configurar un Skill en Claude?","Porque Claude lee la descripción para evaluar el contexto de la conversación y decidir cuándo activar el Skill automáticamente."],
+["¿Cuál es la forma recomendada para construir y ajustar un nuevo Skill en Claude?","Utilizar la interacción directa con la propia IA en el chat para redactar e iterar las instrucciones del Skill en lugar de escribir el código o texto manualmente."],
+["¿Qué elementos componen la estructura interna de un Skill guardado?","Un nombre de invocación, una descripción condicional de activación, un conjunto de instrucciones detalladas paso a paso y archivos/recursos de conocimiento de soporte."],
+["¿Qué ventaja ofrece la versión de escritorio (Claude Desktop) frente a la versión Web al administrar Proyectos?","Permite vincular carpetas locales de la computadora directamente al Proyecto para lectura y actualización de archivos en tiempo real."],
+["Al vincular una carpeta local en Claude Desktop, ¿qué control de seguridad se requiere en la primera ejecución?","Autorizar explícitamente los permisos de acceso que la aplicación solicita para leer y escribir en el directorio seleccionado."],
+["¿Qué función cumplen las 'Tareas Programadas' en el entorno de Claude?","Permiten ejecutar un Skill o secuencia de instrucciones de manera repetitiva y automatizada sobre una lista de archivos o procesos masivos sin intervención manual en cada iteración."],
+["¿Qué caso de uso ejemplifica el Skill 'Edna Mode' en la gestión institucional?","El diseño gráfico estandarizado de portadas, flyers y presentaciones adaptados estrictamente a los manuales de marca, tipografías y logos institucionales."],
+["¿En qué consiste el caso de uso de un Skill para la verificación de Talentos Humanos (TH)?","En cruzar automáticamente listas de asistencia o registros procesados contra la base de datos oficial para validar nombres, corregir formatos e identificar duplicados."],
+["¿Qué tarea automatiza el Skill de 'revisor de planners'?","La evaluación sistemática de documentos de planificación docente, aplicando rúbricas o criterios institucionales para dejar observaciones estandarizadas."],
+["¿Cómo opera un Agente o Proyecto en el caso del 'Tracker del Ecosistema'?","Lee carpetas con archivos de asistencia crudos y datos de LMS/Canvas para generar tableros web interactivos, medir embudos de participación y extraer estadísticas por docente/unidad."],
+["¿Qué pasos realiza un Agente configurado para el análisis de encuestas docentes con comentarios abiertos?","Clasifica comentarios por nivel de alerta (alta, intermedia, baja), cuantifica opiniones cuantitativas, genera reportes consolidados en Excel y redacta borradores de comunicación dirigidos a directivos."],
+["¿Cuál es la buena práctica de seguridad y privacidad recomendada ANTES de cargar un archivo de evaluación docente a la IA?","Eliminar las columnas con datos identificables de los estudiantes (nombres, números de cuenta) y sustituir los nombres de los docentes por su código de TH."],
+["En el proyecto de gestión de encuestas, ¿qué criterios definen la categoría de 'Alerta Alta'?","Comentarios o incidentes que requieran acción disciplinaria u operativa inmediata, tales como situaciones de abuso, maltrato o faltas éticas severas."],
+["¿Cómo se beneficia el trabajo analítico de un equipo al delegar tareas repetitivas a Agentes de IA?","Libera tiempo dedicado al procesamiento operativo de datos para enfocar la atención en el análisis de hallazgos, la toma de decisiones estratégicas y las recomendaciones de alto valor."]];
+const deck=$('#deck');deck.innerHTML=FC.map((c,i)=>'<div class="card" data-i="'+i+'"><div class="inner"><div class="face f"><small>Pregunta '+(i+1)+' de 20</small><p>'+esc(c[0])+'</p><small>Toca para ver la respuesta</small></div><div class="face b"><small>Respuesta</small><p>'+esc(c[1])+'</p><small>Tarjeta '+(i+1)+'</small></div></div></div>').join('');
+const cards=$$('.card');let fi=0;const st={};
+function cnt(){const v=Object.values(st);$('#nK').textContent=v.filter(x=>x==='k').length;$('#nR').textContent=v.filter(x=>x==='r').length}
+function goF(i){fi=Math.max(0,Math.min(19,i));cards[fi].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});$('#fPos').textContent=(fi+1)+' / 20'}
+cards.forEach(c=>c.onclick=()=>{fi=+c.dataset.i;c.classList.toggle('flip');$('#fPos').textContent=(fi+1)+' / 20'});
+let sT;deck.addEventListener('scroll',()=>{clearTimeout(sT);sT=setTimeout(()=>{const r=deck.getBoundingClientRect();let b=0,bd=1e9;cards.forEach((c,i)=>{const q=c.getBoundingClientRect(),d=Math.abs(q.left-r.left);if(d<bd){bd=d;b=i}});fi=b;$('#fPos').textContent=(fi+1)+' / 20'},120)});
+$('#fPrev').onclick=()=>goF(fi-1);$('#fNext').onclick=()=>goF(fi+1);$('#fFlip').onclick=()=>cards[fi].classList.toggle('flip');
+$('#fK').onclick=()=>{st[fi]='k';cnt();goF(fi+1)};$('#fR').onclick=()=>{st[fi]='r';cnt();goF(fi+1)};
+deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goF(fi+1)}else if(e.key==='ArrowLeft'){e.preventDefault();goF(fi-1)}else if(e.key===' '){e.preventDefault();cards[fi].classList.toggle('flip')}});
+
+/* 7 · Quiz: [pregunta, múltiple, pista, [[texto, correcta, porqué]...]] */
+const QZ=[["¿Cuál es la principal diferencia conceptual entre un Skill y un Agente (Proyecto) dentro del entorno de trabajo de Claude?",0,"Considere cuál de los dos conceptos actúa como una habilidad estandarizada y cuál funciona como un espacio de trabajo con objetivos dinámicos.",[["Un Skill es un paquete de instrucciones y recursos para una tarea específica y repetitiva; un Agente es un entorno con objetivos amplios que gestiona múltiples archivos y toma decisiones complejas.",1,"Los Skills están orientados a ejecutar una habilidad o procedimiento estandarizado de la misma forma, mientras que los Proyectos o Agentes combinan contextos, carpetas, archivos y Skills para alcanzar metas más amplias e iterativas."],["Un Skill requiere programación en código Python, mientras que un Agente se configura únicamente mediante comandos de voz.",0,"Ambas funcionalidades en Claude se gestionan mediante lenguaje natural y prompts sin necesidad de escribir código de programación tradicional."],["Un Skill sirve exclusivamente para crear imágenes visuales, mientras que un Agente solo procesa tablas numéricas de Excel.",0,"Tanto los Skills como los Agentes pueden procesar texto, datos tabulares y generar diversos artefactos o documentos estructurados."],["Un Skill funciona únicamente en la versión web de Claude, mientras que un Agente funciona sin conexión a internet.",0,"Los Skills están disponibles en las distintas plataformas de Claude y los Agentes/Proyectos requieren conexión a internet para procesar los modelos de IA."]]],
+["Durante la configuración de un Proyecto en Claude para procesar datos locales, se enfatiza la necesidad de conectar directamente una carpeta de la computadora. ¿Qué versión de la herramienta es indispensable para utilizar esta función de vinculación de carpetas local?",0,"Piense en qué entorno de software tiene acceso directo al sistema de archivos local de la máquina.",[["Claude Desktop (aplicación de escritorio instalada).",1,"La vinculación directa con carpetas del sistema de archivos local y la concesión de permisos de lectura/escritura en disco es una característica exclusiva de la aplicación ejecutable de escritorio."],["Claude Web (a través del navegador de internet).",0,"La versión web permite adjuntar archivos individuales a la sesión, pero no vincular carpetas locales completas del sistema."],["Claude en su versión móvil para smartphones.",0,"La aplicación móvil no cuenta con la función de sincronización e integración con directorios locales del sistema de archivos de una computadora."],["Cualquier extensión de navegador de Claude.",0,"Las extensiones de navegador no poseen los permisos del sistema operativo necesarios para gestionar carpetas locales en segundo plano."]]],
+["Al momento de crear un nuevo Skill para automatizar una tarea repetitiva, ¿cuál es el procedimiento recomendado para redactar sus instrucciones de forma óptima?",0,"Reflexione sobre cómo aprovechar la capacidad de la misma herramienta para facilitar la construcción de sus propias reglas.",[["Solicitar a la propia IA mediante un prompt interactivo que redacte el borrador de instrucciones a partir de los objetivos y recursos proporcionados.",1,"Claude es altamente eficaz estructurando sus propias reglas de ejecución si se le guía mediante una conversación iterativa sobre lo que se desea lograr."],["Redactar manualmente el archivo de código fuente del Skill en sintaxis JSON antes de importarlo.",0,"Aunque es posible editar campos manualmente, el método sugerido para ahorrar tiempo y ganar precisión es apoyarse en la generación asistida por la misma IA."],["Utilizar únicamente las plantillas predeterminadas del sistema sin modificar la descripción o instrucciones.",0,"Las plantillas genéricas no se adaptan a los criterios específicos, formatos institucionales ni necesidades particulares del proceso que se busca automatizar."],["Descargar un plugin ejecutable de terceros para sobrescribir los parámetros del modelo.",0,"La creación de un Skill en Claude no requiere complementos externos, sino definir correctamente sus instrucciones y recursos dentro de la plataforma."]]],
+["¿Cuáles de los siguientes elementos forman parte de los componentes o secciones principales que se pueden configurar dentro de un Proyecto (Agente) en Claude?",1,"Identifique las cuatro áreas clave de trabajo que aparecen en la interfaz al crear y gestionar un Proyecto.",[["Instrucciones generales del proyecto (prompt de contexto y directrices fijas).",1,"Las instrucciones del proyecto definen el rol, los objetivos y los criterios de actuación que guiarán todas las conversaciones dentro de ese espacio."],["Archivos o documentos adjuntos como base de conocimiento permanente.",1,"Permite cargar referencias fijas (como manuales, guías o tablas) que estarán disponibles de fondo para cualquier consulta del proyecto."],["Vinculación de carpetas locales del sistema de archivos (en la versión Desktop).",1,"Facilita la lectura y actualización de documentos ubicados en un directorio específico de la computadora del usuario."],["Un entorno de chat donde se ejecutan las interacciones y tareas específicas.",1,"Es la interfaz en la que el usuario le asigna objetivos puntuales al Agente para que procese los recursos del proyecto."]]],
+["En el ejercicio de análisis de comentarios de encuestas docentes, ¿qué medida de limpieza previa es fundamental aplicar a la base de datos antes de subirla a la herramienta de IA?",0,"Piense en las acciones orientadas a la anonimización y protección de la privacidad de los involucrados.",[["Eliminar columnas con datos identificables del estudiante (nombres y cuentas) y sustituir el nombre del docente por su código institucional (TH).",1,"Proteger la privacidad y evitar la triangulación de datos sensibles es una buena práctica crítica antes de enviar información a modelos de lenguaje."],["Filtrar y borrar todos los comentarios negativos para que el modelo solo analice aspectos favorables.",0,"Eliminar comentarios sesga el análisis y desvirtúa el objetivo de detectar alertas o planes de mejora institucional."],["Traducir manualmente todos los textos al inglés antes de procesarlos.",0,"Los modelos fundacionales procesan y comprenden perfectamente el español, por lo que la traducción manual es un paso innecesario."],["Convertir el archivo de datos a un formato de imagen PNG para evitar la lectura de filas.",0,"Convertir una tabla de datos a imagen dificulta la extracción analítica y la consolidación de información cuantitativa por parte de la IA."]]],
+["¿Por qué es crucial redactar con cuidado y precisión el campo 'Descripción' al configurar un Skill en Claude?",0,"Considere la forma en que Claude decide autónomamente qué herramienta utilizar según el contexto de la solicitud.",[["Porque Claude lee la descripción para evaluar automáticamente cuándo es pertinente activar y aplicar dicho Skill en una conversación.",1,"La descripción funciona como el disparador semántico que le indica al modelo en qué situaciones debe invocar la habilidad sin que el usuario lo solicite explícitamente."],["Porque la descripción define la clave de encriptación que protege los archivos adjuntos.",0,"La descripción no cumple funciones de seguridad o cifrado informático, sino de orientación semántica para el modelo."],["Porque determina el número máximo de palabras que el Skill puede generar como respuesta.",0,"La longitud del texto de salida depende de las instrucciones internas del prompt y de los límites de tokens del modelo, no de este campo."],["Porque la descripción es el texto público que se envía por correo electrónico a los destinatarios finales.",0,"La descripción es de consumo interno para el comportamiento de Claude y la organización de la biblioteca de Skills del usuario."]]],
+["¿Cuáles de las siguientes características distinguen a un Agente frente a un Asistente convencional?",1,"Piense en la capacidad de orquestación, autonomía en la toma de decisiones y persistencia de contexto.",[["El Agente opera orientado a un objetivo amplio y puede planificar ejecuciones multi-paso.",1,"A diferencia de un asistente que responde a instrucciones simples paso a paso, el agente coordina recursos para alcanzar un resultado final deseado."],["Un Agente puede combinar e invocar múltiples Skills y archivos de un proyecto para resolver tareas complejas.",1,"El agente actúa como un orquestador capaz de aplicar distintas habilidades y consultar diversas fuentes de datos dentro de su entorno."],["El Agente produce resultados iterativos que el usuario puede evaluar y refinar continuamente.",1,"Permite una interacción colaborativa donde la IA genera propuestas concretas (artefactos, tableros, informes) adaptadas a la retroalimentación."],["El Agente requiere que el usuario vuelva a programar el sistema desde cero en cada sesión de chat.",0,"El Agente conserva el contexto, archivos e instrucciones fijas dentro del Proyecto para ser reutilizado en múltiples conversaciones."]]],
+["Cuando se requiere realizar un análisis de datos denso, cuantitativo o altamente complejo dentro de un Proyecto, ¿qué versión del modelo de Claude se recomienda seleccionar para obtener el mayor rigor analítico?",0,"Recuerde cuál de los modelos del ecosistema de Anthropic está diseñado para ofrecer el razonamiento más avanzado.",[["Claude Opus.",1,"Opus es el modelo de mayor capacidad de razonamiento profundo y precisión para tareas de análisis complejo y síntesis densa."],["Claude Haiku.",0,"Haiku está optimizado para velocidad y tareas livianas de respuesta rápida, no para análisis extensos de alta complejidad."],["Claude Sonnet.",0,"Aunque Sonnet ofrece un gran equilibrio entre velocidad y rendimiento, Opus se destaca en tareas de análisis denso y razonamiento crítico exigente."],["Gemini Flash.",0,"Gemini Flash pertenece a la familia de modelos de Google y no corresponde a la selección de modelos de Anthropic dentro de Claude."]]],
+["¿De qué maneras se pueden integrar y utilizar los Skills dentro del flujo de trabajo de un Agente (Proyecto)?",1,"Piense en cómo las habilidades especializadas pueden complementar el trabajo de análisis y formato dentro de un proyecto.",[["Un Agente puede invocar un Skill especializado para aplicar formato y diseño gráfico sobre los datos procesados.",1,"Un Skill de diseño (como Edna Mode) puede tomar el contenido producido por el Agente y estructurarlo visualmente según un manual de marca."],["Un Agente puede utilizar un Skill para validar y limpiar datos específicos antes de consolidar un informe.",1,"Se pueden encadenar Skills funcionales (como verificación de códigos TH) para asegurar la calidad de la información recopilada por el Agente."],["El usuario puede llamar a un Skill explícitamente en el chat del Proyecto utilizando el comando de barra /.",1,"El comando / permite seleccionar e invocar manualmente cualquier Skill disponible dentro de las conversaciones del Proyecto."],["La incorporación de un Skill elimina de forma permanente la carpeta vinculada al Proyecto.",0,"Los Skills se suman como herramientas complementarias y no interfieren ni borran la estructura de carpetas ni archivos del proyecto."]]],
+["Al estructurar la configuración de un Proyecto por primera vez, ¿cuál es la secuencia inicial de pasos sugerida para definir sus instrucciones de trabajo?",0,"Recuerde la metodología práctica demostrada para afinar las instrucciones mediante una conversación previa antes de guardarlas formalmente.",[["Explicar el objetivo y contenido de las carpetas en el chat, pedir a Claude que redacte el borrador de instrucciones, y luego copiar dicho texto en la sección de instrucciones del Proyecto.",1,"Utilizar el propio chat para iterar la lógica del proyecto garantiza que las instrucciones finales almacenadas en la configuración sean claras y procesables para la IA."],["Programar inmediatamente tareas automatizadas antes de definir las instrucciones o subir archivos.",0,"Las tareas programadas dependen de que las instrucciones y el contexto del proyecto ya estén correctamente establecidos para poder ejecutarse."],["Escribir código en la consola del navegador para vincular la cuenta sin pasar por la interfaz del Proyecto.",0,"La plataforma está diseñada para configurarse mediante lenguaje natural e interfaz de usuario, sin modificar el código fuente del cliente."],["Eliminar la descripción del proyecto para que la IA actúe de manera totalmente aleatoria.",0,"Sin instrucciones ni descripción, el Agente carecería de criterios de evaluación y normas de trabajo para generar resultados alineados con la necesidad."]]],
+["Tomando en cuenta las definiciones del taller, ¿cuáles de las siguientes tareas representan casos de uso ideales para ser automatizados mediante un Skill?",1,"Seleccione aquellas tareas que consisten en procesos repetitivos, estandarizados y con reglas fijas de ejecución.",[["La revisión estandarizada del formato y componentes de un plan de clase (planner) según una rúbrica fija.",1,"Es una tarea repetitiva con criterios predefinidos de evaluación que deben aplicarse siempre de la misma manera a cada documento."],["La aplicación de directrices de marca, paleta de colores y tipografía para generar portadas de presentaciones.",1,"El diseño bajo un manual de marca es una habilidad específica y reutilizable que transforma insumos de texto en artefactos visuales alineados."],["La verificación del formato de números de identificación o códigos de talento humano (TH) cruzados contra una base maestra.",1,"Constituye un proceso de validación lógica estandarizado que se ejecuta de forma idéntica en múltiples registros o listas."],["La gestión dinámica e interactiva de un tablero web (dashboard) que consolida datos cambiantes de múltiples sedes.",0,"Un tablero dinámico que recopila múltiples fuentes y responde a diversas consultas analíticas se gestiona mejor a través de un Proyecto (Agente)."]]],
+["Al ejecutar una tarea por primera vez dentro de un Proyecto que lee o escribe información en una carpeta de la computadora vinculada en Claude Desktop, ¿qué acción de seguridad realiza la aplicación?",0,"Piense en la ventana de confirmación que aparece al momento de procesar archivos locales.",[["Muestra un mensaje emergente solicitando la autorización explícita del usuario para acceder a dicha carpeta local.",1,"Por razones de seguridad del sistema operativo, Claude Desktop exige validar el permiso del usuario antes de interactuar con el disco local."],["Bloquea el acceso permanentemente y elimina los archivos que no tengan formato PDF.",0,"La herramienta admite diversos formatos (como Excel, Word, CSV) y no elimina archivos por el solo hecho de leer la carpeta."],["Envía los archivos locales a una base de datos pública accesible por cualquier usuario de internet.",0,"Los permisos de acceso son locales y la interacción se realiza dentro del entorno seguro de la cuenta institucional configurada."],["Formatea automáticamente la unidad de almacenamiento para crear una partición virtual.",0,"Claude Desktop únicamente solicita permisos de lectura/escritura a nivel de carpeta sin alterar la estructura del disco duro."]]]];
+let qi=0,res=Array(QZ.length).fill(null),sel=new Set(),done=false;
+function prog(){$('#qprog').innerHTML=res.map((r,i)=>'<i class="'+(r===true?'ok':r===false?'ko':i===qi?'cur':'')+'"></i>').join('');$('#score').textContent=res.filter(r=>r===true).length+'/'+QZ.length}
+function renderQ(){sel=new Set();done=false;const [q,m,h,o]=QZ[qi];
+$('#qbox').innerHTML='<div class="qtype">Pregunta '+(qi+1)+' de '+QZ.length+' · '+(m?'Selecciona todas las correctas':'Selecciona una respuesta')+'</div><h3>'+esc(q)+'</h3>'+o.map((x,i)=>'<button class="opt" data-i="'+i+'" aria-pressed="false">'+esc(x[0])+'</button><div class="why" hidden></div>').join('')+'<div class="hint" id="hint" hidden>'+esc(h)+'</div><div class="qact"><button id="qOk">Comprobar</button><button class="ghost" id="qHint">Ver pista</button></div>';
+$$('#qbox .opt').forEach(b=>b.onclick=()=>{if(done)return;const i=+b.dataset.i;if(!m){sel.clear();$$('#qbox .opt').forEach(x=>x.setAttribute('aria-pressed','false'))}
+sel.has(i)?sel.delete(i):sel.add(i);b.setAttribute('aria-pressed',sel.has(i))});
+$('#qHint').onclick=()=>{$('#hint').hidden=false};$('#qOk').onclick=check;prog()}
+function check(){if(!sel.size||done)return;done=true;const o=QZ[qi][3];let ok=true;
+$$('#qbox .opt').forEach((b,i)=>{const c=!!o[i][1],s=sel.has(i);if(c!==s)ok=false;
+b.classList.add(c&&s?'ok':s?'ko':c?'miss':'x');const w=b.nextElementSibling;if(s||c){w.hidden=false;w.textContent=(c?'✓ ':'✗ ')+o[i][2]}});
+res[qi]=ok;prog();const last=qi===QZ.length-1;
+$('#qbox .qact').innerHTML='<button id="qN">'+(last?'Ver resultado':'Siguiente pregunta ›')+'</button>';
+$('#qN').onclick=()=>{if(last)final();else{qi++;renderQ()}}}
+function final(){const n=res.filter(r=>r===true).length;
+$('#qbox').innerHTML='<div class="qtype">Resultado</div><h3>Acertaste '+n+' de '+QZ.length+'.</h3><p>'+(n>=10?'Dominas la jerarquía y el flujo de trabajo con agentes. Lleva lo aprendido a un proceso real de tu unidad.':n>=7?'Vas bien. Repasa las tarjetas que marcaste y vuelve a intentarlo.':'Recorre de nuevo las secciones 2 y 3, y repasa las tarjetas antes de volver a intentarlo.')+'</p><div class="qact"><button id="qR">Reiniciar cuestionario</button></div>';
+$('#qR').onclick=()=>{qi=0;res=Array(QZ.length).fill(null);renderQ()}}
+renderQ();
+
+/* 9 · Galería */
+const L='https://lh3.googleusercontent.com/notebooklm/';
+const GA=[["ABzcPv3R2ayCpoAZ6aiEAHQ6xr9I53Kz_C-wkPJpLSXHIZ_uunsL97ORxYvXalnGM4ZaBUMx0EsZAEd-4g2WePPXkghr9UrlPooB9p4wfz1-UCS1DiBZsLZ8Sem4pX8I29BDG5l1S0RY9jQZjLQ3b2MohT6NooghlR4=w2752-d-h1536-mp2","Infografía: Transformación del trabajo operativo, antes y después de los agentes de IA"],
+["ABzcPv30KPO1m9nRyP-AJp_i79ybmiCUBYc2-IxXBCRcc9D76HOr4NG7gCYSUMtxYxX73SoCOPW1PtNX-ZnUASsXgNLqfycjd7kQwvnMx_AKFv2k2HA1kei5HkiwqZ6HxOGI5nMDMg_q4Q4z9iyODQdEDvMzNqucrE4rkGHPzuY=w1376-h768","Diapositiva 1: Construcción de agentes analíticos con Claude"],
+["ABzcPv0fRfHNFO7xBuGPSZV5UOzvCYNZEGUhoXf7Q9gaZB2CrIivb9HeMb0Eu5hDVlCQFgooRkmc6Wqrfa0LviGYPIbNYZw19bi6PGisfwiSbcbcitgcInzfERMsVxHM9vgqXWaBUTKfSOe8ZN2-wYolFXzpR_ESA41XRt7RlTo=w1376-h768","Diapositiva 2: Matriz comparativa Skill, Asistente y Agente"],
+["ABzcPv0Ii8u74aEV7s9VQrp5B6YH1WQ3k0phO5e5W97mrl_f6RMEWwnNB5kl_DA4wWBrZYAGPSVYhuIJD5KKQRR7qFTly5BaO2QhOm9RQhQ7YMtCuzS2TuidTbC9l2gmy0b-oMk24BrBQ9F_bldtZxRBXnfGyr00CGqpDb4VL6A=w1376-h768","Diapositiva 3: Arquitectura del proyecto analítico en 4 fases"],
+["ABzcPv0Hn4rxvdzjDbDH3GOn2D_dfOHFyD4HDU_Sw7WhfXu4WGkwK1BF0eOWC9pq69XHMzJyFzbW0udmEJLTTw57HX9AQklTLG4ZdP4Ekrug1Vvy7o70tZr4ym_8JZyU5n1CS2u_3X9975G9_7DYcVYK_CQB3TMPBPBKf5CMRWM=w1376-h768","Diapositiva 4: Fase 1, privacidad y anonimización"],
+["ABzcPv0Jm3X2fv2uZ1f84sDMbEcnhoqXlErCnfn1ivFXeOiAsi_pdFsRSqjs_mXoQVYlEYD15aahi-VEBDuDWqAFFKa9rV6hQLSATKdOKIDGUnIV16RDRknN6xgBZR8POlVivw7Em2qvlmmW-HY8VrkXYgo4Fifwhsxi0rbVjm4=w1376-h768","Diapositiva 5: Fase 2, configuración del entorno local"],
+["ABzcPv3uhONPWAzEdsCU2xtZbdtAAnSEWOwSGP4bfAkZkK9DPrL8AIqzGwS789yqdLFoq1h5S7bxPKP_DRJ4XCa7ej6dBYDlaZ79dd1k4uCALwPhUjVgRyrFj7j2LN5JP7hG1aW5JncTchpjohMG9kpxeTtz5jVCcpGZ1r4rdg=w1376-h768","Diapositiva 6: Fase 2.1, creación del proyecto y vinculación"],
+["ABzcPv1Hsk8BmPf9Vtaj0RCRqQfxKr3i_EfNR9iobVbflGIm9jwUV1Pi2KETrlUuBh_yM96b5z9G1MPzIVFkg3xF-CPkFiPn19zhGFLW_UBOUn77ZO1sozjzK-VJ731ncN3yLd3zbMZWuLjf4922oQ4kgEuQ0D7WCDacz8HzsQo=w1376-h768","Diapositiva 7: Fase 3, la estrategia del meta-prompting"],
+["ABzcPv2dtGEKVVt73q59HNGAHPfcCXl3-BsbMxTDlt3EPUgNBuQD52abYg8e8mlXUV7dQ61XMyTFbxGOId3q0IxEnnunH5rUOv0F188LLSi7NcI-dTCrOtSWkDpd4iAu3SLUENUwS-OsgFNoxD-z847KzJ_M2VpLXpelyqwGYg=w1376-h768","Diapositiva 8: Anatomía del prompt de configuración"],
+["ABzcPv3UAD0XF6L5oQZlI37_ofd8Wrh0pd3_rHGhKmFLiIVzzCBPyT3xg8rTzBhEmdy6oFVm4FMoqEuL2HURypo1wYMgts88U4xNmAuaJ-Ri-mXkQAt7g3SJ7ZpkqB0QOrsqbQxLnbn8Lt0YTSTQdrFhQgVs2dYA0BLlEuN3FrA=w1376-h768","Diapositiva 9: Calibración y guardado de instrucciones"],
+["ABzcPv2bUhjWbsBAdq2U7vFzoPZNAELWXlhJvlkv0-DSWGr7E1j7aHoICGwzpUDuhxoBLl0R-lNPeUjI8bXovQqbJ7j-oiGzhDon3AHQxGDbFc0dJPsuzH3_RdDrX-x-8wiQ2K2HtVOJjZvggbAR1VzqtL8Yd6AyR43HDrAPHw=w1376-h768","Diapositiva 10: Fase 4, ejecución interactiva"],
+["ABzcPv3x8MSAZ62s0U5TLxIl2cr8umvdTzFMKAfuMtqP4PeKj7b9dcaMdFR_5kOML5OKrjCunIYLKLkrbyF8_G9KPx3qdShVGdJvDtCwKIxWOX62uvSchw_LGfPWHRyYmrHeQbYe4pRQGIbnZYDlgxMtmklGMsP7kbPgs8lg_2g=w1376-h768","Diapositiva 11: Los artefactos de salida del agente"],
+["ABzcPv3wY4mKExBsR2f2P1X3Zvxrg30fDPQOwBMTEtZKV3AEVDeTnFT8kMxVsaw-q_3i4QVMPzF4VH0n22BPTcnoOQAJV4QsWduN8zqCTZPhkjiO7KJfjb9GkwaRVa8UsAF1dHwtkXzLf2VxmiDIlBB9pS9N_CcqHycP4eLNBg=w1376-h768","Diapositiva 12: Síntesis de mejores prácticas"]];
+const SRC='https://notebooklm.link.google/NYHE4Y7kbTY9';
+const LOC=GA.map((g,i)=>''+(i===0?'00-infografia':String(i).padStart(2,'0')+'-diapositiva')+'.jpg');
+$('#gal').innerHTML=GA.map((g,i)=>'<figure><img loading="lazy" alt="'+esc(g[1])+'" src="'+LOC[i]+'" data-r="'+L+g[0]+'"><div class="fb"><b>'+esc(g[1])+'</b><a href="'+SRC+'">Ver en Gemini Notebook ↗</a></div><figcaption>'+esc(g[1])+'</figcaption></figure>').join('');
+$$('#gal img').forEach(im=>{const fail=()=>{if(im.dataset.r){const r=im.dataset.r;im.dataset.r='';im.src=r}else im.parentElement.classList.add('off')};im.addEventListener('error',fail);if(im.complete&&!im.naturalWidth)fail()});
+let gi=0;const figs=$$('#gal figure');const goG=i=>{gi=Math.max(0,Math.min(figs.length-1,i));figs[gi].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
+$('#gPrev').onclick=()=>goG(gi-1);$('#gNext').onclick=()=>goG(gi+1);
+
+/* Recursos: marcar como no disponibles si no se encuentran */
+if(location.protocol!=='file:'){Promise.all($$('.rc').map(a=>fetch(a.getAttribute('href'),{method:'HEAD'}).then(r=>r.ok).catch(()=>false).then(ok=>{if(!ok)a.classList.add('na');return ok}))).then(r=>{if(r.some(x=>!x))$('#recNote').hidden=false})}
+}
+</script>
+</body>
+</html>
