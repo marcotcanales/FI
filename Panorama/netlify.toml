@@ -1,0 +1,11 @@
+# Prototipo del Panorama de la Experiencia de Aprendizaje (datos ficticios)
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Que los buscadores no indexen el prototipo
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
